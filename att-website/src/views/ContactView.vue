@@ -247,7 +247,7 @@ onBeforeUnmount(() => {
               </p>
               <div class="att-info-links">
                 <a href="tel:+917975859061">+91 79758 59061</a>
-                <a href="tel:+919916846647">+91 99168 46647</a>
+                <!-- <a href="tel:+918892678712">+91 88926 78712</a> -->
               </div>
             </div>
 

@@ -114,13 +114,13 @@
               </span>
             </a>
 
-            <a class="footer-contact-item" href="tel:+919916846647">
+            <!-- <a class="footer-contact-item" href="tel:+918892678712">
               <span class="contact-icon"><span class="material-symbols-outlined" aria-hidden="true">call</span></span>
               <span class="contact-copy">
                 <span class="contact-label">Call us</span>
-                <span class="contact-value">+91 99168 46647</span>
+                <span class="contact-value">+91 88926 78712</span>
               </span>
-            </a>
+            </a> -->
 
             <a class="footer-contact-item" href="mailto:hi@amortree.com">
               <span class="contact-icon"><span class="material-symbols-outlined" aria-hidden="true">mail</span></span>
