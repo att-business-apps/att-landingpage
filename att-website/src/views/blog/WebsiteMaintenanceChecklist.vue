@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -18,7 +18,7 @@ onMounted(() => {
       <div class="att-blog-hero-eyebrow"><span class="att-blog-hero-dot" aria-hidden="true"></span> Web Design</div>
       <h1 class="att-blog-title">A Practical Website <span class="att-blog-title-accent">Maintenance Checklist</span> for Small Businesses</h1>
       <p class="att-blog-dek">A simple routine for keeping your business website secure, accurate, fast, and ready to turn visits into enquiries.</p>
-      <div class="att-blog-meta"><span>Amortree Tech</span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>Published <strong>Sep 29, 2026</strong></span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>7 min read</span></div>
+      <div class="att-blog-meta"><span>amortree</span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>Published <strong>Sep 29, 2026</strong></span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>7 min read</span></div>
     </div></div></div>
 
     <div class="att-blog-body"><div class="att-blog-layout">

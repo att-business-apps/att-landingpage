@@ -200,7 +200,7 @@ onBeforeUnmount(() => ctx?.revert());
     <div class="cs-shell cs-meta-grid">
       <div class="cs-meta-item">
         <span class="cs-meta-label">Client</span>
-        <span class="cs-meta-value">SaveDesk Analytics India Pvt Ltd</span>
+        <span class="cs-meta-value">SaveDesk Analytics India</span>
       </div>
       <div class="cs-meta-item">
         <span class="cs-meta-label">Industry</span>

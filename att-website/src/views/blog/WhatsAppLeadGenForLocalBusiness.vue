@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -52,7 +52,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <h1 class="att-blog-title">Turning <span class="att-blog-title-accent">WhatsApp</span> Into Your Best Lead Gen Channel</h1>
                 <p class="att-blog-dek">For local and service businesses in India, a WhatsApp-first contact flow often outperforms a traditional contact form. Here's how to set it up right - from your business profile to the messages that actually convert.</p>
                 <div class="att-blog-meta">
-                    <span>Amortree Tech</span>
+                    <span>amortree</span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
                     <span>Published <strong>Feb 22, 2026</strong></span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>

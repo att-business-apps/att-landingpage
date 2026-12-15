@@ -49,7 +49,7 @@ function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function randDelay(min = 320, max = 680) { return Math.floor(min + Math.random() * (max - min)); }
 
 const GREETINGS = [
-  "👋 Welcome to amortree Tech! I'm your AI assistant, here to help you explore our services, answer your questions, and connect you with our team when you're ready.",
+  "👋 Welcome to amortree! I'm your AI assistant, here to help you explore our services, answer your questions, and connect you with our team when you're ready.",
   "Hi there! 👋 I'm the amortree AI Assistant. Whether you need a website, branding, digital marketing, or a custom solution, I'm here to point you in the right direction.",
   "Hello! 🚀 I'm the amortree AI Assistant. Tell me about your business or project, and I'll help you find the best solution or connect you with our experts.",
   "Welcome! ✨ Need a website, eCommerce store, SEO, branding, or digital marketing? Ask me anything-I'm here to help you get started.",

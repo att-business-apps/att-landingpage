@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import dineshImg from "../assets/img/team/dinesh.webp";
+import dineshImg from "../assets/img/team/dinesh-founder.png";
 import sufiImg from "../assets/img/team/sufi.png";
 import gouthamImg from "../assets/img/team/goutham.png";
 import srilathaImg from "../assets/img/team/srilatha.png";
@@ -275,10 +275,10 @@ onBeforeUnmount(() => {
           </ul>
           <div class="section-heading heading-left">
             <h1 class="title h2 mb-4">
-              More Than an Agency - <span class="text-lr">Your Growth Engineering Partner</span>
+              Independent Digital Services - <span class="text-lr">Built Around Your Goals</span>
             </h1>
             <p>
-              Amortree Tech is a Bengaluru-based digital growth agency built for founders and
+              amortree is Dinesh's Bengaluru-based freelance digital services business, working with founders and
               operators who need a website that performs, not just exists.
             </p>
           </div>
@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
               src="../assets/img/amorboy/am-about.png"
               class="w-75 animate__animated slideInRight"
               style="animation-duration: 3s"
-              alt="Amortree Tech illustration"
+              alt="amortree illustration"
             />
           </div>
         </div>
@@ -313,7 +313,7 @@ onBeforeUnmount(() => {
     <section class="att-story-section">
       <div class="att-story-inner">
         <div class="att-story-media">
-          <img src="../assets/img/amorboy/am-aboutatt.png" alt="Amortree Tech team at work" />
+          <img :src="dineshImg" alt="Dinesh, founder of amortree" />
         </div>
 
         <div class="att-story-content">
@@ -323,15 +323,12 @@ onBeforeUnmount(() => {
           </h2>
           <div class="att-story-copy">
             <p>
-              At Amortree Tech, we specialize in <strong>custom web development</strong>,
-              <strong>UI/UX design</strong>, and <strong>DevOps consulting</strong> to help
-              businesses grow in the digital age - from responsive websites and mobile app design
-              to branding and cloud infrastructure.
+              I'm Dinesh, an independent digital consultant, designer and developer. Through
+              <strong>amortree</strong>, I help businesses turn ideas into effective digital experiences.
             </p>
             <p>
-              Our team of expert developers and designers delivers customized IT solutions aligned
-              with your unique goals - enhancing digital platforms, crafting seamless experiences,
-              and building technology that scales with you.
+              I work directly with clients, bringing design, custom website development, UI/UX,
+              SEO and digital strategy together from the first idea to the final launch.
             </p>
           </div>
 
@@ -420,7 +417,7 @@ onBeforeUnmount(() => {
             Why should you <span class="text-lr">work with us</span>?
           </h2>
           <p class="att-values-sub">
-            With a passion for innovation and a dedication to excellence, Amortree Tech is
+            With a passion for innovation and a dedication to excellence, amortree is
             committed to delivering high-quality solutions that drive your business forward.
           </p>
         </div>

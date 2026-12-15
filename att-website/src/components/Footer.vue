@@ -46,13 +46,13 @@
     <div class="amor-footer-inner">
       <!-- Brand strip -->
       <div class="footer-top-row">
-        <a href="/" class="footer-logo-link" aria-label="amortree Tech home">
+        <a href="/" class="footer-logo-link" aria-label="amortree home">
           <img
             class="footer-logo"
             src="../assets/img/att-logo-light.svg"
             width="546"
             height="121"
-            alt="amortree Tech"
+            alt="amortree"
           />
         </a>
         <p class="footer-lead">
@@ -134,7 +134,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span class="footer-copy">Copyright &copy; {{ year }}. amortree Tech. All rights reserved.</span>
+        <span class="footer-copy">Copyright &copy; {{ year }}. amortree. All rights reserved.</span>
         <button
           class="footer-top-btn"
           type="button"

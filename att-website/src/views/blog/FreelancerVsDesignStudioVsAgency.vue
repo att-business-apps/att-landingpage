@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -35,7 +35,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <h1 class="att-blog-title">Freelancer, Design Studio, or <span class="att-blog-title-accent">Agency?</span></h1>
                 <p class="att-blog-dek">Three very different ways to get a website built - and the honest trade-offs of each, so you don't find out the hard way three months in.</p>
                 <div class="att-blog-meta">
-                    <span>Amortree Tech</span>
+                    <span>amortree</span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
                     <span>Published <strong>Jul 2, 2026</strong></span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>

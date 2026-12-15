@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
               :src="heroImage"
               class="w-75 animate__animated slideInRight"
               style="animation-duration: 3s"
-              alt="Amortree Tech team at work"
+              alt="amortree team at work"
             />
           </div>
         </div>

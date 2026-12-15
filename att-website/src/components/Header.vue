@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { gsap } from "gsap";
 import SocialIcon from "./SocialIcon.vue";
@@ -30,7 +30,29 @@ const contactActive  = computed(() => route.path === "/contact");
    Full-screen menu
    ------------------------------------------------------------------ */
 const isMenuOpen = ref(false);
+const isHeaderHidden = ref(false);
 let menuTimeline;
+let lastScrollY = 0;
+
+function updateHeaderVisibility() {
+  const currentScrollY = window.scrollY;
+  if (isMenuOpen.value || currentScrollY < 48 || currentScrollY < lastScrollY - 3) {
+    isHeaderHidden.value = false;
+  } else if (currentScrollY > lastScrollY + 3) {
+    isHeaderHidden.value = true;
+  }
+  lastScrollY = currentScrollY;
+}
+
+onMounted(() => {
+  lastScrollY = window.scrollY;
+  window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
+});
+
+watch(() => route.path, () => {
+  isHeaderHidden.value = false;
+  lastScrollY = window.scrollY;
+});
 
 const mainLinks = [
   { label: "Home", href: "/" },
@@ -100,6 +122,7 @@ function onKeydown(e) {
 window.addEventListener("keydown", onKeydown);
 
 onBeforeUnmount(() => {
+  window.removeEventListener("scroll", updateHeaderVisibility);
   window.removeEventListener("keydown", onKeydown);
   document.body.style.overflow = "";
   menuTimeline && menuTimeline.kill();
@@ -108,7 +131,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="header amor-header header-style-3">
-    <nav class="amor-mainmenu navbar navbar-fixed-top">
+    <nav class="amor-mainmenu navbar navbar-fixed-top" :class="{ 'is-hidden': isHeaderHidden }">
       <div class="" id="mobileMenu">
         <div class="header-navbar">
           <div class="header-logo">
@@ -119,7 +142,7 @@ onBeforeUnmount(() => {
                 src="../assets/img/att-logo-light.svg"
                 width="546"
                 height="121"
-                alt="amortree Tech logo"
+                alt="amortree logo"
               />
             </a>
           </div>
@@ -293,6 +316,14 @@ onBeforeUnmount(() => {
     border-color: var(--logo-yellow, #e4c535);
     color: #000;
   }
+}
+
+.amor-mainmenu {
+  transition: transform .32s cubic-bezier(.2,.75,.25,1), background-color .25s ease;
+}
+
+.amor-mainmenu.is-hidden {
+  transform: translate3d(0, -110%, 0);
 }
 </style>
 

@@ -424,7 +424,7 @@ const groveBars = [38, 52, 88, 44, 60, 34, 70, 48, 56, 40];
 /* Stat band                                                         */
 /* ---------------------------------------------------------------- */
 const statBand = [
-  { big: "2+", text: "years designing and building production websites, SaaS products, and mobile apps for growing B2B teams.", source: "Amortree Tech" },
+  { big: "2+", text: "years designing and building production websites, SaaS products, and mobile apps for growing B2B teams.", source: "amortree" },
   { big: "72hr", text: "from a kickoff call to a scoped proposal and timeline - no lengthy sales process before you see a plan.", source: "Amortree Engagement" },
   { big: "6", text: "disciplines under one roof: design, development, SaaS product, mobile, SEO, and growth strategy.", source: "Amortree Coverage" },
 ];
@@ -1265,7 +1265,7 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 /* ==================================================
-   Local design tokens - matches the amortree Tech
+   Local design tokens - matches the amortree
    dark/gold system used across Header/Footer/Pricing
    ================================================== */
 .amor-score-page {

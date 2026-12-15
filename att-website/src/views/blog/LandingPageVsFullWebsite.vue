@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -36,7 +36,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <h1 class="att-blog-title">Landing Page or <span class="att-blog-title-accent">Full Website?</span></h1>
                 <p class="att-blog-dek">They solve different problems. Picking the wrong one means paying for pages nobody visits, or cramming everything onto one page that can't hold it.</p>
                 <div class="att-blog-meta">
-                    <span>Amortree Tech</span>
+                    <span>amortree</span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
                     <span>Published <strong>Mar 9, 2026</strong></span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>

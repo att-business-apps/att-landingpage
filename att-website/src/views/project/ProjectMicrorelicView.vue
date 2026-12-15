@@ -228,7 +228,7 @@ onBeforeUnmount(() => ctx?.revert());
     <div class="cs-shell cs-meta-grid">
       <div class="cs-meta-item">
         <span class="cs-meta-label">Client</span>
-        <span class="cs-meta-value">Microrelic Technologies Pvt Ltd</span>
+        <span class="cs-meta-value">Microrelic Technologies</span>
       </div>
       <div class="cs-meta-item">
         <span class="cs-meta-label">Industry</span>

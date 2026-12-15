@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -18,7 +18,7 @@ onMounted(() => {
       <div class="att-blog-hero-eyebrow"><span class="att-blog-hero-dot" aria-hidden="true"></span> Growth</div>
       <h1 class="att-blog-title">7 Checkout Improvements That <span class="att-blog-title-accent">Make Buying Easier</span></h1>
       <p class="att-blog-dek">Reduce avoidable friction in your online store with clearer delivery details, simpler forms, trusted payment options, and a better mobile checkout.</p>
-      <div class="att-blog-meta"><span>Amortree Tech</span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>Published <strong>Sep 9, 2026</strong></span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>6 min read</span></div>
+      <div class="att-blog-meta"><span>amortree</span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>Published <strong>Sep 9, 2026</strong></span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>6 min read</span></div>
     </div></div></div>
     <div class="att-blog-body"><div class="att-blog-layout">
       <nav class="att-blog-toc" aria-label="Article sections"><div class="att-blog-toc-label">On this page</div><a href="#start" class="att-blog-toc-item">Start with evidence</a><a href="#guest" class="att-blog-toc-item">Guest checkout</a><a href="#costs" class="att-blog-toc-item">Show the full cost</a><a href="#forms" class="att-blog-toc-item">Simplify the form</a><a href="#mobile" class="att-blog-toc-item">Design for mobile</a><a href="#payments" class="att-blog-toc-item">Payment &amp; trust</a><a href="#after-order" class="att-blog-toc-item">After the order</a><a href="#faq" class="att-blog-toc-item">FAQ</a></nav>

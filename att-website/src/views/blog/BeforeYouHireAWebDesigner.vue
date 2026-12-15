@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -52,7 +52,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <h1 class="att-blog-title">12 Questions to Ask Before You Hire a <span class="att-blog-title-accent">Web Designer</span></h1>
                 <p class="att-blog-dek">The right questions upfront save you from vague quotes, missed deadlines, and a site you don't actually own. Ask these before you sign anything.</p>
                 <div class="att-blog-meta">
-                    <span>Amortree Tech</span>
+                    <span>amortree</span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
                     <span>Published <strong>Jan 3, 2026</strong></span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>

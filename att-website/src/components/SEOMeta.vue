@@ -21,7 +21,7 @@
 
         <!-- Additional SEO Meta -->
         <meta name="robots" :content="noIndex ? 'noindex, nofollow' : 'index, follow'" />
-        <meta name="author" content="amortree Tech" />
+        <meta name="author" content="amortree" />
         <meta name="language" content="English" />
         <meta name="revisit-after" content="7 days" />
     </Head>
@@ -34,15 +34,15 @@ import { computed } from 'vue'
 const props = defineProps({
     pageTitle: {
         type: String,
-        default: 'Amortree Tech | Digital Experiences That Grow Your Business'
+        default: 'amortree | Digital Experiences That Grow Your Business'
     },
     pageDescription: {
         type: String,
-        default: 'Amortree Tech builds digital experiences that help businesses grow.'
+        default: 'amortree builds digital experiences that help businesses grow.'
     },
     pageKeywords: {
         type: String,
-        default: 'Amortree Tech, web design, web development, digital marketing'
+        default: 'amortree, web design, web development, digital marketing'
     },
     pageUrl: {
         type: String,

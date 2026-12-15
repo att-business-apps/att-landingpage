@@ -312,7 +312,7 @@ function reset() {
           </router-link>
 
           <div class="aw-trust-row aw-new-site-note">
-            <span><span class="material-symbols-outlined">support_agent</span>Talk with our team</span>
+            <span><span class="material-symbols-outlined">support_agent</span>Talk with Dinesh</span>
             <span><span class="material-symbols-outlined">task_alt</span>No-pressure project estimate</span>
           </div>
         </section>

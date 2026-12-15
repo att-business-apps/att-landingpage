@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -52,7 +52,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <h1 class="att-blog-title">How Long Should a Website <span class="att-blog-title-accent">Actually</span> Take?</h1>
                 <p class="att-blog-dek">Real timelines for landing pages, multi-page sites, and custom builds - what determines the timeline, what slows it down, and how to read a quote that promises the impossible.</p>
                 <div class="att-blog-meta">
-                    <span>Amortree Tech</span>
+                    <span>amortree</span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
                     <span>Published <strong>Jan 24, 2026</strong></span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>

@@ -461,7 +461,7 @@ onBeforeUnmount(() => ctx?.revert());
       <div class="cs-testimonial cs-reveal">
         <span class="material-symbols-outlined cs-testimonial-mark">format_quote</span>
         <blockquote>
-          Amortree Tech is a pleasure to work with. They're responsive, professional, and always willing to go the extra mile. I highly recommend their services.
+          amortree is a pleasure to work with. They're responsive, professional, and always willing to go the extra mile. I highly recommend their services.
         </blockquote>
         <div class="cs-testimonial-attr">
           <div class="cs-testimonial-avatar">BK</div>

@@ -61,7 +61,7 @@ const isValid = computed(() => {
 function buildWhatsAppMessage() {
   const f = form.value;
   const lines = [
-    `Hi Amortree Tech, I'd like a project estimate.`,
+    `Hi amortree, I'd like a project estimate.`,
     ``,
     `*Name:* ${f.name}`,
   ];

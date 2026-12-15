@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -52,7 +52,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <h1 class="att-blog-title">7 Signs Your Website Is Quietly <span class="att-blog-title-accent">Costing</span> You Customers</h1>
                 <p class="att-blog-dek">Slow load times and confusing navigation don't just annoy visitors - they show up directly in your enquiry numbers. Here's what to check first.</p>
                 <div class="att-blog-meta">
-                    <span>Amortree Tech</span>
+                    <span>amortree</span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
                     <span>Published <strong>May 12, 2026</strong></span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>

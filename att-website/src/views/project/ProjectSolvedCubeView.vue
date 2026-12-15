@@ -198,7 +198,7 @@ onBeforeUnmount(() => ctx?.revert());
     <div class="cs-shell cs-meta-grid">
       <div class="cs-meta-item">
         <span class="cs-meta-label">Client</span>
-        <span class="cs-meta-value">Solved Cube IT Solutions Pvt Ltd</span>
+        <span class="cs-meta-value">Solved Cube IT Solutions</span>
       </div>
       <div class="cs-meta-item">
         <span class="cs-meta-label">Industry</span>
@@ -231,7 +231,7 @@ onBeforeUnmount(() => ctx?.revert());
       <div class="cs-client-grid cs-reveal">
         <div class="cs-client-copy">
           <p class="cs-lead-text">
-            Solved Cube IT Solutions Private Limited is a Bangalore-based IT company offering
+            Solved Cube IT Solutions is a Bangalore-based IT company offering
             web, mobile, game, and HRM development services. Despite a real and varied service
             offering, the business had no website, no brand identity, and no digital presence
             to back it up.

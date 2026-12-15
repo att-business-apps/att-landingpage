@@ -80,13 +80,13 @@ onMounted(() => {
           <section class="att-legal-section" id="about">
             <div class="att-legal-section-num" aria-hidden="true">01</div>
             <h2 class="att-legal-section-title">About Us</h2>
-            <p>The Website <strong>amortree.com</strong> is owned and operated by <strong>Amortree Tech Private Limited</strong>, a company incorporated in India under the Companies Act, 2013, with its registered office in Bangalore, Karnataka, India (the "Company"). Amortree Tech is a creative technology and design studio offering UI/UX, web and app design, branding, and related digital services.</p>
+            <p>The Website <strong>amortree.com</strong> is the freelance business website of Dinesh, who provides UI/UX, web and app design, branding, and related digital services under the business name <strong>amortree</strong>.</p>
           </section>
 
           <section class="att-legal-section" id="acceptance">
             <div class="att-legal-section-num" aria-hidden="true">02</div>
             <h2 class="att-legal-section-title">Acceptance of Terms</h2>
-            <p>By using the Website you enter into a binding agreement with Amortree Tech and agree to comply with these Terms and any policies referenced herein. These Terms apply to all visitors, users and others who access the Website. We may update these Terms from time to time by posting the revised version on the Website; it is your responsibility to review them periodically.</p>
+            <p>By using the Website you enter into a binding agreement with amortree and agree to comply with these Terms and any policies referenced herein. These Terms apply to all visitors, users and others who access the Website. We may update these Terms from time to time by posting the revised version on the Website; it is your responsibility to review them periodically.</p>
           </section>
 
           <section class="att-legal-section" id="eligibility">
@@ -129,19 +129,19 @@ onMounted(() => {
           <section class="att-legal-section" id="disclaimer">
             <div class="att-legal-section-num" aria-hidden="true">08</div>
             <h2 class="att-legal-section-title">Disclaimer of Warranties</h2>
-            <p>The Website and its content are provided "as is" and "as available" without warranties of any kind. We do not warrant the accuracy, completeness, reliability, or fitness for any particular purpose. To the fullest extent permitted by law, Amortree Tech disclaims all warranties, whether express or implied.</p>
+            <p>The Website and its content are provided "as is" and "as available" without warranties of any kind. We do not warrant the accuracy, completeness, reliability, or fitness for any particular purpose. To the fullest extent permitted by law, amortree disclaims all warranties, whether express or implied.</p>
           </section>
 
           <section class="att-legal-section" id="liability">
             <div class="att-legal-section-num" aria-hidden="true">09</div>
             <h2 class="att-legal-section-title">Limitation of Liability</h2>
-            <p>To the maximum extent permitted by law, Amortree Tech and its affiliates will not be liable for any indirect, incidental, consequential, special, or punitive damages arising out of or in connection with your use of the Website, even if we have been advised of the possibility of such damages. This includes business losses, lost profits, data loss, and other similar losses.</p>
+            <p>To the maximum extent permitted by law, Dinesh will not be liable for any indirect, incidental, consequential, special, or punitive damages arising out of or in connection with your use of the Website, even if we have been advised of the possibility of such damages. This includes business losses, lost profits, data loss, and other similar losses.</p>
           </section>
 
           <section class="att-legal-section" id="indemnity">
             <div class="att-legal-section-num" aria-hidden="true">10</div>
             <h2 class="att-legal-section-title">Indemnity</h2>
-            <p>You agree to indemnify and hold harmless Amortree Tech, its officers, directors, employees, and agents from any claims, liabilities, damages, losses, or expenses (including reasonable legal fees) arising from your breach of these Terms or your violation of any law or the rights of a third party.</p>
+            <p>You agree to indemnify and hold harmless Dinesh and his agents from any claims, liabilities, damages, losses, or expenses (including reasonable legal fees) arising from your breach of these Terms or your violation of any law or the rights of a third party.</p>
           </section>
 
           <section class="att-legal-section" id="communications">
@@ -180,10 +180,10 @@ onMounted(() => {
             <p>If you have any questions, concerns, or complaints about these Terms:</p>
             <div class="att-legal-contact-card">
               <div class="att-legal-contact-logo">
-                <img src="../assets/img/att-icon-light.svg" alt="Amortree Tech" />
+                <img src="../assets/img/att-icon-light.svg" alt="amortree" />
               </div>
               <div class="att-legal-contact-details">
-                <strong>Amortree Tech</strong>
+                <strong>amortree</strong>
                 <span>Bengaluru, Karnataka, India</span>
                 <a href="mailto:hi@amortree.com">hi@amortree.com</a>
                 <a href="https://wa.me/917975859061">+91 79758 59061</a>

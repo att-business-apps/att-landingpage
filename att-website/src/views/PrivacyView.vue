@@ -68,7 +68,7 @@ onMounted(() => {
         <div class="att-legal-content">
 
           <div class="att-legal-intro att-legal-section pt-0">
-            <p>Amortree Tech ("we," "us," or "our") is a digital growth agency based in Bengaluru, Karnataka, India. This Privacy Policy explains what personal data we collect when you visit <strong>amortree.com</strong> or engage with our services, why we collect it, and the choices you have about it.</p>
+            <p>amortree is the freelance business name used by Dinesh, an independent digital service provider based in Bengaluru, Karnataka, India. In this policy, "we," "us," and "our" refer to Dinesh. This Privacy Policy explains what personal data we collect when you visit <strong>amortree.com</strong> or engage with our services, why we collect it, and the choices you have about it.</p>
             <p>By using our website or services, you agree to the practices described here. If you do not agree, please discontinue use of our site.</p>
           </div>
 
@@ -195,10 +195,10 @@ onMounted(() => {
             <p>For any questions, requests, or concerns about this policy or how we handle your data:</p>
             <div class="att-legal-contact-card">
               <div class="att-legal-contact-logo">
-                <img src="../assets/img/att-icon-light.svg" alt="Amortree Tech" />
+                <img src="../assets/img/att-icon-light.svg" alt="amortree" />
               </div>
               <div class="att-legal-contact-details">
-                <strong>Amortree Tech</strong>
+                <strong>amortree</strong>
                 <span>Bengaluru, Karnataka, India</span>
                 <a href="mailto:hi@amortree.com">hi@amortree.com</a>
                 <a href="https://wa.me/917975859061">+91 79758 59061</a>

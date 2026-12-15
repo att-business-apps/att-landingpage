@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -18,7 +18,7 @@ onMounted(() => {
       <div class="att-blog-hero-eyebrow"><span class="att-blog-hero-dot" aria-hidden="true"></span> Strategy</div>
       <h1 class="att-blog-title">How to Write a Website Brief <span class="att-blog-title-accent">Your Designer Can Actually Use</span></h1>
       <p class="att-blog-dek">Gather the goals, audience details, content, and practical requirements that lead to clearer proposals and a smoother project.</p>
-      <div class="att-blog-meta"><span>Amortree Tech</span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>Published <strong>Aug 29, 2026</strong></span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>7 min read</span></div>
+      <div class="att-blog-meta"><span>amortree</span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>Published <strong>Aug 29, 2026</strong></span><span class="att-blog-meta-sep" aria-hidden="true">Â·</span><span>7 min read</span></div>
     </div></div></div>
     <div class="att-blog-body"><div class="att-blog-layout">
       <nav class="att-blog-toc" aria-label="Article sections"><div class="att-blog-toc-label">On this page</div><a href="#why-brief" class="att-blog-toc-item">Why a brief helps</a><a href="#goals" class="att-blog-toc-item">Business goals</a><a href="#audience" class="att-blog-toc-item">Audience &amp; offer</a><a href="#content" class="att-blog-toc-item">Content &amp; proof</a><a href="#requirements" class="att-blog-toc-item">Requirements</a><a href="#budget-timeline" class="att-blog-toc-item">Budget &amp; timing</a><a href="#evaluate" class="att-blog-toc-item">How to evaluate ideas</a><a href="#faq" class="att-blog-toc-item">FAQ</a></nav>

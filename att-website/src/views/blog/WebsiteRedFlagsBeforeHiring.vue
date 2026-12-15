@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -36,7 +36,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <h1 class="att-blog-title">12 Red Flags to Check <span class="att-blog-title-accent">Before You Hire</span></h1>
                 <p class="att-blog-dek">Most bad website projects don't fail on day one - they fail from something that was visible in the very first conversation. Here's what to check for before you sign anything.</p>
                 <div class="att-blog-meta">
-                    <span>Amortree Tech</span>
+                    <span>amortree</span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
                     <span>Published <strong>Feb 4, 2026</strong></span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>

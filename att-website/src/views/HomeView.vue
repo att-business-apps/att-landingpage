@@ -3,6 +3,8 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AuditWidget from "@/components/AuditWidget.vue";
+import GrowthJourney from "@/components/GrowthJourney.vue";
+import dineshFounderImg from "@/assets/img/team/dinesh-founder.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +19,6 @@ let pointerCleanup;
 let structuredDataScript;
 let motionIdleCallback;
 let motionFallbackTimer;
-let motionScrollHandler;
 
 // ─── Testimonials carousel ───────────────────────────────────────────
 const testimonials = [
@@ -38,7 +39,7 @@ const testimonials = [
     tag: "Redesign & Pitch Deck",
   },
   {
-    quote: "Amortree Tech is a pleasure to work with. They're responsive, professional, and always willing to go the extra mile. I highly recommend their services to any business serious about digital growth.",
+    quote: "amortree is a pleasure to work with. They're responsive, professional, and always willing to go the extra mile. I highly recommend their services to any business serious about digital growth.",
     author: "Bharathkumar MS",
     role: "Manager, Samsiddhi Designs",
     logo: new URL("../assets/img/project/c9/icon-sd.svg", import.meta.url).href,
@@ -56,7 +57,7 @@ const testimonials = [
   {
     quote: "Working with Amortree was seamless. They turned a complex brief into an interface that our team actually loves using every day. The dashboard feels like it was built by people who truly understood our users.",
     author: "SaveDesk Team",
-    role: "SaveDesk Analytics India Pvt Ltd",
+    role: "SaveDesk Analytics India",
     logo: new URL("../assets/img/project/c7/icon-sd.png", import.meta.url).href,
     stars: 5,
     tag: "Dashboard Redesign",
@@ -112,13 +113,13 @@ function injectStructuredData() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: "Amortree Tech",
+        "@type": "ProfessionalService",
+        "@id": `${siteUrl}/#amortree`,
+        name: "amortree",
         url: siteUrl,
         logo: `${siteUrl}/favicon.ico`,
         description:
-          "Amortree Tech is a digital growth agency in Bengaluru helping startups and growing businesses build strategic websites, UI/UX, and digital experiences that generate leads and accelerate growth.",
+          "amortree is Dinesh's freelance digital services business in Bengaluru, combining design, development, UI/UX, SEO, and digital strategy to turn ideas into effective digital experiences.",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Bengaluru",
@@ -136,7 +137,7 @@ function injectStructuredData() {
         "@type": "Service",
         "@id": `${siteUrl}/#service-leadgen`,
         name: "Lead Generation",
-        provider: { "@id": `${siteUrl}/#organization` },
+        provider: { "@id": `${siteUrl}/#amortree` },
         description:
           "Conversion-focused landing pages, paid campaign structure, and CRM integration built for B2B and service businesses.",
         url: `${siteUrl}/lead-generation-systems`,
@@ -145,7 +146,7 @@ function injectStructuredData() {
         "@type": "Service",
         "@id": `${siteUrl}/#service-ecommerce`,
         name: "E-commerce Growth",
-        provider: { "@id": `${siteUrl}/#organization` },
+        provider: { "@id": `${siteUrl}/#amortree` },
         description:
           "Checkout and product page optimization, performance creative, and retention flows for Shopify and custom stores.",
       },
@@ -153,13 +154,13 @@ function injectStructuredData() {
         "@type": "Service",
         "@id": `${siteUrl}/#service-startup`,
         name: "Startup Launch",
-        provider: { "@id": `${siteUrl}/#organization` },
+        provider: { "@id": `${siteUrl}/#amortree` },
         description:
           "Rapid product UI/UX prototyping, investor-ready pitch platforms, and a modern, scalable tech stack for founders.",
       },
       {
         "@type": "Review",
-        itemReviewed: { "@id": `${siteUrl}/#organization` },
+        itemReviewed: { "@id": `${siteUrl}/#amortree` },
         author: { "@type": "Person", name: "Ganesh Moorthy" },
         reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
         reviewBody:
@@ -167,7 +168,7 @@ function injectStructuredData() {
       },
       {
         "@type": "Review",
-        itemReviewed: { "@id": `${siteUrl}/#organization` },
+        itemReviewed: { "@id": `${siteUrl}/#amortree` },
         author: { "@type": "Person", name: "Sandeep L" },
         reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
         reviewBody:
@@ -175,15 +176,15 @@ function injectStructuredData() {
       },
       {
         "@type": "Review",
-        itemReviewed: { "@id": `${siteUrl}/#organization` },
+        itemReviewed: { "@id": `${siteUrl}/#amortree` },
         author: { "@type": "Person", name: "Bharathkumar MS" },
         reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
         reviewBody:
-          "Amortree Tech is a pleasure to work with. They're responsive, professional, and always willing to go the extra mile.",
+          "amortree is a pleasure to work with. They're responsive, professional, and always willing to go the extra mile.",
       },
       {
         "@type": "Review",
-        itemReviewed: { "@id": `${siteUrl}/#organization` },
+        itemReviewed: { "@id": `${siteUrl}/#amortree` },
         author: { "@type": "Person", name: "Suresh Babu" },
         reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
         reviewBody:
@@ -618,6 +619,13 @@ function animateHomePage() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const allMotionTargets = [
+      ".att-hero-eyebrow",
+      ".att-hero-role",
+      ".att-hero-title-line",
+      ".att-hero-sub",
+      ".att-hero-position",
+      ".att-hero-ctas",
+      ".att-founder-card",
       ".home-motion-section",
       ".motion-card",
       ".motion-text",
@@ -634,6 +642,14 @@ function animateHomePage() {
       gsap.set(allMotionTargets, { clearProps: "all" });
       return;
     }
+
+    gsap.timeline({ defaults: { ease: "power3.out" } })
+      .from(".att-hero-eyebrow", { y: 14, autoAlpha: 0, duration: 0.55 })
+      .from(".att-hero-role", { y: 10, autoAlpha: 0, duration: 0.4 }, "-=0.25")
+      .from(".att-hero-title-line", { y: 34, autoAlpha: 0, duration: 0.72, stagger: 0.1 }, "-=0.12")
+      .from(".att-hero-sub, .att-hero-position", { y: 16, autoAlpha: 0, duration: 0.55, stagger: 0.08 }, "-=0.28")
+      .from(".att-hero-ctas > *, .att-hero-trust", { y: 12, autoAlpha: 0, duration: 0.42, stagger: 0.08 }, "-=0.18")
+      .from(".att-founder-card", { scale: 0.94, autoAlpha: 0, duration: 0.85 }, "-=0.7");
 
     // Hero entrance
     gsap.timeline({ defaults: { ease: "power3.out" } })
@@ -672,7 +688,7 @@ function animateHomePage() {
 
     pageSections.forEach((section) => {
       // Skip the two custom sections - they have their own animations
-      if (section.classList.contains("att-why-section") || section.classList.contains("att-faq-section") || section.classList.contains("att-audience-section")) return;
+      if (section.classList.contains("att-growth-journey") || section.classList.contains("att-why-section") || section.classList.contains("att-faq-section") || section.classList.contains("att-audience-section")) return;
 
       const headingItems = section.querySelectorAll("h2, h3, .section-heading, .motion-text");
       const cards = section.querySelectorAll(".motion-card, .review-card, .glass-card, .step-arrow, .project-grid, .why > div");
@@ -717,25 +733,14 @@ onMounted(async () => {
   injectStructuredData();
   await nextTick();
   initFaqTabs();
-
-  motionScrollHandler = () => {
-    window.clearTimeout(motionFallbackTimer);
-    motionFallbackTimer = window.setTimeout(() => {
-      window.removeEventListener("scroll", motionScrollHandler);
-      if ("requestIdleCallback" in window) {
-        motionIdleCallback = window.requestIdleCallback(animateHomePage, { timeout: 3000 });
-      } else {
-        animateHomePage();
-      }
-    }, 500);
-  };
-  window.addEventListener("scroll", motionScrollHandler, { passive: true });
+  if ("requestIdleCallback" in window) {
+    motionIdleCallback = window.requestIdleCallback(animateHomePage, { timeout: 1600 });
+  } else {
+    motionFallbackTimer = window.setTimeout(animateHomePage, 120);
+  }
 });
 
 onBeforeUnmount(() => {
-  if (motionScrollHandler) {
-    window.removeEventListener("scroll", motionScrollHandler);
-  }
   if (motionIdleCallback !== undefined && "cancelIdleCallback" in window) {
     window.cancelIdleCallback(motionIdleCallback);
   }
@@ -754,71 +759,70 @@ onBeforeUnmount(() => {
       <div class="att-hero-grid" aria-hidden="true"></div>
       <div class="att-hero-glow att-hero-glow--gold" aria-hidden="true"></div>
       <div class="att-hero-glow att-hero-glow--blue" aria-hidden="true"></div>
-      <canvas class="att-hero-canvas" id="attHeroCanvas" aria-hidden="true"></canvas>
-
       <div class="att-hero-wrap">
         <!-- ── Left: Copy column ── -->
         <div class="att-hero-copy">
 
           <!-- Eyebrow badge -->
-          <div class="att-hero-eyebrow">
-            <span class="att-hero-eyebrow-dot" aria-hidden="true"></span>
-            <span class="att-hero-eyebrow-text">Strategy</span>
-            <span class="att-hero-eyebrow-sep" aria-hidden="true">·</span>
-            <span class="att-hero-eyebrow-text">Design</span>
-            <span class="att-hero-eyebrow-sep" aria-hidden="true">·</span>
-            <span class="att-hero-eyebrow-text">Development</span>
-            <span class="att-hero-eyebrow-sep" aria-hidden="true">·</span>
-            <span class="att-hero-eyebrow-text">Growth</span>
+          <div class="att-hero-identity">
+            <div class="att-hero-eyebrow">
+              <span class="att-hero-eyebrow-dot" aria-hidden="true"></span>
+              <span class="att-hero-eyebrow-text">Dinesh · Founder of amortree</span>
+            </div>
+            <span class="att-hero-role">Independent Digital Consultant</span>
           </div>
 
           <!-- Headline -->
           <h1 class="att-hero-title">
-            <span class="att-hero-title-line att-line-solid">Websites That</span>
-            <span class="att-hero-title-line att-line-solid">Build Trust.</span>
-            <span class="att-hero-title-line att-line-accent">Generate Leads.</span>
-            <span class="att-hero-title-line att-line-outline">Drive Growth.</span>
+            <span class="att-hero-title-line att-line-solid">Ideas Into</span>
+            <span class="att-hero-title-line att-line-solid">Powerful Digital</span>
+            <span class="att-hero-title-line att-line-accent">Experiences.</span>
           </h1>
 
           <!-- Subtitle -->
           <p class="att-hero-sub">
-            Your website shouldn't just exist-it should generate qualified enquiries, build credibility, and support your sales team every day.
-            <!-- We combine strategy, UX, development, SEO, and AI-ready optimization to create websites that become your highest-performing business asset. -->
+            I'm Dinesh, an independent digital consultant, designer and developer. Through amortree, I work directly with startups, entrepreneurs and growing businesses on thoughtful design, custom website development, UI/UX, SEO and digital growth.
           </p>
 
           <!-- Positioning line -->
           <p class="att-hero-position">
-            Designed for businesses that are ready to grow - not just go online.
+            Design with purpose. Build with technology. Grow with confidence.
           </p>
 
           <!-- CTAs -->
           <div class="att-hero-ctas">
             <a class="att-hero-btn att-btn-primary"
               href="https://wa.me/917975859061/?text=I%27d%20like%20to%20book%20a%20free%20strategy%20call.">
-              Book Your Free Strategy Call
+              Start a Project
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
             <a href="/projects" class="att-hero-btn att-btn-ghost">
-              See Client Results
+              View Selected Projects
             </a>
           </div>
 
           <!-- Trust strip -->
           <div class="att-hero-trust">
-            <span>🔒 Only 5 new businesses onboarded each month</span>
+            <span>One creative partner</span>
             <span aria-hidden="true">·</span>
-            <span>Senior team execution</span>
+            <span>Direct communication</span>
             <span aria-hidden="true">·</span>
-            <span>No outsourcing</span>
+            <span>From first idea to final launch</span>
           </div>
         </div>
 
         <!-- ── Right: Live proof panel ── -->
         <div class="att-hero-panel">
 
-          <AuditWidget />
+          <figure class="att-founder-card">
+            <img :src="dineshFounderImg" alt="Dinesh, founder of amortree" fetchpriority="high" />
+            <figcaption class="att-founder-caption">
+              <strong>Dinesh</strong>
+              <span>Founder · Independent Digital Consultant</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
 
@@ -854,13 +858,30 @@ onBeforeUnmount(() => {
       </ul>
     </div>
 
+    <GrowthJourney />
+
+    <section class="att-home-audit" aria-labelledby="home-audit-title">
+      <div class="att-home-audit-inner">
+        <div>
+          <span class="att-home-audit-kicker att-hero-eyebrow att-hero-eyebrow--light">
+            <span class="att-hero-eyebrow-dot" aria-hidden="true"></span>
+            <span class="att-hero-eyebrow-text">A useful place to start</span>
+          </span>
+          <h2 id="home-audit-title">Find the next opportunity in your website.</h2>
+          <p>Get a quick, practical audit from Dinesh and see what could work better.</p>
+        </div>
+        <AuditWidget />
+      </div>
+    </section>
+
     <section class="att-audience-section" aria-labelledby="audience-title">
       <div class="att-audience-glow" aria-hidden="true"></div>
       <div class="att-audience-inner">
         <div class="att-audience-header">
           <div class="att-audience-intro">
-            <span class="att-audience-kicker inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em]">
-              <span class="text-ly">Who We Work With</span>
+            <span class="att-audience-kicker att-hero-eyebrow att-hero-eyebrow--light">
+              <span class="att-hero-eyebrow-dot" aria-hidden="true"></span>
+              <span class="att-hero-eyebrow-text">Who We Work With</span>
             </span>
             <h2 id="audience-title" class="att-audience-title font-display font-bold text-dark">
               Not Every Business Needs a Better Website.<br />
@@ -1662,16 +1683,6 @@ onBeforeUnmount(() => {
   filter: blur(70px);
 }
 
-.att-hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.4;
-}
-
 .att-audience-section {
   position: relative;
   overflow: hidden;
@@ -1807,9 +1818,18 @@ onBeforeUnmount(() => {
   gap: 0;
 }
 
+.att-hero-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .65rem;
+  margin-bottom: 2rem;
+}
+
 // Eyebrow
 .att-hero-eyebrow {
   display: inline-flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.5rem;
   padding: 0.45rem 1rem;
@@ -1817,9 +1837,20 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   background: rgba(250,204,21,0.06);
   width: fit-content;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   will-change: transform, opacity;
+  box-sizing: border-box;
+  max-width: 100%;
 }
+
+.att-hero-eyebrow--light {
+  border-color: rgba(122, 98, 0, .24);
+  background: rgba(229, 197, 53, .08);
+}
+
+.att-hero-eyebrow--light .att-hero-eyebrow-text { color: #806700; }
+.att-hero-eyebrow--light .att-hero-eyebrow-dot { background: #aa8900; }
+.att-hero-eyebrow--light .att-hero-eyebrow-sep { color: rgba(122, 98, 0, .4); }
 
 .att-hero-eyebrow-dot {
   width: 6px;
@@ -1836,6 +1867,8 @@ onBeforeUnmount(() => {
 }
 
 .att-hero-eyebrow-text {
+  flex: 0 1 auto;
+  white-space: nowrap;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -1845,6 +1878,15 @@ onBeforeUnmount(() => {
   @media (max-width: 768px) {
     font-size: 0.625rem;
   }
+}
+
+.att-hero-role {
+  color: #facc15;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.35;
+  text-transform: uppercase;
 }
 
 .att-hero-eyebrow-sep {
@@ -1973,6 +2015,77 @@ onBeforeUnmount(() => {
 }
 
 // ── Right panel ───────────────────────────────────────────────────
+.att-founder-card {
+  position: relative;
+  width: min(100%, 31rem);
+  aspect-ratio: 4 / 4.4;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 1.5rem;
+  background: #15191c;
+  box-shadow: 0 30px 90px rgba(0,0,0,.32);
+}
+
+.att-founder-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.att-founder-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: 3.25rem 1.5rem 1.35rem;
+  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.82));
+}
+
+.att-founder-caption strong { font-size: 1.2rem; }
+.att-founder-caption span { color: #d0d0d0; font-size: .86rem; }
+
+.att-home-audit {
+  padding: clamp(3rem, 7vw, 6rem) 1.5rem;
+  background: #f6f7f8;
+}
+
+.att-home-audit-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(320px, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.att-home-audit-kicker {
+  color: #636b73;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.att-home-audit h2 {
+  margin: .8rem 0;
+  color: #202124;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.att-home-audit p { max-width: 30rem; color: #555b64; line-height: 1.7; }
+
+@media (max-width: 768px) {
+  .att-home-audit-inner { grid-template-columns: 1fr; }
+}
+
 .att-hero-panel {
   position: relative;
   will-change: transform, opacity;
@@ -2245,6 +2358,9 @@ onBeforeUnmount(() => {
 // ── Responsive ────────────────────────────────────────────────────
 @media (max-width: 640px) {
   .att-hero-title { font-size: clamp(3rem, 8vw, 3.2rem); }
+  .att-hero-eyebrow { gap: .45rem; padding: .42rem .72rem; }
+  .att-hero-eyebrow-text { font-size: .58rem; letter-spacing: .09em; }
+  .att-hero-role { font-size: .58rem; letter-spacing: .1em; }
   .att-hero-ctas  { 
     display: grid;
     justify-content: center; 

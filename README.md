@@ -1,10 +1,10 @@
-# Amortree Tech
+# amortree
 
-Welcome to **Amortree Tech**’s official repository! We are a technology-driven company providing innovative solutions to businesses looking to grow and thrive in today’s fast-paced digital landscape. Our expertise lies in web development, mobile applications, digital marketing, and cloud solutions, aimed at empowering businesses with cutting-edge technology.
+Welcome to **amortree**, Freelance services from Dinesh under the business name amortree. This project contains the website for his web development, design, digital marketing, and cloud services.
 
-## About Amortree Tech
+## About amortree
 
-At Amortree Tech, we believe in crafting tailor-made solutions that fit your business needs. Our team of experts collaborates closely with clients to deliver custom software, scalable applications, and digital strategies that drive success.
+Dinesh works directly with clients to deliver tailored websites, software, and digital strategies that support their goals.
 
 ### Key Services:
 
@@ -13,7 +13,7 @@ At Amortree Tech, we believe in crafting tailor-made solutions that fit your bus
 - **Digital Marketing**: SEO, SMM, and PPC to enhance your brand's visibility.
 - **Cloud Solutions**: Robust, secure, and scalable cloud-based services.
 
-For more details about our services, please visit our website: [Amortree Tech](https://amortree.com/)
+For more details about our services, please visit our website: [amortree](https://amortree.com/)
 
 ## Social Media
 
@@ -26,7 +26,7 @@ Follow us on our social media platforms to stay updated with our latest news, pr
 
 ## Contact Us
 
-If you have any questions or need further information, feel free to reach out to us via our website [Amortree Tech](https://amortree.com/contact) or through any of our social media channels.
+If you have any questions or need further information, feel free to reach out to us via our website [amortree](https://amortree.com/contact) or through any of our social media channels.
 
 ## git commands
 

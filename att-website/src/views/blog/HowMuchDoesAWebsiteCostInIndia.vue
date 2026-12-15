@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -52,7 +52,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <h1 class="att-blog-title">How Much Does a <span class="att-blog-title-accent">Website</span> Really Cost in 2026?</h1>
                 <p class="att-blog-dek">A transparent, no-fluff pricing guide for small business owners in India - what actually drives the cost, how the build process works, and how to avoid overpaying (or underpaying).</p>
                 <div class="att-blog-meta">
-                    <span>Amortree Tech</span>
+                    <span>amortree</span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
                     <span>Published <strong>Jun 20, 2026</strong></span>
                     <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
