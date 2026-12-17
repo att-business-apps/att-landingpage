@@ -1,4 +1,5 @@
 <script setup>
+import DotShape from "@/components/DotShape.vue";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -381,12 +382,7 @@ onBeforeUnmount(() => {
         <div
           style="position: relative; will-change: transform; transform: perspective(2000px) rotateX(-0.32deg) rotateY(-11.76deg) scale3d(1, 1, 1);"
         >
-          <img
-            src="../assets/img/amorboy/am-service.png"
-            class="w-75 animate__animated slideInRight"
-            style="animation-duration: 3s"
-            alt="Illustration"
-          />
+          <DotShape shape="chart" class="w-75" />
         </div>
       </div>
     </div>
@@ -659,7 +655,7 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
   background: #facc15;
   color: #0f172a;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -949,7 +945,7 @@ onBeforeUnmount(() => {
 }
 
 .pv-addon-card-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -989,7 +985,7 @@ onBeforeUnmount(() => {
 }
 
 .pv-addon-card-price-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1081,7 +1077,7 @@ onBeforeUnmount(() => {
 .pv-faq-tab.pv-tab-active .pv-tab-q { color: #0f172a; font-weight: 700; }
 
 .pv-tab-num {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.15em;
   color: #94a3b8;
@@ -1164,7 +1160,7 @@ onBeforeUnmount(() => {
 }
 
 .pv-cta-eyebrow {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   font-weight: 700;

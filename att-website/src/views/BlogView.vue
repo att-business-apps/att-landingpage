@@ -355,7 +355,7 @@ onMounted(() => {
 
 .att-blog-idx-eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
   text-transform: uppercase; color: #facc15;
   border: 1px solid rgba(250,204,21,0.22);
   background: rgba(250,204,21,0.06);
@@ -421,7 +421,7 @@ onMounted(() => {
 
 .att-blog-idx-featured-tag {
   position: absolute; top: 1.5rem; right: 2rem;
-  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em;
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em;
   text-transform: uppercase; color: #facc15;
 
   @media (max-width: 860px) { position: static; margin-bottom: 1rem; }
@@ -537,7 +537,7 @@ onMounted(() => {
 // ── Shared: category pill + meta ─────────────────────────────────────────────
 .att-blog-idx-cat {
   display: inline-block; align-self: flex-start;
-  font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em;
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em;
   text-transform: uppercase; color: #0f172a;
   background: rgba(250,204,21,0.18);
   border: 1px solid rgba(250,204,21,0.35);

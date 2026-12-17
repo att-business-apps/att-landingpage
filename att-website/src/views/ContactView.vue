@@ -1,4 +1,5 @@
 <script setup>
+import DotShape from "@/components/DotShape.vue";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -162,12 +163,7 @@ onBeforeUnmount(() => {
         </div>
         <div class="banner-thumbnail" style="right: -200px">
           <div>
-            <img
-              src="../assets/img/amorboy/am-contact.png"
-              class="w-75 animate__animated slideInRight"
-              style="animation-duration: 3s"
-              alt="Illustration"
-            />
+            <DotShape shape="mail" class="w-75" />
           </div>
         </div>
       </div>
@@ -319,7 +315,7 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 // ─── Shared section label ───────────────────────────────────────────────────
 .att-section-label {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--color-primaryR, #dc3c2d);

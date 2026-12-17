@@ -1,573 +1,640 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import * as THREE from "three";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
 import AuditWidget from "@/components/AuditWidget.vue";
-import dineshPortrait from "@/assets/img/team/dinesh-founder.png";
+import ClientsWall from "@/components/ClientsWall.vue";
+import SiteCheck from "@/components/SiteCheck.vue";
+import heroBackground from "@/assets/img/banner-bg.svg";
 import verdeScreen from "@/assets/img/project/c18/project-thum-vc.png";
 import velourahScreen from "@/assets/img/project/c17/project-thum-vl.png";
 import rakshaScreen from "@/assets/img/project/c12/project-thum-rr.png";
-
-gsap.registerPlugin(ScrollTrigger);
+import solvedCubeLogo from "@/assets/img/project/c2/scit-logo.png";
+import microrelicLogo from "@/assets/img/clients-logo/microrelic.svg";
+import sprLogo from "@/assets/img/project/c6/spr-logo.svg";
+import saveDeskLogo from "@/assets/img/project/c7/logo-sd.png";
+import samsiddhiLogo from "@/assets/img/project/c9/icon-sd.svg";
+import rakshaLogo from "@/assets/img/project/c12/rr-logo-Horizontal.svg";
+import alShamilLogo from "@/assets/img/project/c5/alshamil-logo-user.svg";
+import alinSalonLogo from "@/assets/img/clients-logo/alinsalon.png";
+import snnRealtyLogo from "@/assets/img/clients-logo/snnrealty.png";
+import verdeLogo from "@/assets/img/clients-logo/theverdecozyco.png";
+import velourahLogo from "@/assets/img/clients-logo/velourah.png";
+import parvatLogo from "@/assets/img/clients-logo/parvat.png";
+import steadyAssetLogo from "@/assets/img/clients-logo/steadyasset.png";
+import visonVerseLogo from "@/assets/img/clients-logo/visonverse.png";
+import uaeLinksLogo from "@/assets/img/clients-logo/uaelinks.png";
+import pradvithLogo from "@/assets/img/clients-logo/pradvith.png";
+import wurfelLogo from "@/assets/img/clients-logo/wurfel.png";
 
 const page = ref(null);
-const canvas = ref(null);
-const activeScreen = ref(0);
-const activeStory = ref(0);
-const stories = [
+
+const PageScene = defineAsyncComponent(() => import("@/components/PageScene.vue"));
+const showScene = ref(false);
+let sceneTimer;
+const queueScene = () => { sceneTimer = window.setTimeout(() => { showScene.value = true; }, 600); };
+onMounted(() => {
+  if (window.innerWidth <= 720) return;
+  if (document.readyState === "complete") queueScene();
+  else window.addEventListener("load", queueScene, { once: true });
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("load", queueScene);
+  window.clearTimeout(sceneTimer);
+});
+
+const projects = [
   {
-    label: "Plan",
-    title: "Make the value clear.",
-    copy: "A warm, considered storefront helps people discover the right pieces for a home that feels like theirs.",
-    signal: "Strategy before screens",
-    project: "The Verde Cozy Co",
-    discipline: "E-commerce · Home décor",
+    name: "The Verde Cozy Co",
+    type: "E-commerce · Home décor",
+    summary: "A warm storefront that makes thoughtful home finds easier to discover.",
     image: verdeScreen,
-    alt: "The Verde Cozy Co storefront design, from its welcoming homepage to product collections",
+    alt: "The Verde Cozy Co online store and home décor collection",
     href: "/project/the-verde-cozy-co",
+    tone: "verde",
   },
   {
-    label: "Design",
-    title: "Make choosing feel easy.",
-    copy: "Velourah brings curated gifts, clear collections, and a direct ordering path into one elegant experience.",
-    signal: "Useful by design",
-    project: "Velourah",
-    discipline: "E-commerce · Luxury gifting",
+    name: "Velourah",
+    type: "E-commerce · Luxury gifting",
+    summary: "Curated collections and a clear ordering journey for considered gifting.",
     image: velourahScreen,
-    alt: "Velourah luxury gifting website, featuring its brand story and curated product collections",
+    alt: "Velourah luxury gifting website and curated product collection",
     href: "/project/velourah",
+    tone: "velourah",
   },
   {
-    label: "Grow",
-    title: "Build trust before hello.",
-    copy: "A confident identity and clear digital presence help people feel ready to start a real estate conversation.",
-    signal: "Built to improve",
-    project: "Raksha Realty",
-    discipline: "Brand · Real estate",
+    name: "Raksha Realty",
+    type: "Brand · Real estate",
+    summary: "A confident digital presence designed to build trust before the first call.",
     image: rakshaScreen,
-    alt: "Raksha Realty brand and website experience for a modern real estate advisory",
+    alt: "Raksha Realty website for a modern real estate advisory",
     href: "/project/raksha-realty",
+    tone: "raksha",
   },
 ];
 
-let renderer;
-let scene;
-let camera;
-let filmMaterial;
-let placeholderTexture;
-let filmTextures = [];
-let resizeObserver;
-let context;
-let storyTimer;
-let manualStoryTimer;
-let currentTextureIndex = 0;
-let reducedMotion = false;
+const services = [
+  { icon: "website", short: "Build", title: "Website design & development", copy: "A clear, fast website shaped around your customers, business goals, and next step.", outcome: "Build trust and earn more enquiries", href: "/website-design", label: "Explore website design" },
+  { icon: "experience", short: "Improve", title: "UI/UX design", copy: "Useful journeys and thoughtful interfaces that make complex things easier to use.", outcome: "Make every step feel easier", href: "/ui-ux-design", label: "Explore UI/UX design" },
+  { icon: "commerce", short: "Convert", title: "E-commerce & Shopify", copy: "A better storefront experience, from product discovery through checkout.", outcome: "Turn browsing into confident buying", href: "/ecommerce-development", label: "Explore e-commerce" },
+  { icon: "growth", short: "Grow", title: "SEO & digital growth", copy: "Practical improvements that help the right people find you and take action.", outcome: "Reach people ready to take action", href: "/seo", label: "Explore SEO & growth" },
+];
 
-function setActiveScreen(index) {
-  activeScreen.value = index;
-  if (index === 1) startStoryTimer();
-  else {
-    stopStoryTimer();
-    window.clearTimeout(manualStoryTimer);
-    manualStoryTimer = undefined;
-  }
-}
+const clients = [
+  { name: "The Verde Cozy Co", plate: "#2e2a27", zoom: 1.3, logo: verdeLogo, href: "/project/the-verde-cozy-co" },
+  { name: "Velourah", plate: "#ebe3dc", logo: velourahLogo, href: "/project/velourah" },
+  { name: "SteadyAsset", logo: steadyAssetLogo, href: "/project/steadyasset" },
+  { name: "Al-Shamil", logo: alShamilLogo, href: "/project/al-shamil-computers" },
+  { name: "UAE Links", plate: "#f7f7fe", logo: uaeLinksLogo, href: "/project/uae-links" },
+  { name: "VisonVerse Technology", logo: visonVerseLogo, href: "/project/visonverse" },
+  { name: "Alin Salon", plate: "#0d0d0d", logo: alinSalonLogo, href: "/project/alin-salon" },
+  { name: "SNN Realty", plate: "#050505", logo: snnRealtyLogo, href: "/project/snn-realty" },
+  { name: "Parvat", plate: "#fff3e6", logo: parvatLogo, href: "/project/parvat" },
+  { name: "Raksha Realty", logo: rakshaLogo, href: "/project/raksha-realty" },
+  { name: "SaveDesk", logo: saveDeskLogo, href: "/project/savedesk" },
+  { name: "Microrelic Technologies", logo: microrelicLogo, href: "/project/microrelic" },
+  { name: "SolvedCube IT Solutions", logo: solvedCubeLogo, href: "/project/solved-cube-it-solutions" },
+  { name: "Samsiddhi Designs", logo: samsiddhiLogo, href: "/project/samsiddhi-designs" },
+  { name: "SPR Real Estate", logo: sprLogo, href: "/projects" },
+  { name: "Pradvith", logo: pradvithLogo, href: "/projects" },
+  { name: "Wurfel", plate: "#050505", logo: wurfelLogo, href: "/projects" },
+];
+const steps = [
+  { title: "Understand", copy: "I start with your business, customers, current challenges, and the outcome you need." },
+  { title: "Plan", copy: "I map the content, structure, and priorities before moving into design." },
+  { title: "Design & build", copy: "Your site is created, reviewed with you, and refined around real user needs." },
+  { title: "Launch & improve", copy: "After launch, I can use feedback and data to keep making the experience better." },
+];
 
-function loadTexture(source) {
-  return new Promise((resolve, reject) => {
-    new THREE.TextureLoader().load(source, (texture) => {
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.minFilter = THREE.LinearMipmapLinearFilter;
-      texture.magFilter = THREE.LinearFilter;
-      resolve(texture);
-    }, undefined, reject);
+const reviews = [
+  {
+    quote: "They were highly understanding of our needs, thoughtful in their design approach, and very practical in aligning their ideas with our vision.",
+    author: "Ganesh Moorthy",
+    role: "Founder, Raksha Realty",
+    logo: new URL("../assets/img/project/c12/icon-rr.svg", import.meta.url).href,
+  },
+  {
+    quote: "They did an excellent job on our website. The site looks exactly how we envisioned it and performs better than we hoped.",
+    author: "Suresh Babu",
+    role: "Founder, SPR Real Estate",
+    logo: new URL("../assets/img/project/c6/spr-logo.svg", import.meta.url).href,
+  },
+  {
+    quote: "Amortree is a pleasure to work with. They're responsive, professional, and always willing to go the extra mile.",
+    author: "Bharathkumar MS",
+    role: "Manager, Samsiddhi Designs",
+    logo: new URL("../assets/img/project/c9/icon-sd.svg", import.meta.url).href,
+  },
+];
+
+const activeReview = ref(0);
+
+const showMobileBar = ref(false);
+let barObserver;
+onMounted(() => {
+  const targets = [page.value?.querySelector(".home-hero"), page.value?.querySelector("#contact")].filter(Boolean);
+  const onScreen = new Map();
+  barObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => onScreen.set(entry.target, entry.isIntersecting));
+    showMobileBar.value = ![...onScreen.values()].some(Boolean);
   });
-}
-
-function createFilmScene() {
-  if (!canvas.value) return;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas.value, alpha: true, antialias: true, powerPreference: "low-power" });
-  } catch {
-    page.value?.classList.add("am-home-no-webgl");
-    return;
-  }
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setSize(canvas.value.clientWidth, canvas.value.clientHeight, false);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  scene = new THREE.Scene();
-  camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 2);
-  camera.position.z = 1;
-  const textures = stories.map((story) => loadTexture(story.image));
-  placeholderTexture = new THREE.DataTexture(new Uint8Array([9, 12, 17, 255]), 1, 1);
-  placeholderTexture.needsUpdate = true;
-  filmMaterial = new THREE.ShaderMaterial({
-    uniforms: {
-      uCurrent: { value: placeholderTexture },
-      uNext: { value: placeholderTexture },
-      uMix: { value: 0 },
-      uScreenAspect: { value: 1 },
-      uCurrentAspect: { value: 1 },
-      uNextAspect: { value: 1 },
-    },
-    vertexShader: `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = vec4(position.xy, 0.0, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform sampler2D uCurrent;
-      uniform sampler2D uNext;
-      uniform float uMix;
-      uniform float uScreenAspect;
-      uniform float uCurrentAspect;
-      uniform float uNextAspect;
-      varying vec2 vUv;
-      vec2 coverUv(vec2 uv, float imageAspect) {
-        if (imageAspect > uScreenAspect) {
-          uv.x = (uv.x - 0.5) * (uScreenAspect / imageAspect) + 0.5;
-        } else {
-          uv.y = (uv.y - 0.5) * (imageAspect / uScreenAspect) + 0.5;
-        }
-        return uv;
-      }
-      void main() {
-        vec2 uv = vUv;
-        vec4 first = texture2D(uCurrent, coverUv(uv, uCurrentAspect));
-        vec4 second = texture2D(uNext, coverUv(uv, uNextAspect));
-        vec4 frame = mix(first, second, uMix);
-        float vignette = 0.78 + 0.22 * (1.0 - smoothstep(0.2, 0.9, distance(vUv, vec2(0.5))));
-        vec3 imageTone = pow(max(frame.rgb, vec3(0.0)), vec3(0.72)) * vec3(0.92, 0.95, 1.0);
-        vec3 baseTone = vec3(0.025, 0.035, 0.05);
-        vec3 color = mix(baseTone, imageTone, frame.a * 0.43 * vignette);
-        gl_FragColor = vec4(color, 1.0);
-      }
-    `,
-    depthWrite: false,
-    depthTest: false,
-  });
-  const filmPlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), filmMaterial);
-  scene.add(filmPlane);
-
-  Promise.all(textures).then((loadedTextures) => {
-    if (!filmMaterial) {
-      loadedTextures.forEach((texture) => texture.dispose());
-      return;
-    }
-    filmTextures = loadedTextures;
-    filmMaterial.uniforms.uCurrent.value = filmTextures[0];
-    filmMaterial.uniforms.uNext.value = filmTextures[0];
-    filmMaterial.uniforms.uCurrentAspect.value = filmTextures[0].image.width / filmTextures[0].image.height;
-    filmMaterial.uniforms.uNextAspect.value = filmMaterial.uniforms.uCurrentAspect.value;
-    if (activeStory.value !== 0) setStory(activeStory.value);
-    renderer.render(scene, camera);
-  }).catch(() => page.value?.classList.add("am-home-no-webgl"));
-
-  const resize = () => {
-    if (!canvas.value || !renderer || !camera) return;
-    const width = canvas.value.clientWidth;
-    const height = canvas.value.clientHeight;
-    if (!width || !height) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(width, height, false);
-    filmMaterial.uniforms.uScreenAspect.value = width / height;
-    renderer.render(scene, camera);
-  };
-  resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(canvas.value);
-  renderer.render(scene, camera);
-}
-
-function setStory(index, manualSelection = false) {
-  activeStory.value = index;
-  if (manualSelection) {
-    stopStoryTimer();
-    window.clearTimeout(manualStoryTimer);
-    manualStoryTimer = window.setTimeout(() => {
-      manualStoryTimer = undefined;
-      startStoryTimer();
-    }, 12000);
-  }
-  if (filmMaterial && filmTextures[index] && index !== currentTextureIndex) {
-    gsap.killTweensOf(filmMaterial.uniforms.uMix);
-    filmMaterial.uniforms.uNext.value = filmTextures[index];
-    filmMaterial.uniforms.uNextAspect.value = filmTextures[index].image.width / filmTextures[index].image.height;
-    filmMaterial.uniforms.uMix.value = 0;
-    const finishTransition = () => {
-      filmMaterial.uniforms.uCurrent.value = filmTextures[index];
-      filmMaterial.uniforms.uCurrentAspect.value = filmMaterial.uniforms.uNextAspect.value;
-      filmMaterial.uniforms.uMix.value = 0;
-      currentTextureIndex = index;
-    };
-    if (reducedMotion) {
-      finishTransition();
-      renderer?.render(scene, camera);
-    }
-    else gsap.to(filmMaterial.uniforms.uMix, {
-      value: 1,
-      duration: 1.2,
-      ease: "sine.inOut",
-      onUpdate: () => renderer?.render(scene, camera),
-      onComplete: () => {
-        finishTransition();
-        renderer?.render(scene, camera);
-      },
-    });
-  }
-  if (!reducedMotion) {
-    if (activeScreen.value === 1) {
-      nextTick(() => {
-        gsap.fromTo(".am-experience-title, .am-experience-body", { y: 6, autoAlpha: 0.82 }, { y: 0, autoAlpha: 1, duration: 0.28, stagger: 0.03, ease: "power1.out" });
-      });
-    }
-  }
-}
-
-function startStoryTimer() {
-  if (reducedMotion || storyTimer) return;
-  storyTimer = window.setInterval(() => {
-    if (document.visibilityState === "visible") {
-      setStory((activeStory.value + 1) % stories.length);
-    }
-  }, 6500);
-}
-
-function stopStoryTimer() {
-  window.clearInterval(storyTimer);
-  storyTimer = undefined;
-}
-
-function scrollToScreen(index) {
-  const screen = ["intro", "journey", "contact"][index];
-  const target = page.value?.querySelector(`[data-screen="${screen}"]`);
-  target?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-}
-
-onMounted(async () => {
-  document.documentElement.classList.add("am-home-snap-mode");
-  reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  await nextTick();
-  createFilmScene();
-  setActiveScreen(0);
-
-  context = gsap.context(() => {
-    if (!reducedMotion) {
-      gsap.timeline({ defaults: { ease: "power3.out" } })
-        .from(".am-home-hero .am-home-eyebrow", { y: 16, autoAlpha: 0, duration: 0.45 })
-        .from(".am-home-title-line", { y: 42, autoAlpha: 0, duration: 0.72, stagger: 0.1 }, "-=0.12")
-        .from(".am-home-intro, .am-home-actions", { y: 18, autoAlpha: 0, duration: 0.48, stagger: 0.1 }, "-=0.28")
-        .from(".am-audit-wrap", { x: 36, autoAlpha: 0, duration: 0.75 }, "-=0.5");
-
-      gsap.utils.toArray(".am-home-reveal").forEach((element) => {
-        gsap.from(element, {
-          y: 28,
-          autoAlpha: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          scrollTrigger: { trigger: element, start: "top 84%", once: true },
-        });
-      });
-    }
-
-    ["intro", "journey", "contact"].forEach((screen, index) => {
-      ScrollTrigger.create({
-        trigger: `[data-screen="${screen}"]`,
-        start: "top 55%",
-        end: "bottom 45%",
-        onEnter: () => setActiveScreen(index),
-        onEnterBack: () => setActiveScreen(index),
-      });
-    });
-
-  }, page.value);
-  requestAnimationFrame(() => ScrollTrigger.refresh());
+  targets.forEach((target) => barObserver.observe(target));
 });
+onBeforeUnmount(() => barObserver?.disconnect());
+const currentYear = new Date().getFullYear();
 
-onBeforeUnmount(() => {
-  stopStoryTimer();
-  window.clearTimeout(manualStoryTimer);
-  document.documentElement.classList.remove("am-home-snap-mode");
-  context?.revert();
-  resizeObserver?.disconnect();
-  filmTextures.forEach((texture) => texture.dispose());
-  placeholderTexture?.dispose();
-  if (renderer) {
-    renderer.dispose();
-    renderer.forceContextLoss();
-  }
-  scene?.traverse((object) => object.geometry?.dispose?.());
-  filmMaterial?.dispose();
-  filmMaterial = null;
-});
+onMounted(() => document.documentElement.classList.add("am-home-scroll"));
+onBeforeUnmount(() => document.documentElement.classList.remove("am-home-scroll"));
+
+const faqs = [
+  {
+    question: "How much does a website project cost?",
+    answer: "Projects on the site typically range from ₹50,000 to ₹5,00,000, depending on scope—from a focused landing page to a larger website with integrations. I’ll provide a clear estimate after understanding what you need.",
+  },
+  {
+    question: "How long does a project take?",
+    answer: "Many projects take around 4–10 weeks from planning to launch. The timeline depends on the scope, feedback, and content readiness, and we agree on milestones before work begins.",
+  },
+  {
+    question: "Can you help beyond the website build?",
+    answer: "Yes. Support can include strategy, UI/UX, development, SEO, e-commerce, analytics, and ongoing improvements. I’ll choose the parts that fit your goals.",
+  },
+  {
+    question: "What kinds of businesses do you work with?",
+    answer: "I work with founders and growing businesses, including real estate, professional services, SaaS and technology, healthcare, manufacturing, and e-commerce teams.",
+  },
+  {
+    question: "What happens after I get in touch?",
+    answer: "We’ll discuss your goals and current website, identify the most useful next step, and agree on scope and an estimate. There’s no pressure to proceed.",
+  },
+];
 </script>
 
 <template>
-  <main ref="page" class="am-home" :class="`is-screen-${activeScreen}`">
-    <canvas ref="canvas" class="am-webgl-canvas" aria-hidden="true"></canvas>
-    <section class="am-home-screen am-home-hero" data-screen="intro" aria-labelledby="am-home-title">
-      <div class="am-home-noise" aria-hidden="true"></div>
-
-      <div class="am-home-layout">
-        <div class="am-home-copy">
-          <div class="am-home-eyebrow"><span></span> Dinesh <i></i> Independent digital consultant</div>
-          <h1 id="am-home-title" class="am-home-title">
-            <span class="am-home-title-line">Turn your website</span>
-            <span class="am-home-title-line">into your next</span>
-            <span class="am-home-title-line am-home-title-accent">source of leads.</span>
-          </h1>
-          <p class="am-home-intro">I’m Dinesh. Through <strong>amortree</strong>, I design and build digital experiences that help good businesses get noticed, earn trust, and win the next conversation.</p>
-          <div class="am-home-actions">
-            <a class="am-button am-button--gold" href="#contact">Tell me about your project <span aria-hidden="true">↗</span></a>
-            <button class="am-button am-button--text" type="button" @click="scrollToScreen(1)">See how it works <span aria-hidden="true">↓</span></button>
+  <PageScene v-if="showScene" />
+  <main ref="page" class="home-page">
+    <a class="home-skip-link" href="#work">Skip to our work</a>
+    <section class="home-hero" :style="{ '--home-hero-art': `url(${heroBackground})` }" aria-labelledby="home-title">
+      <div class="home-hero-grid" aria-hidden="true"></div>
+      <div class="home-container home-hero-layout">
+        <div class="home-hero-copy">
+          <div class="home-kicker"><span class="home-kicker-dot"></span>Dini <i></i> Independent digital consultant</div>
+          <h1 id="home-title">Websites that earn trust <span>and turn visits into enquiries.</span></h1>
+          <p class="home-hero-lede">I’m Dinesh, an independent digital consultant. Through <strong>amortree</strong>, I design and build websites that make the next step clear.</p>
+          <div class="home-hero-actions">
+            <a class="home-button home-button-secondary" href="#contact">Talk about your project</a>
           </div>
-          <a class="am-mobile-audit-cta" href="/audit">Get a free website audit <span aria-hidden="true">↗</span></a>
-          <div class="am-home-proof"><img :src="dineshPortrait" alt="" /><span>Work directly with Dinesh</span><i></i><span>From first idea to launch</span></div>
+          <figure class="home-hero-proof">
+            <blockquote>“Very practical in aligning their ideas with our vision.”</blockquote>
+            <figcaption>Ganesh Moorthy, Founder, Raksha Realty</figcaption>
+          </figure>
         </div>
 
-        <div class="am-audit-wrap">
-          <div class="am-audit-byline"><img :src="dineshPortrait" alt="" /><div><strong>A quick, useful first step</strong><span>Website audit with Dinesh</span></div><span class="am-live-dot" aria-hidden="true"></span></div>
+        <aside id="audit" class="home-audit-panel" aria-label="Free website audit">
           <AuditWidget />
-          <p class="am-audit-footnote">No pressure. Just a clearer view of what to improve.</p>
-        </div>
+          <p class="home-audit-note">A useful first step. No pressure to proceed.</p>
+        </aside>
       </div>
-
-      <div class="am-home-bottomline"><span>Independent by nature. Digital by passion.</span><button type="button" @click="scrollToScreen(1)">Scroll to explore <b aria-hidden="true">↓</b></button></div>
+      <a class="home-scroll-cue" href="#work"><span></span>Explore the work</a>
     </section>
 
-    <section id="am-home-experience" class="am-home-screen am-home-experience" data-screen="journey" aria-labelledby="am-experience-title">
-      <div class="am-experience-layout">
-        <div class="am-experience-copy am-home-reveal">
-          <div class="am-home-eyebrow am-home-eyebrow--muted"><span></span> Designed to move people forward</div>
-          <div class="am-experience-step"><span>{{ stories[activeStory].signal }}</span></div>
-          <h2 id="am-experience-title" class="am-experience-title">{{ stories[activeStory].title }}</h2>
-          <p class="am-experience-body">{{ stories[activeStory].copy }}</p>
-          <div class="am-story-switch" role="tablist" aria-label="Explore selected website work">
-            <button v-for="(story, index) in stories" :key="story.label" type="button" role="tab" :aria-selected="activeStory === index" :class="{ 'is-active': activeStory === index }" @click="setStory(index, true)">
-              {{ story.label }}
-            </button>
-          </div>
-          <a class="am-inline-link" href="/services">Explore what I do <span aria-hidden="true">↗</span></a>
+    <section class="home-client-wall home-section" aria-labelledby="clients-title">
+      <ClientsWall :clients="clients" />
+    </section>
+
+    <section id="work" class="home-section home-work" aria-labelledby="work-title">
+      <div class="home-container">
+        <div class="home-section-heading home-work-heading">
+          <div><span class="home-eyebrow">Selected projects</span><h2 id="work-title">Work shaped around<br /><em>real business needs.</em></h2></div>
+          <a class="home-text-link" href="/projects">See all projects <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="am-project-film-caption" :href="stories[activeStory].href"><span><i>Selected project</i><strong>{{ stories[activeStory].project }}</strong><small>{{ stories[activeStory].discipline }}</small></span><span class="am-showcase-prompt">Explore case study <b aria-hidden="true">↗</b></span></a>
+        <div class="home-project-grid">
+          <a v-for="project in projects" :key="project.name" class="home-project-card" :class="`home-project-${project.tone}`" :href="project.href">
+            <div class="home-project-image"><img :src="project.image" :alt="project.alt" loading="lazy" decoding="async" /><span class="home-project-open" aria-hidden="true">↗</span></div>
+            <div class="home-project-copy"><span>{{ project.type }}</span><h3>{{ project.name }}</h3><p>{{ project.summary }}</p><b>View project <span aria-hidden="true">↗</span></b></div>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="am-home-screen am-home-contact" data-screen="contact" aria-labelledby="am-contact-title">
-      <div class="am-contact-glow" aria-hidden="true"></div>
-      <div class="am-contact-layout">
-        <div class="am-contact-copy am-home-reveal">
-          <div class="am-home-eyebrow"><span></span> Selected work <i></i> Personal attention</div>
-          <h2 id="am-contact-title">Make your next<br /><em>move count.</em></h2>
+    <SiteCheck />
+
+    <section id="services" class="home-section home-services" aria-labelledby="services-title">
+      <div class="home-container">
+        <div class="home-section-heading">
+          <div><span class="home-eyebrow">How I can help</span><h2 id="services-title">One thoughtful partner.<br /><em>Everything your next step needs.</em></h2></div>
+          <p>Start with the challenge you have today. I’ll shape the right combination of strategy, design, technology, and growth support around it.</p>
+        </div>
+        <div class="home-service-grid">
+          <article v-for="service in services" :key="service.title" class="home-service-card" :class="`home-service-${service.icon}`">
+            <div class="home-service-top"><span class="home-service-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span class="home-service-kicker">{{ service.short }}</span></div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.copy }}</p>
+            <div class="home-service-outcome"><span aria-hidden="true">↗</span><span>{{ service.outcome }}</span></div>
+            <a :href="service.href">{{ service.label }} <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <div class="home-industry-row"><span>Experience across</span><b>SaaS & technology</b><b>Real estate</b><b>Healthcare</b><b>Professional services</b><b>Manufacturing</b><b>E-commerce</b></div>
+        <div class="home-services-audit"><span><b>Not sure where to start?</b><small>Get a clear next step based on your website and goals.</small></span><a href="#audit">Start with a free audit <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+
+    <section class="home-section home-process" aria-labelledby="process-title">
+      <div class="home-container">
+        <div class="home-section-heading">
+          <div><span class="home-eyebrow">A clear process</span><h2 id="process-title">From first conversation<br /><em>to a better experience.</em></h2></div>
+          <p>You’ll know what I’m doing, why it matters, and what comes next at every stage.</p>
+        </div>
+        <div class="home-process-grid">
+          <article v-for="step in steps" :key="step.title" class="home-process-step"><div class="home-step-line"></div><h3>{{ step.title }}</h3><p>{{ step.copy }}</p></article>
+        </div>
+        <a class="home-text-link" href="/contact">Tell me what you’re working on <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="home-section home-reviews" aria-labelledby="reviews-title">
+      <div class="home-container home-reviews-layout">
+        <div class="home-reviews-heading"><span class="home-eyebrow">Client feedback</span><h2 id="reviews-title">Good work starts with<br /><em>good collaboration.</em></h2><p>A few words from people I’ve worked with.</p>
+          <div class="home-review-controls"><button type="button" aria-label="Previous review" @click="activeReview = (activeReview + reviews.length - 1) % reviews.length">←</button><button type="button" aria-label="Next review" @click="activeReview = (activeReview + 1) % reviews.length">→</button></div>
+        </div>
+        <article class="home-review-card" aria-live="polite"><span class="home-quote-mark" aria-hidden="true">“</span><blockquote>{{ reviews[activeReview].quote }}</blockquote><div class="home-review-author"><img :src="reviews[activeReview].logo" :alt="''" width="48" height="48" loading="lazy" /><span><strong>{{ reviews[activeReview].author }}</strong><small>{{ reviews[activeReview].role }}</small></span></div></article>
+      </div>
+    </section>
+
+    <section class="home-section home-faq" aria-labelledby="faq-title">
+      <div class="home-container home-faq-layout">
+        <div class="home-faq-heading"><span class="home-eyebrow">Common questions</span><h2 id="faq-title">A few useful<br /><em>things to know.</em></h2><p>Still deciding? Start with a quick audit or tell me what you have in mind.</p><a class="home-text-link" href="/contact">Ask Dinesh a question <span aria-hidden="true">↗</span></a></div>
+        <div class="home-faq-list"><details v-for="(faq, index) in faqs" :key="faq.question" :open="index === 0"><summary>{{ faq.question }}<span aria-hidden="true">+</span></summary><p>{{ faq.answer }}</p></details></div>
+      </div>
+    </section>
+
+    <section id="contact" class="home-final-cta" aria-labelledby="contact-title">
+      <div class="home-close-backdrop" aria-hidden="true"><img :src="verdeScreen" alt="" loading="lazy" /><span></span></div>
+      <div class="home-container home-close-layout">
+        <div class="home-close-copy">
+          <span class="home-eyebrow">Personal attention · Direct with Dinesh</span>
+          <h2 id="contact-title">Make your next<br /><em>move count.</em></h2>
           <p>Tell me what you’re building, what’s stuck, or where you want to go. I’ll help you find a practical next step.</p>
-          <div class="am-contact-actions">
-            <a class="am-button am-button--gold" href="/contact">Start a conversation <span aria-hidden="true">↗</span></a>
-            <a class="am-button am-button--outline" href="https://wa.me/917975859061/?text=Hi%20Dinesh%2C%20I%27d%20like%20to%20talk%20about%20a%20project.">WhatsApp Dinesh</a>
-          </div>
-          <div class="am-contact-email"><span>Or write directly</span><a href="mailto:hi@amortree.com">hi@amortree.com</a></div>
-        </div>
-
-        <div class="am-work-list am-home-reveal">
-          <div class="am-work-intro"><span class="am-work-heading">Selected work</span><p>A closer look at the digital experiences behind three very different businesses.</p></div>
-          <a class="am-work-card am-work-card--verde" href="/project/the-verde-cozy-co"><span class="am-work-index">Shopify · Home décor</span><strong>The Verde Cozy Co</strong><small>A warm storefront built to make thoughtful home finds easier to discover.</small><b aria-hidden="true">↗</b></a>
-          <a class="am-work-card am-work-card--velourah" href="/project/velourah"><span class="am-work-index">E-commerce · Luxury gifting</span><strong>Velourah</strong><small>Curated gifting, simple WhatsApp ordering, and connected customer workflows.</small><b aria-hidden="true">↗</b></a>
-          <a class="am-work-card am-work-card--raksha" href="/project/raksha-realty"><span class="am-work-index">Brand · Real estate</span><strong>Raksha Realty</strong><small>A modern identity and digital presence for a real estate advisory.</small><b aria-hidden="true">↗</b></a>
-          <a class="am-all-work" href="/projects">Explore all projects <span aria-hidden="true">↗</span></a>
+          <div class="home-close-actions"><a class="home-button home-button-primary" href="/contact">Start a conversation <span aria-hidden="true">↗</span></a><a class="home-button home-button-outline" href="https://wa.me/917975859061/?text=Hi%20Dinesh%2C%20I%27d%20like%20to%20talk%20about%20a%20project.">WhatsApp Dinesh</a></div>
+          <div class="home-close-email"><span>Or write directly</span><a href="mailto:hi@amortree.com">hi@amortree.com</a></div>
         </div>
       </div>
-      <div class="am-contact-bottom"><a href="/">amortree</a><span>Dinesh · Independent Digital Consultant</span><button type="button" @click="scrollToScreen(0)">Back to top ↑</button></div>
     </section>
-
-    <nav class="am-screen-nav" aria-label="Homepage sections">
-      <button v-for="(screen, index) in ['Start', 'Experience', 'Contact']" :key="screen" type="button" :aria-label="`Go to ${screen}`" :aria-current="activeScreen === index ? 'step' : undefined" :class="{ 'is-active': activeScreen === index }" @click="scrollToScreen(index)"><span></span></button>
+    <nav class="home-mobile-bar" :class="{ 'is-visible': showMobileBar }" aria-label="Quick actions">
+      <a class="home-button home-button-primary" href="#audit">Free website audit</a>
+      <a class="home-button home-button-outline" href="https://wa.me/917975859061/?text=Hi%20Dinesh%2C%20I%27d%20like%20to%20talk%20about%20a%20project.">WhatsApp</a>
     </nav>
+    <footer class="home-footer"><div class="home-container home-footer-inner"><nav aria-label="Footer"><a href="/services">Services</a><a href="/projects">Projects</a><a href="/about">About</a><a href="/privacy">Privacy</a></nav><small>© {{ currentYear }} amortree</small></div></footer>
   </main>
 </template>
 
 <style>
-html.am-home-snap-mode { scroll-snap-type: y proximity; scroll-behavior: smooth; scroll-padding-top: 0; background: #080a0d; }
-html.am-home-snap-mode body { overflow-x: hidden; background: #080a0d; }
-html.am-home-snap-mode .am-home-screen { scroll-snap-align: start; }
-
-.am-home { --am-gold: #ffd34d; --am-ink: #080a0d; --am-muted: #aab3c0; position: relative; overflow: clip; color: #f7f8fb; background: var(--am-ink); font-family: inherit; }
-.am-home-screen { position: relative; min-height: 100svh; isolation: isolate; overflow: hidden; }
-.am-home-hero { display: flex; align-items: center; background: linear-gradient(90deg, rgba(5,8,12,.86) 0%, rgba(5,8,12,.78) 42%, rgba(5,8,12,.62) 76%, rgba(5,8,12,.68) 100%), radial-gradient(ellipse at 72% 46%, rgba(24,33,42,.34) 0%, rgba(11,14,18,.42) 48%, rgba(8,10,13,.52) 82%); }
-.am-home-noise { position: absolute; z-index: -1; inset: 0; opacity: .18; background-image: linear-gradient(rgba(190,207,230,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(190,207,230,.045) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(90deg, transparent, #000 34%, #000); }
-.am-home-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(380px, .82fr); align-items: center; gap: clamp(3rem, 7vw, 7.5rem); width: min(1320px, 100%); margin: 0 auto; padding: 7.5rem clamp(1.25rem, 6vw, 5.5rem) 5rem; }
-.am-home-copy { max-width: 680px; }
-.am-home-eyebrow { display: inline-flex; align-items: center; gap: .65rem; margin-bottom: 1.5rem; color: #e8c756; font-size: .68rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-.am-home-eyebrow > span:first-child, .am-live-dot { width: .45rem; height: .45rem; flex: 0 0 auto; border-radius: 50%; background: var(--am-gold); box-shadow: 0 0 14px rgba(255,211,77,.75); }
-.am-home-eyebrow i { width: 3px; height: 3px; border-radius: 50%; background: #6b7480; }
-.am-home-title { display: flex; flex-direction: column; margin: 0; color: #f7f8fb; font-size: clamp(3rem, 4.55vw, 4.65rem); font-weight: 650; letter-spacing: -.065em; line-height: 1.01; }
-.am-home-title-line { display: block; }
-.am-home-title-accent { color: var(--am-gold); }
-.am-home-intro { max-width: 590px; margin: 1.65rem 0 0; color: #aab3c0; font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.8; }
-.am-home-intro strong { color: #fff; }
-.am-home-actions, .am-contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.7rem; }
-.am-mobile-audit-cta { display: none; }
-.am-button { display: inline-flex; align-items: center; justify-content: center; gap: .85rem; min-height: 3.2rem; padding: .85rem 1.15rem; border: 1px solid transparent; border-radius: 999px; font-size: .84rem; font-weight: 800; text-decoration: none; transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease; }
-.am-button:hover { transform: translateY(-2px); }
-.am-button:focus-visible, .am-home a:focus-visible, .am-story-switch button:focus-visible, .am-screen-nav button:focus-visible { outline: 2px solid var(--am-gold); outline-offset: 4px; }
-.am-button--gold { background: var(--am-gold); color: #111318; box-shadow: 0 12px 32px rgba(255,211,77,.12); }
-.am-button--gold:hover { background: #ffdf70; color: #111318; box-shadow: 0 15px 40px rgba(255,211,77,.25); }
-.am-button--text { padding-inline: .35rem; background: transparent; color: #e4e8ef; cursor: pointer; }
-.am-button--text:hover { color: var(--am-gold); }
-.am-button--outline { border-color: rgba(255,255,255,.2); background: transparent; color: #f7f8fb; }
-.am-button--outline:hover { border-color: var(--am-gold); color: var(--am-gold); }
-.am-home-proof { display: flex; align-items: center; gap: .75rem; margin-top: 2rem; color: #98a3b2; font-size: .72rem; }
-.am-home-proof img, .am-audit-byline img { width: 2.1rem; height: 2.1rem; border: 1px solid rgba(255,211,77,.52); border-radius: 50%; object-fit: cover; object-position: center 20%; }
-.am-home-proof i { width: 3px; height: 3px; border-radius: 50%; background: #586273; }
-.am-audit-wrap { justify-self: end; width: 100%; max-width: 500px; }
-.am-audit-byline { display: flex; align-items: center; gap: .75rem; margin: 0 0 .8rem .25rem; }
-.am-audit-byline img { width: 2.5rem; height: 2.5rem; }
-.am-audit-byline div { display: flex; flex-direction: column; gap: .12rem; }
-.am-audit-byline strong { color: #f3f5f8; font-size: .8rem; }
-.am-audit-byline div span { color: #8b96a5; font-size: .72rem; }
-.am-live-dot { width: .4rem; height: .4rem; margin-left: auto; }
-.am-audit-footnote { margin: .8rem 0 0; color: #788393; font-size: .68rem; text-align: center; }
-.am-home-bottomline { position: absolute; right: clamp(1.25rem, 6vw, 5.5rem); bottom: 1.4rem; left: clamp(1.25rem, 6vw, 5.5rem); display: flex; justify-content: space-between; color: #6e7988; font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
-.am-home-bottomline button { border: 0; background: none; color: #98a3b2; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
-.am-home-bottomline b { margin-left: .4rem; color: var(--am-gold); }
-
-.am-home-experience { display: flex; align-items: center; background: radial-gradient(ellipse at 70% 48%, rgba(18,27,37,.18) 0%, rgba(9,13,18,.2) 50%, rgba(8,10,13,.28) 84%); }
-.am-home-experience::after { position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, rgba(5,8,12,.84) 0%, rgba(5,8,12,.74) 34%, rgba(5,8,12,.56) 74%, rgba(5,8,12,.64) 100%), linear-gradient(0deg, rgba(5,8,12,.42), rgba(5,8,12,.14) 54%); content: ""; pointer-events: none; }
-.am-webgl-canvas { position: fixed; z-index: 1; inset: 0; width: 100vw; height: 100svh; opacity: 1; outline: none; pointer-events: none; touch-action: pan-y; }
-.am-home-screen { z-index: 2; }
-.am-experience-layout { position: relative; z-index: 2; display: flex; align-items: center; width: min(1320px, 100%); min-height: 100svh; margin: 0 auto; padding: 7rem clamp(1.25rem, 6vw, 5.5rem) 5rem; pointer-events: none; }
-.am-experience-copy { position: relative; z-index: 2; width: min(41%, 500px); padding: 1.1rem 1.2rem 1.35rem 0; pointer-events: auto; text-shadow: 0 2px 22px rgba(0,0,0,.34); }
-.am-home-eyebrow--muted { color: #bbc5d3; }
-.am-experience-step { display: flex; align-items: center; margin: 2.3rem 0 .9rem; color: var(--am-gold); font-size: .7rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-.am-experience-step span { color: var(--am-gold); font-weight: 700; letter-spacing: .1em; }
-.am-experience-title { max-width: 13ch; margin: 0; color: #f4f6f8; font-size: clamp(2.8rem, 4.3vw, 4.5rem); font-weight: 650; letter-spacing: -.065em; line-height: 1; }
-.am-experience-body { max-width: 430px; margin: 1.3rem 0 0; color: #9ba7b6; font-size: 1rem; line-height: 1.8; }
-.am-story-switch { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
-.am-story-switch button { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem .75rem; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; background: rgba(255,255,255,.025); color: #a9b4c2; font-size: .72rem; font-weight: 700; cursor: pointer; transition: border-color .22s ease, background .22s ease, color .22s ease; }
-.am-story-switch button:hover, .am-story-switch button.is-active { border-color: rgba(255,211,77,.48); background: rgba(255,211,77,.09); color: #fff; }
-.am-story-switch button { position: relative; overflow: hidden; }
-.am-inline-link { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.3rem; color: var(--am-gold); font-size: .82rem; font-weight: 800; text-decoration: none; }
-.am-project-film-caption { position: absolute; right: clamp(2rem, 6vw, 5.5rem); bottom: 6rem; display: flex; align-items: end; gap: 2rem; color: inherit; text-decoration: none; pointer-events: auto; }
-.am-project-film-caption > span:first-child { display: flex; flex-direction: column; gap: .3rem; }
-.am-project-film-caption i { color: var(--am-gold); font-size: .62rem; font-style: normal; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-.am-project-film-caption strong { color: #fff; font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -.035em; }
-.am-project-film-caption small { color: #d1d7e0; font-size: .72rem; }
-.am-showcase-prompt { display: inline-flex; align-items: center; gap: .55rem; padding: .75rem 1rem; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; color: #fff; font-size: .7rem; font-weight: 750; backdrop-filter: blur(8px); }
-.am-home-contact { display: flex; align-items: center; background: linear-gradient(90deg, rgba(5,8,12,.88) 0%, rgba(5,8,12,.82) 56%, rgba(5,8,12,.7) 100%), radial-gradient(ellipse at 10% 85%, rgba(42,80,119,.08), transparent 40%), rgba(9,12,16,.4); }
-.am-contact-glow { position: absolute; z-index: -1; top: -18rem; right: -8rem; width: 40rem; height: 40rem; border-radius: 50%; background: radial-gradient(circle, rgba(255,211,77,.1), transparent 68%); }
-.am-contact-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(330px, .8fr); align-items: center; gap: clamp(2.5rem, 7vw, 6rem); width: min(1180px, 100%); margin: 0 auto; padding: 7rem clamp(1.25rem, 6vw, 5.5rem) 6rem; }
-.am-contact-copy h2 { margin: 0; color: #f4f6f8; font-size: clamp(3rem, 4.8vw, 4.8rem); font-weight: 650; letter-spacing: -.065em; line-height: .98; }
-.am-contact-copy h2 em { color: var(--am-gold); font-style: normal; }
-.am-contact-copy > p { max-width: 440px; margin: 1.5rem 0 0; color: #9ba7b6; font-size: 1rem; line-height: 1.8; }
-.am-contact-email { display: flex; flex-direction: column; gap: .28rem; margin-top: 2rem; color: #7d8998; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
-.am-contact-email a { color: #e5eaf1; font-size: .92rem; font-weight: 700; letter-spacing: 0; text-decoration: none; text-transform: none; }
-.am-work-list { align-self: center; }
-.am-work-intro { margin-bottom: 1.15rem; }
-.am-work-heading { display: block; color: #d5deea; font-size: .68rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-.am-work-intro p { margin: .5rem 0 0; color: #8995a4; font-size: .78rem; line-height: 1.6; }
-.am-work-list > .am-work-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .48rem; min-height: 7rem; margin-bottom: .65rem; padding: .9rem 2.5rem .9rem 1rem; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: .9rem; background: linear-gradient(110deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); color: #fff; text-decoration: none; transition: transform .24s ease, border-color .24s ease, background .24s ease; }
-.am-work-list > .am-work-card::after { position: absolute; top: -2.5rem; right: -2rem; width: 7rem; height: 7rem; border-radius: 50%; background: var(--work-glow, rgba(255,211,77,.13)); filter: blur(28px); content: ""; opacity: .55; transition: opacity .24s ease; }
-.am-work-card--verde { --work-glow: rgba(151,194,134,.3); }
-.am-work-card--velourah { --work-glow: rgba(196,174,208,.3); }
-.am-work-card--raksha { --work-glow: rgba(231,169,105,.3); }
-.am-work-list > .am-work-card:hover { transform: translateY(-3px); border-color: rgba(255,211,77,.46); background: rgba(255,255,255,.065); }
-.am-work-card > * { position: relative; z-index: 1; }
-.am-work-index { display: flex; align-items: center; gap: .7rem; color: var(--am-gold); font-size: .61rem; font-weight: 800; letter-spacing: .08em; }
-.am-work-list .am-work-card strong { font-size: 1rem; letter-spacing: -.02em; }
-.am-work-list .am-work-card small { max-width: 30rem; color: #9ba7b6; font-size: .72rem; line-height: 1.5; }
-.am-work-list .am-work-card b { position: absolute; z-index: 2; top: 1rem; right: 1rem; color: #d9e0e9; font-size: 1rem; font-weight: 500; transition: transform .24s ease, color .24s ease; }
-.am-work-list > .am-work-card:hover b { transform: translate(2px,-2px); color: var(--am-gold); }
-.am-all-work { display: inline-flex; align-items: center; gap: .6rem; margin-top: .3rem; color: var(--am-gold); font-size: .76rem; font-weight: 800; text-decoration: none; }
-.am-contact-bottom { position: absolute; right: clamp(1.25rem, 6vw, 5.5rem); bottom: 1.3rem; left: clamp(1.25rem, 6vw, 5.5rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.1); color: #788494; font-size: .67rem; }
-.am-contact-bottom a { color: #f3f5f8; font-size: .8rem; font-weight: 800; text-decoration: none; }
-.am-contact-bottom button { border: 0; background: none; color: var(--am-gold); font: inherit; cursor: pointer; }
-.am-screen-nav { position: fixed; z-index: 30; top: 50%; right: 1.1rem; display: flex; flex-direction: column; gap: .6rem; transform: translateY(-50%); }
-.am-screen-nav button { display: grid; width: 1.3rem; height: 1.3rem; place-items: center; border: 0; background: transparent; cursor: pointer; }
-.am-screen-nav button span { width: .34rem; height: .34rem; border: 1px solid #727f8f; border-radius: 50%; transition: width .2s ease, height .2s ease, background .2s ease, border-color .2s ease; }
-.am-screen-nav button.is-active span { width: .55rem; height: .55rem; border-color: var(--am-gold); background: var(--am-gold); box-shadow: 0 0 12px rgba(255,211,77,.55); }
-
-.am-home .aw-card { border-color: rgba(255,211,77,.24); background: rgba(17,20,25,.92); box-shadow: 0 28px 90px rgba(0,0,0,.52), 0 0 90px rgba(255,211,77,.055); }
-.am-home .aw-title { font-size: 1.35rem; }
-.am-home .aw-trust-row { row-gap: .6rem; }
-
-@media (max-width: 900px) {
-  .am-home-layout { grid-template-columns: minmax(0, 1fr) minmax(340px, .86fr); gap: 2rem; padding-inline: 2rem; }
-  .am-home-title { font-size: clamp(3rem, 5.4vw, 4.2rem); }
-  .am-experience-layout { padding-inline: 2rem; }
-  .am-contact-layout { gap: 2.2rem; padding-inline: 2rem; }
+html.am-home-scroll { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+.home-page,.home-page *,.home-page *::before,.home-page *::after { box-sizing:border-box; }
+.home-page { --home-ink:#090c10; --home-ink-soft:#11161d; --home-paper:#f5f6f7; --home-gold:#ffd34d; --home-text:#f5f7fa; --home-muted:#a8b2bf; width:100%; min-width:0; color:var(--home-text); background:var(--home-ink); font-family:inherit; overflow:hidden; }
+.home-container,.home-scroll-cue { position:relative; z-index:2; }
+.home-container { width:min(1200px,100%); min-width:0; margin-inline:auto; padding-inline:clamp(1.25rem,5vw,4.5rem); }
+.home-hero { position:relative; display:flex; align-items:center; min-height:min(820px,calc(100svh - 5rem)); padding:8rem 0 5.25rem; overflow:hidden; background-color:#080b0f; background-image:linear-gradient(90deg,rgba(7,10,14,.9) 0%,rgba(7,10,14,.76) 52%,rgba(7,10,14,.84) 100%),linear-gradient(0deg,#080b0f 0%,rgba(8,11,15,.12) 48%,rgba(8,11,15,.32) 100%),var(--home-hero-art); background-position:center,center,center 44%; background-size:cover; }
+.home-hero-grid { position:absolute; inset:0; opacity:.13; background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px); background-size:74px 74px; mask-image:linear-gradient(90deg,#000,transparent 75%); pointer-events:none; }
+.home-hero-layout { position:relative; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(360px,.82fr); align-items:center; gap:clamp(2.5rem,6vw,6rem); }
+.home-hero-copy { max-width:660px; }
+.home-kicker,.home-eyebrow { display:inline-flex; align-items:center; gap:.6rem; color:#e8c756; font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.home-kicker { margin-bottom:1.6rem; }
+.home-kicker-dot { width:.45rem; height:.45rem; border-radius:50%; background:var(--home-gold); box-shadow:0 0 16px rgba(255,211,77,.7); }
+.home-kicker i { width:3px; height:3px; border-radius:50%; background:#697584; }
+.home-hero h1 { max-width:12ch; margin:0; color:var(--home-text); font-size:clamp(3.25rem,6vw,5.5rem); font-weight:680; letter-spacing:-.067em; line-height:.99; }
+.home-hero h1 span { color:var(--home-gold); }
+.home-hero-lede { max-width:590px; margin:1.6rem 0 0; color:#b7c1ce; font-size:clamp(1rem,1.45vw,1.15rem); line-height:1.75; }
+.home-hero-lede strong { color:#fff; }
+.home-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem; margin-top:1.7rem; }
+.home-button { display:inline-flex; min-height:3.2rem; align-items:center; justify-content:center; gap:.75rem; padding:.85rem 1.15rem; border:1px solid transparent; border-radius:999px; font-size:.83rem; font-weight:800; text-align:center; text-decoration:none; transition:transform .2s ease,background .2s ease,border-color .2s ease; }
+.home-button:hover { transform:translateY(-2px); }
+.home-button-primary { color:#111318; background:var(--home-gold); box-shadow:0 12px 32px rgba(255,211,77,.13); }
+.home-button-primary:hover { color:#111318; background:#ffe071; }
+.home-button-secondary,.home-button-outline { color:#eef1f6; border-color:rgba(255,255,255,.24); background:rgba(255,255,255,.025); }
+.home-button-secondary:hover,.home-button-outline:hover { color:#fff; border-color:rgba(255,211,77,.7); }
+.home-trust-points { display:flex; flex-wrap:wrap; gap:.6rem 1.15rem; margin-top:2rem; color:#aab5c2; font-size:.7rem; }
+.home-trust-points span { display:flex; align-items:center; gap:.45rem; }
+.home-trust-points span::before { width:.3rem; height:.3rem; flex:none; border-radius:50%; background:var(--home-gold); content:""; }
+.home-audit-panel { width:100%; max-width:480px; justify-self:end; padding:1.1rem; border:1px solid rgba(255,211,77,.24); border-radius:1.4rem; background:rgba(15,19,24,.9); box-shadow:0 26px 90px rgba(0,0,0,.42),0 0 75px rgba(255,211,77,.045); backdrop-filter:blur(16px); }
+.home-audit-intro { display:flex; align-items:center; gap:.75rem; margin:0 0 .9rem .25rem; }
+.home-audit-intro img { width:2.75rem; height:2.75rem; object-fit:cover; object-position:center 20%; border:1px solid rgba(255,211,77,.55); border-radius:50%; }
+.home-audit-intro div { display:flex; flex-direction:column; gap:.15rem; }
+.home-audit-intro span { color:#8e99a8; font-size:.7rem; }
+.home-audit-intro strong { color:#f4f6f8; font-size:.84rem; }
+.home-page .aw-card { width:100%; max-width:none; padding:1.4rem 1.2rem; border-color:rgba(255,211,77,.22); background:#14181e; box-shadow:none; }
+.home-page .aw-title { font-size:1.2rem; }
+.home-page .aw-sub { font-size:.82rem; line-height:1.55; }
+.home-page .aw-trust-row { gap:.55rem; font-size:.68rem; }
+.home-page .aw-slide-switch { margin-top:.75rem; }
+.home-page .aw-card .material-symbols-outlined { font-family:Arial,sans-serif!important; font-size:0!important; font-style:normal; }
+.home-page .aw-card .aw-badge .material-symbols-outlined::before { content:"✦"; font-size:1rem; }
+.home-page .aw-card .aw-input-icon::before { content:"↗"; font-size:1rem; }
+.home-page .aw-card .aw-btn .material-symbols-outlined::before,.home-page .aw-card .aw-slide-cta .material-symbols-outlined::before { content:"→"; font-size:1.1rem; }
+.home-page .aw-card .aw-error .material-symbols-outlined::before { content:"!"; font-size:.9rem; font-weight:800; }
+.home-page .aw-card .aw-cta-ghost .material-symbols-outlined::before { content:"←"; font-size:1rem; }
+.home-page .aw-card .aw-trust-row .material-symbols-outlined,.home-page .aw-card .aw-new-site-list .material-symbols-outlined { display:none; }
+.home-audit-note { margin:.7rem .25rem 0; color:#7f8a99; font-size:.68rem; text-align:center; }
+.home-scroll-cue { position:absolute; right:max(calc((100vw - 1110px)/2),1.25rem); bottom:1.5rem; display:flex; align-items:center; gap:.65rem; color:#8793a2; font-size:.66rem; letter-spacing:.08em; text-decoration:none; text-transform:uppercase; }
+.home-scroll-cue span { width:1.35rem; height:1.35rem; border:1px solid rgba(255,255,255,.25); border-radius:50%; background:linear-gradient(var(--home-gold),var(--home-gold)) center 42%/1px 5px no-repeat; }
+.home-client-wall { position:relative; overflow:hidden; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); background:linear-gradient(135deg,#0b0f14,#080b0f 54%,#10151c); }
+.home-client-wall.home-section { padding:0; }
+.home-section { padding-block:clamp(4.5rem,8vw,7.5rem); }
+.home-section-heading { display:flex; align-items:end; justify-content:space-between; gap:2rem; margin-bottom:2.4rem; }
+.home-section-heading h2,.home-reviews-heading h2,.home-faq-heading h2 { margin:.8rem 0 0; color:#f2f4f7; font-size:clamp(2.25rem,4.6vw,4.15rem); font-weight:650; letter-spacing:-.06em; line-height:1.03; }
+.home-section-heading h2 em,.home-reviews-heading h2 em,.home-faq-heading h2 em { color:var(--home-gold); font-style:normal; }
+.home-section-heading > p { max-width:390px; margin:0 0 .35rem; color:#99a5b3; font-size:.92rem; line-height:1.7; }
+.home-services { background:#0b0f14; }
+.home-service-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.85rem; }
+.home-service-card { position:relative; isolation:isolate; display:flex; min-height:330px; flex-direction:column; overflow:hidden; padding:1.25rem; border:1px solid rgba(255,255,255,.11); border-radius:1.05rem; background:linear-gradient(145deg,#151a20,#0e1217); transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .24s ease,box-shadow .24s ease; }
+.home-service-card::before { position:absolute; z-index:-1; top:-6rem; right:-5rem; width:13rem; height:13rem; border-radius:50%; background:radial-gradient(circle,rgba(255,211,77,.14),transparent 68%); content:""; opacity:0; transition:opacity .3s ease,transform .4s ease; transform:scale(.78); }
+.home-service-card::after { position:absolute; top:0; right:1.25rem; left:1.25rem; height:2px; border-radius:0 0 2px 2px; background:linear-gradient(90deg,transparent,var(--home-gold),transparent); content:""; opacity:0; transition:opacity .24s ease; }
+.home-service-card:hover,.home-service-card:focus-within { transform:translateY(-5px); border-color:rgba(255,211,77,.42); box-shadow:0 18px 46px rgba(0,0,0,.24),0 0 32px rgba(255,211,77,.045); }
+.home-service-card:hover::before,.home-service-card:focus-within::before { opacity:1; transform:scale(1); }
+.home-service-card:hover::after,.home-service-card:focus-within::after { opacity:1; }
+.home-service-top { display:flex; min-height:3.1rem; align-items:center; justify-content:space-between; gap:.6rem; color:var(--home-gold); }
+.home-service-symbol { position:relative; display:block; width:2.75rem; height:2.75rem; flex:none; border:1px solid rgba(255,211,77,.3); border-radius:.85rem; background:linear-gradient(145deg,rgba(255,211,77,.12),rgba(255,255,255,.025)); transition:transform .3s ease,border-color .25s ease,background .25s ease; }
+.home-service-card:hover .home-service-symbol,.home-service-card:focus-within .home-service-symbol { transform:translateY(-2px) rotate(-4deg); border-color:rgba(255,211,77,.75); background:linear-gradient(145deg,rgba(255,211,77,.22),rgba(255,255,255,.04)); }
+.home-service-symbol::before,.home-service-symbol::after,.home-service-symbol i { position:absolute; display:block; content:""; }
+.home-service-kicker { color:#778493; font-size:.62rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.home-service-website .home-service-symbol::before { inset:.62rem .48rem; border:1px solid rgba(255,218,105,.9); border-radius:.2rem; }
+.home-service-website .home-service-symbol::after { top:.9rem; right:.54rem; left:.54rem; height:1px; background:rgba(255,218,105,.75); }
+.home-service-website .home-service-symbol i:first-child { top:1.15rem; left:.6rem; width:.55rem; height:.55rem; border-radius:.12rem; background:rgba(255,211,77,.66); }
+.home-service-website .home-service-symbol i:nth-child(2) { top:1.15rem; left:1.28rem; width:.5rem; height:.55rem; border-radius:.12rem; background:rgba(255,255,255,.22); }
+.home-service-website .home-service-symbol i:nth-child(3) { display:none; }
+.home-service-experience .home-service-symbol::before { inset:.53rem; border:1px solid rgba(255,218,105,.8); border-radius:50%; }
+.home-service-experience .home-service-symbol::after { top:.85rem; left:.85rem; width:.85rem; height:.85rem; border:1px solid var(--home-gold); border-radius:50%; }
+.home-service-experience .home-service-symbol i:first-child { top:.48rem; left:1.22rem; width:1px; height:1.7rem; background:rgba(255,218,105,.7); }
+.home-service-experience .home-service-symbol i:nth-child(2) { top:1.32rem; left:.48rem; width:1.7rem; height:1px; background:rgba(255,218,105,.7); }
+.home-service-experience .home-service-symbol i:nth-child(3) { display:none; }
+.home-service-commerce .home-service-symbol::before { top:.92rem; right:.53rem; bottom:.48rem; left:.53rem; border:1px solid rgba(255,218,105,.9); border-radius:.2rem .2rem .45rem .45rem; }
+.home-service-commerce .home-service-symbol::after { top:.52rem; left:1rem; width:.72rem; height:.72rem; border:1px solid var(--home-gold); border-bottom:0; border-radius:.55rem .55rem 0 0; }
+.home-service-commerce .home-service-symbol i { display:none; }
+.home-service-growth .home-service-symbol i { bottom:.55rem; width:.32rem; border-radius:.12rem .12rem 0 0; background:linear-gradient(#ffe27a,#d8a900); }
+.home-service-growth .home-service-symbol i:first-child { left:.55rem; height:.62rem; }
+.home-service-growth .home-service-symbol i:nth-child(2) { left:1.1rem; height:1.05rem; }
+.home-service-growth .home-service-symbol i:nth-child(3) { left:1.65rem; height:1.5rem; }
+.home-service-card h3 { margin:1.3rem 0 .55rem; color:#f3f5f8; font-size:1rem; letter-spacing:-.025em; }
+.home-service-card p { margin:0; color:#aab4c0; font-size:.78rem; line-height:1.65; }
+.home-service-outcome { display:flex; align-items:flex-start; gap:.45rem; margin-top:1rem; padding-top:.75rem; border-top:1px solid rgba(255,255,255,.08); color:#c9d1db; font-size:.68rem; line-height:1.45; }
+.home-service-outcome > span:first-child { color:var(--home-gold); font-weight:800; }
+.home-service-card a,.home-text-link { display:inline-flex; align-items:center; gap:.5rem; color:var(--home-gold); font-size:.73rem; font-weight:800; text-decoration:none; }
+.home-service-card a { margin-top:auto; padding-top:1.15rem; }
+.home-service-card a span { display:inline-block; transition:transform .2s ease; }
+.home-service-card:hover a span,.home-service-card:focus-within a span { transform:translate(3px,-2px); }
+.home-industry-row { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; margin-top:1.6rem; }
+.home-industry-row > span { margin-right:.3rem; color:#788493; font-size:.68rem; }
+.home-industry-row b { padding:.45rem .68rem; border-radius:999px; background:rgba(255,255,255,.055); color:#aab4c0; font-size:.65rem; font-weight:600; }
+.home-services-audit { display:flex; align-items:center; justify-content:space-between; gap:1.2rem; margin-top:1.5rem; padding:1rem 1.1rem; border:1px solid rgba(255,211,77,.19); border-radius:.9rem; background:linear-gradient(100deg,rgba(255,211,77,.065),rgba(255,255,255,.018)); }
+.home-services-audit > span { display:flex; flex-direction:column; gap:.22rem; }
+.home-services-audit b { color:#ecf0f4; font-size:.78rem; }
+.home-services-audit small { color:#93a0af; font-size:.7rem; }
+.home-services-audit a { display:inline-flex; flex:none; align-items:center; gap:.55rem; color:var(--home-gold); font-size:.75rem; font-weight:800; text-decoration:none; }
+.home-services-audit a span { transition:transform .2s ease; }
+.home-services-audit a:hover span { transform:translate(3px,-2px); }
+.home-work { background:#11161c; }
+.home-work-heading { align-items:end; }
+.home-work-heading .home-text-link { margin-bottom:.45rem; }
+.home-project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.home-project-card { display:flex; min-width:0; flex-direction:column; overflow:hidden; border:1px solid rgba(255,255,255,.11); border-radius:1rem; background:#0c1015; color:inherit; text-decoration:none; transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease; }
+.home-project-card:hover { transform:translateY(-4px); border-color:rgba(255,211,77,.5); box-shadow:0 18px 45px rgba(0,0,0,.24); }
+.home-project-image { position:relative; aspect-ratio:1.42; overflow:hidden; background:#e9e5dd; }
+.home-project-image::after { position:absolute; inset:45% 0 0; background:linear-gradient(transparent,rgba(5,8,12,.2)); content:""; pointer-events:none; }
+.home-project-image img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.home-project-card:hover img { transform:scale(1.035); }
+.home-project-open { position:absolute; z-index:1; top:.75rem; right:.75rem; display:grid; width:2.1rem; height:2.1rem; place-items:center; border:1px solid rgba(255,255,255,.4); border-radius:50%; background:rgba(10,13,17,.7); color:#fff; }
+.home-project-copy { padding:1.05rem 1.1rem 1.1rem; }
+.home-project-copy > span { color:var(--home-gold); font-size:.62rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.home-project-copy h3 { margin:.5rem 0 .4rem; color:#f4f6f8; font-size:1.12rem; letter-spacing:-.03em; }
+.home-project-copy p { min-height:2.7em; margin:0; color:#9ca8b6; font-size:.77rem; line-height:1.6; }
+.home-project-copy b { display:inline-flex; align-items:center; gap:.45rem; margin-top:1rem; color:#e5eaf0; font-size:.7rem; }
+.home-process { background:#f1f3f4; color:#1b2027; }
+.home-process .home-section-heading h2 { color:#1b2027; }
+.home-process .home-section-heading h2 em { color:#936f00; }
+.home-process .home-eyebrow { color:#8b6b00; }
+.home-process .home-section-heading > p { color:#58616d; }
+.home-process-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:2.8rem 0 1.8rem; }
+.home-process-step { padding:0 1rem 0 0; }
+.home-step-line { height:1px; margin:1rem 0 1.25rem; background:linear-gradient(90deg,#c8a735,#cbd0d3); }
+.home-process-step h3 { margin:0 0 .5rem; color:#1b2027; font-size:1rem; }
+.home-process-step p { max-width:250px; margin:0; color:#59626d; font-size:.78rem; line-height:1.7; }
+.home-process > .home-container > .home-text-link { color:#795e00; }
+.home-reviews { background:#0c1015; }
+.home-reviews-layout { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:clamp(2rem,8vw,8rem); }
+.home-reviews-heading h2 { font-size:clamp(2.3rem,4.3vw,3.7rem); }
+.home-reviews-heading > p,.home-faq-heading > p { max-width:330px; margin:1rem 0 0; color:#9aa6b4; font-size:.88rem; line-height:1.7; }
+.home-review-controls { display:flex; align-items:center; gap:.65rem; margin-top:1.7rem; color:#8894a2; font-size:.67rem; }
+.home-review-controls button { display:grid; width:2.5rem; height:2.5rem; place-items:center; border:1px solid rgba(255,255,255,.18); border-radius:50%; background:transparent; color:#f4f6f8; font-size:1rem; cursor:pointer; transition:border-color .18s ease,color .18s ease; }
+.home-review-controls button:hover { border-color:var(--home-gold); color:var(--home-gold); }
+.home-review-card { position:relative; min-height:280px; padding:2.2rem; border:1px solid rgba(255,255,255,.12); border-radius:1.2rem; background:linear-gradient(140deg,rgba(255,255,255,.065),rgba(255,255,255,.018)); }
+.home-quote-mark { position:absolute; top:.5rem; right:1.5rem; color:rgba(255,211,77,.28); font-family:Georgia,serif; font-size:6rem; line-height:1; }
+.home-review-card blockquote { position:relative; max-width:610px; margin:1rem 0 2rem; color:#edf0f4; font-size:clamp(1.1rem,2.2vw,1.6rem); font-weight:500; letter-spacing:-.025em; line-height:1.55; }
+.home-review-author { display:flex; align-items:center; gap:.75rem; }
+.home-review-author img { width:2.7rem; height:2.7rem; padding:.25rem; border:1px solid rgba(255,255,255,.15); border-radius:50%; background:#fff; object-fit:contain; }
+.home-review-author span { display:flex; flex-direction:column; gap:.2rem; }
+.home-review-author strong { color:#f4f6f8; font-size:.8rem; }
+.home-review-author small { color:#8e99a8; font-size:.7rem; }
+.home-faq { background:#11161c; }
+.home-faq-layout { display:grid; grid-template-columns:.75fr 1.25fr; gap:clamp(2.5rem,8vw,8rem); }
+.home-faq-heading h2 { font-size:clamp(2.25rem,4vw,3.5rem); }
+.home-faq-heading .home-text-link { margin-top:1.3rem; }
+.home-faq-list details { border-bottom:1px solid rgba(255,255,255,.13); }
+.home-faq-list details:first-child { border-top:1px solid rgba(255,255,255,.13); }
+.home-faq-list summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.2rem 0; color:#edf0f4; font-size:.93rem; font-weight:650; list-style:none; cursor:pointer; }
+.home-faq-list summary::-webkit-details-marker { display:none; }
+.home-faq-list summary span { color:var(--home-gold); font-size:1.25rem; transition:transform .2s ease; }
+.home-faq-list details[open] summary span { transform:rotate(45deg); }
+.home-faq-list details p { max-width:670px; margin:-.25rem 2.2rem 1.25rem 0; color:#a5afbb; font-size:.82rem; line-height:1.75; }
+.home-final-cta { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(4.5rem,8vw,7rem); background:radial-gradient(ellipse at 12% 80%,rgba(46,69,96,.2),transparent 42%),#080b0f; }
+.home-close-backdrop { position:absolute; z-index:-1; inset:0 0 0 42%; overflow:hidden; opacity:.2; pointer-events:none; }
+.home-close-backdrop img { width:100%; height:100%; object-fit:cover; object-position:top center; filter:grayscale(.25) saturate(.7); }
+.home-close-backdrop span { position:absolute; inset:0; background:linear-gradient(90deg,#080b0f 0%,rgba(8,11,15,.74) 38%,rgba(8,11,15,.55)),linear-gradient(0deg,#080b0f 0%,transparent 40%,rgba(8,11,15,.35)); }
+.home-close-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(400px,1fr); align-items:center; gap:clamp(3rem,8vw,8rem); min-height:570px; }
+.home-close-copy,.home-close-work { min-width:0; }
+.home-close-copy { max-width:540px; }
+.home-close-copy h2 { margin:.9rem 0 0; color:#f3f5f8; font-size:clamp(3.5rem,6vw,6.2rem); font-weight:650; letter-spacing:-.075em; line-height:.95; }
+.home-close-copy h2 em { color:var(--home-gold); font-style:normal; }
+.home-close-copy > p { max-width:480px; margin:1.25rem 0 0; color:#a4afbc; font-size:.97rem; line-height:1.75; }
+.home-close-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.6rem; }
+.home-close-actions .home-button { min-height:3rem; }
+.home-close-email { display:flex; flex-direction:column; gap:.35rem; margin-top:1.65rem; }
+.home-close-email span { color:#8290a0; font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; }
+.home-close-email a { color:#e5e9ef; font-size:.88rem; font-weight:750; text-decoration:none; }
+.home-close-work { display:flex; flex-direction:column; gap:.65rem; }
+.home-close-work-heading { margin-bottom:.25rem; }
+.home-close-work-heading p { max-width:440px; margin:.65rem 0 .4rem; color:#a5afbc; font-size:.82rem; line-height:1.6; }
+.home-close-project { display:grid; grid-template-columns:112px minmax(0,1fr) 2rem; align-items:center; gap:1rem; min-width:0; padding:.65rem; border:1px solid rgba(255,255,255,.13); border-radius:1rem; background:rgba(12,16,21,.94); color:inherit; text-decoration:none; transition:transform .22s ease,border-color .22s ease,background .22s ease; }
+.home-close-project:hover { transform:translateX(4px); border-color:rgba(255,211,77,.5); background:#11161d; }
+.home-close-project-image { display:block; height:68px; overflow:hidden; border-radius:.55rem; background:#20252b; }
+.home-close-project-image img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .35s ease; }
+.home-close-project:hover img { transform:scale(1.05); }
+.home-close-project-copy { display:flex; min-width:0; flex-direction:column; gap:.35rem; }
+.home-close-project-copy small { overflow:hidden; color:var(--home-gold); font-size:.63rem; font-weight:750; letter-spacing:.035em; text-overflow:ellipsis; white-space:nowrap; }
+.home-close-project-copy strong { color:#f1f3f6; font-size:.96rem; }
+.home-close-project-arrow { display:grid; width:1.85rem; height:1.85rem; place-items:center; border:1px solid rgba(255,255,255,.14); border-radius:50%; color:#d5dce5; }
+.home-close-work > .home-text-link { align-self:flex-start; margin-top:.5rem; }
+.home-page a:focus-visible,.home-page button:focus-visible,.home-faq-list summary:focus-visible { outline:2px solid var(--home-gold); outline-offset:4px; }
+.home-skip-link { position:absolute; z-index:50; top:-5rem; left:1rem; padding:.75rem 1rem; border-radius:.5rem; background:var(--home-gold); color:#12151a; font-weight:750; }
+.home-skip-link:focus { top:1rem; }
+.home-footer { border-top:1px solid rgba(255,255,255,.1); background:#080b0f; }
+.home-footer-inner { display:flex; min-height:76px; align-items:center; justify-content:space-between; gap:1rem; }
+.home-footer-brand { color:#f3f5f8; font-size:1rem; font-weight:800; letter-spacing:-.03em; text-decoration:none; }
+.home-footer-inner > span,.home-footer-inner small { color:#7f8b99; font-size:.64rem; }
+.home-footer nav { display:flex; flex-wrap:wrap; gap:1rem; }
+.home-footer nav a { color:#b7c0cb; font-size:.67rem; text-decoration:none; }
+.home-footer nav a:hover { color:var(--home-gold); }
+@media(max-width:1000px) {
+  .home-hero-layout { grid-template-columns:minmax(0,1fr) minmax(310px,.9fr); gap:2.2rem; }
+  .home-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-project-grid { gap:.75rem; }
+  .home-project-copy { padding-inline:.85rem; }
+  .home-contact-bottom { display:none; }
 }
-@media (max-width: 700px) {
-  html.am-home-snap-mode { scroll-snap-type: y proximity; }
-  .am-home-screen { min-height: 100svh; overflow: visible; }
-  .am-home-layout { grid-template-columns: 1fr; gap: 1.6rem; align-items: start; padding: 7rem 1.2rem 4.5rem; }
-  .am-home-title { font-size: clamp(2.55rem, 10.5vw, 3.8rem); }
-  .am-home-intro { margin-top: 1rem; font-size: .94rem; }
-  .am-home-actions { margin-top: 1rem; }
-  .am-home-proof { margin-top: 1.1rem; }
-  .am-audit-wrap { justify-self: stretch; max-width: none; }
-  .am-home .aw-card { max-width: none; padding: 1.35rem 1.15rem; border-radius: 1.25rem; }
-  .am-home .aw-title { font-size: 1.08rem; }
-  .am-home .aw-trust-row { font-size: .65rem; }
-  .am-audit-byline { margin-bottom: .55rem; }
-  .am-home-bottomline { bottom: .75rem; font-size: .55rem; }
-  .am-home-bottomline > span { max-width: 53%; }
-  .am-webgl-canvas { opacity: 1; }
-  .am-home-hero { display: block; min-height: auto; padding-bottom: .5rem; }
-  .am-home-layout { display: grid; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; gap: 1rem; padding: 5.25rem 1.1rem 1.2rem; }
-  .am-home-layout { grid-template-columns: minmax(0, 1fr); }
-  .am-home-copy, .am-audit-wrap { width: 100%; max-width: none; min-width: 0; }
-  .am-home-actions .am-button--text, .am-home-proof, .am-audit-byline, .am-mobile-audit-cta, .am-audit-footnote { display: none; }
-  .am-audit-wrap { display: block; justify-self: stretch; width: 100%; max-width: none; min-width: 0; margin-top: .25rem; }
-  .am-home .aw-card { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; padding: 1rem .95rem; }
-  .am-home .aw-sub { margin-top: .45rem; font-size: .78rem; line-height: 1.45; }
-  .am-home .aw-trust-row { display: none; }
-  .am-home-eyebrow { margin-bottom: .9rem; font-size: .61rem; letter-spacing: .12em; }
-  .am-home-title { font-size: clamp(2.1rem, 8.3vw, 3.1rem); line-height: 1; }
-  .am-home-title-line { white-space: nowrap; }
-  .am-home-intro { width: 100%; max-width: 36rem; margin-top: .8rem; font-size: .9rem; line-height: 1.6; }
-  .am-home-actions { gap: .35rem .65rem; margin-top: .85rem; }
-  .am-home-actions .am-button { min-height: 2.8rem; padding: .7rem .9rem; font-size: .76rem; white-space: nowrap; }
-  .am-home-proof { flex-wrap: wrap; gap: .5rem; margin-top: .8rem; font-size: .66rem; }
-  .am-home-proof img { width: 1.85rem; height: 1.85rem; }
-  .am-audit-byline img { width: 2rem; height: 2rem; }
-  .am-audit-footnote { margin-top: .5rem; }
-  .am-home-bottomline { position: relative; inset: auto; gap: .75rem; margin: 0 1.1rem 1rem; padding-top: .7rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .52rem; }
-  .am-home-bottomline > span { max-width: 48%; }
-  .am-home-bottomline button { text-align: right; }
-  .am-home-experience { display: block; }
-  .am-experience-layout { align-items: end; width: 100%; min-height: 100svh; margin: 0; padding: 5rem 1rem 2.8rem; }
-  .am-experience-copy { width: 100%; padding: 1.1rem 1rem 1rem; border: 1px solid rgba(255,255,255,.12); border-radius: 1rem; background: rgba(8,10,13,.68); backdrop-filter: blur(8px); }
-  .am-project-film-caption { display: none; }
-  .am-home-experience::after { background: linear-gradient(0deg, rgba(5,8,12,.84), rgba(5,8,12,.42) 72%); }
-  .am-showcase-prompt { padding: .55rem .75rem; font-size: .6rem; }
-  .am-experience-step { margin: 0 0 .7rem; font-size: .61rem; }
-  .am-experience-title { max-width: 14ch; font-size: clamp(2.15rem, 8.5vw, 2.9rem); }
-  .am-experience-body { margin-top: .65rem; font-size: .87rem; line-height: 1.55; }
-  .am-story-switch { gap: .4rem; margin-top: .85rem; }
-  .am-story-switch button { min-height: 2.75rem; padding: .55rem .8rem; font-size: .68rem; }
-  .am-inline-link { margin-top: .9rem; font-size: .75rem; }
-  .am-home-contact { display: block; min-height: auto; padding: 5rem 0 0; }
-  .am-contact-layout { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.5rem; padding: 0 1.1rem 1.3rem; }
-  .am-contact-copy h2 { font-size: clamp(2.5rem, 10vw, 3.4rem); line-height: .94; }
-  .am-contact-copy > p { margin-top: .7rem; font-size: .88rem; line-height: 1.55; }
-  .am-contact-actions { gap: .45rem; margin-top: .8rem; }
-  .am-contact-actions .am-button { min-height: 2.75rem; padding: .65rem .8rem; font-size: .72rem; }
-  .am-contact-email { margin-top: .85rem; }
-  .am-work-intro { margin-bottom: .5rem; }
-  .am-work-intro p { margin-top: .2rem; font-size: .68rem; }
-  .am-work-list > .am-work-card { min-height: 4.55rem; gap: .25rem; margin-bottom: .35rem; padding: .55rem 2.3rem .55rem .8rem; }
-  .am-work-list .am-work-card strong { font-size: .86rem; }
-  .am-work-list .am-work-card small { display: none; }
-  .am-work-index { font-size: .56rem; }
-  .am-all-work { margin-top: .25rem; font-size: .7rem; }
-  .am-contact-bottom { position: relative; inset: auto; margin: 0 1.1rem; padding: .8rem 0 1rem; font-size: .55rem; }
-  .am-contact-bottom > span { display: none; }
-  .am-screen-nav { display: none; }
+@media(max-width:900px) {
+  .home-close-layout { grid-template-columns:minmax(0,1fr); gap:2.5rem; min-height:0; }
+  .home-close-copy { max-width:640px; }
+}
+@media(max-width:720px) {
+  .home-container { padding-inline:1.15rem; }
+  .home-hero { min-height:0; padding:6.8rem 0 3.2rem; }
+  .home-hero-layout { display:flex; width:100%; flex-direction:column; align-items:stretch; gap:2rem; }
+  .home-hero-copy { width:100%; max-width:none; }
+  .home-kicker { flex-wrap:wrap; margin-bottom:1.1rem; font-size:.59rem; letter-spacing:.1em; }
+  .home-hero h1 { max-width:11ch; font-size:clamp(2.65rem,10.5vw,4.1rem); line-height:1; }
+  .home-hero-lede { margin-top:1rem; font-size:.95rem; line-height:1.65; }
+  .home-hero-actions { align-items:stretch; gap:.55rem; margin-top:1.15rem; }
+  .home-hero-actions .home-button { min-height:3rem; padding:.7rem .85rem; font-size:.73rem; }
+  .home-trust-points { gap:.55rem .8rem; margin-top:1.1rem; font-size:.65rem; }
+  .home-trust-points span { gap:.35rem; }
+  .home-trust-points { display:none; }
+  .home-audit-panel { max-width:none; padding:.8rem; border-radius:1.1rem; }
+  .home-audit-intro { margin-bottom:.65rem; }
+  .home-audit-intro img { width:2.35rem; height:2.35rem; }
+  .home-page .aw-card { padding:1.05rem .9rem; border-radius:1rem; }
+  .home-page .aw-title { font-size:1.06rem; }
+  .home-page .aw-sub { font-size:.76rem; }
+  .home-page .aw-trust-row { display:none; }
+  .home-audit-note { margin-top:.55rem; font-size:.62rem; }
+  .home-scroll-cue { display:none; }
+  .home-section { padding-block:4rem; }
+  .home-section-heading { align-items:flex-start; flex-direction:column; gap:.8rem; margin-bottom:1.6rem; }
+  .home-section-heading h2,.home-reviews-heading h2,.home-faq-heading h2 { margin-top:.6rem; font-size:clamp(2rem,8vw,2.9rem); }
+  .home-section-heading > p { font-size:.84rem; }
+  .home-service-grid { grid-template-columns:1fr; gap:.65rem; }
+  .home-service-card { min-height:0; padding:1rem; }
+  .home-service-card h3 { margin-top:1rem; }
+  .home-service-card a { padding-top:.9rem; }
+  .home-services-audit { align-items:flex-start; flex-direction:column; gap:.7rem; padding:.9rem; }
+  .home-industry-row { gap:.4rem; }
+  .home-industry-row > span { flex-basis:100%; }
+  .home-industry-row b { font-size:.6rem; }
+  .home-work-heading { align-items:flex-start; flex-direction:column; }
+  .home-work-heading .home-text-link { margin:0; }
+  .home-project-grid { grid-template-columns:1fr; gap:.85rem; }
+  .home-project-image { aspect-ratio:1.6; }
+  .home-project-copy { padding:1rem; }
+  .home-project-copy p { min-height:0; }
+  .home-process-grid { grid-template-columns:1fr; gap:1.3rem; margin:1.8rem 0; }
+  .home-process-step { display:block; }
+  .home-step-line { margin:.5rem 0 .7rem; }
+  .home-process-step h3 { margin-bottom:.35rem; }
+  .home-process-step p { max-width:none; }
+  .home-reviews-layout,.home-faq-layout { grid-template-columns:1fr; gap:1.8rem; }
+  .home-review-card { min-height:0; padding:1.35rem; }
+  .home-review-card blockquote { margin:1.1rem 0 1.5rem; font-size:1.1rem; }
+  .home-quote-mark { right:1rem; font-size:4.5rem; }
+  .home-faq-list summary { padding:1rem 0; font-size:.85rem; }
+  .home-faq-list details p { font-size:.78rem; }
+  .home-close-layout { grid-template-columns:minmax(0,1fr); gap:2.5rem; min-height:0; }
+  .home-close-copy h2 { max-width:100%; font-size:clamp(2.55rem,10.5vw,3.3rem); }
+  .home-close-copy > p { font-size:.86rem; }
+  .home-close-actions { align-items:stretch; flex-direction:column; }
+  .home-close-actions .home-button { width:100%; }
+  .home-close-email { align-items:flex-start; }
+  .home-close-work { gap:.55rem; }
+  .home-close-project { grid-template-columns:86px minmax(0,1fr) 1.85rem; gap:.7rem; padding:.55rem; }
+  .home-close-project-image { height:60px; }
+  .home-close-project-copy strong { font-size:.87rem; }
+  .home-close-project-copy small { font-size:.57rem; }
+  .home-close-backdrop { inset:0; opacity:.12; }
+  .home-page ~ .chat-widget-launcher { display:none; }
+  .home-footer-inner { align-items:flex-start; flex-wrap:wrap; padding-block:1rem; }
+  .home-footer-inner > span { flex-basis:calc(100% - 7rem); text-align:right; }
+  .home-footer nav { order:3; width:100%; gap:.9rem; }
+}
+@media(max-width:360px) {
+  .home-hero h1 { font-size:2.45rem; }
+  .home-hero-actions { flex-direction:column; align-items:stretch; }
+  .home-hero-actions .home-button { width:100%; }
+  .home-trust-points { display:grid; grid-template-columns:1fr; }
+}
+@media(max-width:720px) {
+}
+@media(prefers-reduced-motion:reduce) {
+  html.am-home-scroll { scroll-behavior:auto; }
+  .home-page *, .home-page *::before, .home-page *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
+/* UX pass: readable small text, calmer closing block, mobile action bar */
+.home-page .home-eyebrow { font-size:.75rem; }
+.home-page .home-trust-points,.home-page .home-audit-note { font-size:.8rem; }
+.home-page .home-section-heading > p { font-size:1rem; line-height:1.7; }
+.home-page .home-close-layout { grid-template-columns:minmax(0,1fr); justify-items:center; min-height:0; text-align:center; }
+.home-page .home-close-copy { max-width:720px; }
+.home-page .home-close-copy > p { margin-inline:auto; }
+.home-page .home-close-actions,.home-page .home-close-email { justify-content:center; }
+.home-page a:focus-visible,.home-page button:focus-visible,.home-page summary:focus-visible { outline:2px solid var(--home-gold); outline-offset:3px; }
+.home-mobile-bar { display:none; }
+@media(max-width:720px) {
+  .home-mobile-bar { position:fixed; z-index:30; inset:auto 0 0; display:grid; grid-template-columns:1.4fr 1fr; gap:.6rem; padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom,0px)); border-top:1px solid rgba(255,255,255,.12); background:rgba(9,12,16,.94); backdrop-filter:blur(12px); transform:translateY(100%); visibility:hidden; transition:transform .25s ease,visibility .25s; }
+  .home-mobile-bar.is-visible { transform:none; visibility:visible; }
+  .home-page .home-section-heading > p { font-size:.95rem; }
+}
+/* glass audit card so the particle logo shows through */
+.home-page .home-audit-panel { background:rgba(15,19,24,.42); backdrop-filter:blur(2px); }
+.home-page .home-audit-panel .aw-card { background:rgba(20,24,30,.55); }
+/* shorter hero, one audit card, readable small text */
+.home-page .home-hero h1 { font-size:clamp(2.8rem,4.8vw,4.6rem); }
+.home-page .home-hero-proof { margin:1.75rem 0 0; max-width:30rem; }
+.home-page .home-hero-proof blockquote { margin:0; color:#eef1f6; font-size:1.05rem; line-height:1.55; }
+.home-page .home-hero-proof figcaption { margin-top:.35rem; color:#c3ccd8; font-size:.875rem; }
+.home-page .home-audit-panel { padding:0; border:0; background:none; box-shadow:none; backdrop-filter:none; }
+.home-page .home-audit-panel .aw-card .aw-badge { display:none; }
+.home-page .aw-card .aw-sub { color:#c3ccd8; font-size:.9rem; }
+.home-page .aw-card .aw-trust-row span { display:none; }
+.home-page .aw-card .aw-trust-row span:last-child { display:inline; color:#c3ccd8; font-size:.875rem; }
+.home-page .home-audit-note { display:none; }
+@media(min-width:721px) {
+  .home-page .home-hero { min-height:calc(100svh - 5rem); padding:6.5rem 0 4rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html.am-home-snap-mode { scroll-behavior: auto; scroll-snap-type: y proximity; }
-  .am-home *, .am-home *::before, .am-home *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+/* services section: compact centred heading, clickable cards, clear actions */
+.home-page .home-services .home-section-heading { flex-direction:column; align-items:center; gap:1rem; margin-bottom:2.5rem; text-align:center; }
+.home-page .home-services h2 { font-size:clamp(2rem,3.6vw,3.25rem); line-height:1.12; letter-spacing:-.04em; }
+.home-page .home-services .home-section-heading > p { max-width:38rem; margin:0; color:#b7c1ce; }
+.home-page .home-service-card { min-height:0; padding:1.5rem; }
+.home-page .home-service-card h3 { font-size:1.2rem; line-height:1.3; }
+.home-page .home-service-card p { color:#b7c1ce; font-size:.95rem; }
+.home-page .home-service-kicker { padding:.3rem .65rem; border:1px solid rgba(255,255,255,.14); border-radius:999px; color:#c3ccd8; font-size:.7rem; }
+.home-page .home-service-outcome { margin-bottom:1.25rem; font-size:.875rem; }
+.home-page .home-service-card > a { margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,.1); font-size:.9rem; }
+.home-page .home-service-card > a::after { content:""; position:absolute; inset:0; }
+.home-page .home-industry-row { justify-content:center; margin-top:1.75rem; }
+.home-page .home-industry-row > span,.home-page .home-industry-row b { color:#c3ccd8; font-size:.85rem; }
+.home-page .home-services-audit { margin-top:1.75rem; padding:1.5rem 1.75rem; flex-wrap:wrap; gap:1rem; }
+.home-page .home-services-audit b { display:block; font-size:1.15rem; }
+.home-page .home-services-audit small { color:#b7c1ce; font-size:.9rem; }
+.home-page .home-services-audit a { padding:.85rem 1.4rem; border-radius:999px; background:var(--home-gold); color:#111318; font-weight:700; }
+@media(min-width:721px) and (max-width:1100px) { .home-page .home-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Full-screen layout: content follows the device width */
+.home-page .home-container { width:100%; max-width:min(2200px,100%) !important; padding-inline:clamp(1.25rem,4.5vw,7rem) !important; }
+.home-scroll-cue { right:clamp(1.25rem,4.5vw,7rem); }
+@media(min-width:1001px) {
+  .home-hero { min-height:100vh; min-height:100svh; padding:7.5rem 0 4rem; }
+  .home-hero-layout { grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr); }
+  .home-hero-copy { max-width:none; }
+  /* grows with width, but never taller than the screen can hold */
+  .home-hero h1 { font-size:clamp(3.25rem,min(6vw,10vh),9rem); }
+  .home-hero-lede { max-width:40rem; font-size:clamp(1rem,1.1vw,1.4rem); }
+  .home-audit-panel { max-width:clamp(440px,32vw,640px); }
 }
 </style>

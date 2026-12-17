@@ -20,31 +20,10 @@
           class="banner-motion-wrap"
           style="position: relative; will-change: transform; transform: perspective(2000px) rotateX(-0.32deg) rotateY(-11.76deg) scale3d(1, 1, 1);"
         >
-          <img
-            ref="heroImage"
-            src="../assets/img/amorboy/am-doing.png"
-            class="w-75 animate__animated slideInRight"
-            style="animation-duration: 3s"
-            alt="Illustration"
-          />
-          <svg class="hero-svg-animation" viewBox="0 0 880 180" preserveAspectRatio="none" aria-hidden="true">
-            <path
-              ref="heroSvgPath"
-              d="M10 140 C220 10 420 210 870 20"
-              fill="none"
-              stroke="rgba(255,255,255,0.34)"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-          </svg>
+          <DotShape shape="web" class="w-75" />
         </div>
       </div>
     </div>
-    <ul class="shape-group-breadcrum-1 list-unstyled">
-      <li class="shape shape-3 sal-animate" data-sal="slide-up" data-sal-duration="500" data-sal-delay="300">
-        <img src="../assets/img/shapes/line-5.png" alt="" />
-      </li>
-    </ul>
   </div>
 
   <!-- Portfolio section -->
@@ -84,45 +63,8 @@
         </div>
       </div>
 
-      <!-- Project cards -->
-      <div class="pv-grid">
-        <a
-          class="pv-card"
-          v-for="(item, index) in filteredProjects"
-          :key="item.id"
-          :href="item.href"
-          ref="projectCards"
-        >
-          <!-- Image -->
-          <div class="pv-card-img-wrap">
-            <div class="pv-card-glow"></div>
-            <img :src="item.img" :alt="item.title" class="pv-card-img" />
-
-            <!-- Number badge -->
-            <!-- <div class="pv-card-num">{{ String(index + 1).padStart(2, '0') }}</div> -->
-
-            <!-- Float info top-right -->
-            <div class="pv-card-float">
-              <!-- <div class="pv-card-float-title">{{ item.title }}</div> -->
-              <!-- <div class="pv-card-float-sub">{{ item.subtitle }}</div> -->
-            </div>
-          </div>
-
-          <!-- Glass content overlay bottom-left -->
-          <div class="pv-card-content">
-            <div class="pv-card-top">
-              <!-- <span class="pv-card-label">{{ item.year }}</span> -->
-            </div>
-
-            <h3 class="pv-card-title">{{ item.title }}</h3>
-            <p class="pv-card-desc">{{ item.subtitle }}</p>
-
-            <div class="pv-card-chips">
-              <span class="pv-chip" v-for="tag in item.categories" :key="tag">{{ tag }}</span>
-            </div>
-          </div>
-        </a>
-      </div>
+      <!-- Project gallery -->
+      <ProjectsGallery :items="filteredProjects" />
 
       <!-- Empty state -->
       <div v-if="filteredProjects.length === 0" class="pv-empty">
@@ -154,6 +96,8 @@
 </template>
 
 <script setup>
+import DotShape from "@/components/DotShape.vue";
+import ProjectsGallery from "@/components/ProjectsGallery.vue";
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -175,6 +119,15 @@ let gsapContext;
 
 const projects = ref([
   {
+    id: "snn-realty",
+    title: "SNN Realty",
+    href: "project/snn-realty",
+    img: new URL("../assets/img/project/c21/project-thum-snn.png", import.meta.url).href,
+    subtitle: "A gold-and-navy brand, logo, business card and property website for a premium Bengaluru real estate advisory.",
+    year: "2026",
+    categories: ["Logo", "Branding", "UI/UX Design", "Website"],
+  },
+  {
     id: "the-verde-cozy-co",
     title: "The Verde Cozy Co",
     href: "project/the-verde-cozy-co",
@@ -182,6 +135,15 @@ const projects = ref([
     subtitle: "A calm, brand-led home décor store built around an easier way to discover and shop.",
     year: "2026",
     categories: ["UI/UX Design", "Website", "E-commerce", "Custom Development"],
+  },
+  {
+    id: "parvat",
+    title: "PARVAT",
+    href: "project/parvat",
+    img: new URL("../assets/img/project/c25/project-thum-pv.png", import.meta.url).href,
+    subtitle: "A luxury farm-community website carried faithfully from Figma design to fluid, animated front-end.",
+    year: "2026",
+    categories: ["UI/UX Design", "Website", "Custom Development"],
   },
   {
     id: "velourah",
@@ -582,7 +544,7 @@ onBeforeUnmount(() => gsapContext?.revert());
   top: 1.5rem;
   left: 1.75rem;
   z-index: 6;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -643,7 +605,7 @@ onBeforeUnmount(() => gsapContext?.revert());
 }
 
 .pv-card-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;

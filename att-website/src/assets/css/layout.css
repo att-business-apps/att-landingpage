@@ -1,0 +1,61 @@
+/* Site-wide full-screen layout and mobile placement. Import after index.css. */
+:root {
+  --wide: 1720px;
+  --gutter: clamp(1.25rem, 4vw, 5rem);
+}
+html, body { overflow-x: clip; }
+
+/* 1. Content uses the screen. Blog and legal text keep their width so lines stay readable. */
+.container,
+.home-container,
+.pv-container,
+.cs-shell,
+[class*="-include-inner"],
+[class*="-work-inner"],
+[class*="-process-inner"],
+.pv-plans-inner,
+.pv-addons-inner {
+  max-width: min(var(--wide), 100%) !important;
+}
+.container {
+  width: 100%;
+  padding-inline: var(--gutter) !important;
+}
+
+/* 2. Every inner-page hero fills the first screen, content centred */
+.breadcrumb-banner:not(.single-breadcrumb) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 7rem 0 3rem !important;
+}
+@media (min-width: 992px) {
+  .breadcrumb-banner .section-heading .title { font-size: clamp(2.5rem, 4vw, 4.75rem); line-height: 1.1; }
+  .breadcrumb-banner .section-heading p { font-size: clamp(1rem, 1.1vw, 1.25rem); max-width: 40rem; }
+}
+
+/* short laptop screens: let the content set the height instead of squeezing it */
+@media (min-width: 992px) and (max-height: 640px) {
+  .breadcrumb-banner:not(.single-breadcrumb) { padding: 8rem 0 4rem !important; }
+}
+
+/* 3. Phones and tablets */
+@media (max-width: 991px) {
+  .breadcrumb-banner:not(.single-breadcrumb) { padding: 6rem 0 2rem !important; }
+  .breadcrumb-banner .section-heading { margin-bottom: 1.5rem !important; }
+  .breadcrumb-banner .section-heading .title { font-size: clamp(1.9rem, 8vw, 3.2rem); line-height: 1.15; }
+  .breadcrumb-banner .section-heading p { font-size: 1rem; line-height: 1.6; }
+  /* shape shrinks on short phones so text and shape share one screen */
+  .breadcrumb-banner .dot-shape { width: min(72vw, 32svh, 340px) !important; }
+  .breadcrumb-banner .banner-thumbnail { margin-top: 0 !important; }
+  .breadcrumb-banner .shape-group-breadcrum-1 { display: none; }
+}
+@media (max-width: 767px) {
+  img, video, iframe { max-width: 100%; }
+  table { display: block; overflow-x: auto; }
+  /* 16px stops iOS zooming into focused fields */
+  input, select, textarea { font-size: 16px !important; }
+  .amor-btn { max-width: 100%; white-space: normal; text-align: center; }
+}

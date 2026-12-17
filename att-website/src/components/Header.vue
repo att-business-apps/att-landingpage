@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { gsap } from "gsap";
 import SocialIcon from "./SocialIcon.vue";
+import MenuShapes from "./MenuShapes.vue";
 
 const route = useRoute();
 
@@ -182,9 +183,7 @@ onBeforeUnmount(() => {
               aria-label="Toggle menu"
               @click="toggleMenu"
             >
-              <span class="material-symbols-outlined" aria-hidden="true">
-                {{ isMenuOpen ? "close" : "menu" }}
-              </span>
+              <span class="amor-menu-icon" :class="{ 'is-close': isMenuOpen }" aria-hidden="true"><i></i><i></i><i></i></span>
             </button>
 
             
@@ -206,7 +205,7 @@ onBeforeUnmount(() => {
     <transition name="amor-fsmenu-fade">
       <div v-if="isMenuOpen" id="amor-fsmenu" class="amor-fsmenu" role="dialog" aria-modal="true" aria-label="Site menu">
         <button type="button" class="amor-fsmenu-close" aria-label="Close menu" @click="closeMenu">
-          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          <span class="amor-close-mark" aria-hidden="true"></span>
         </button>
         <div class="amor-fsmenu-panel amor-fsmenu-panel-left">
           <div class="amor-fsmenu-cols">
@@ -229,7 +228,7 @@ onBeforeUnmount(() => {
           <div class="amor-fsmenu-bottom">
             <a href="/audit" class="amor-fsmenu-score" @click="closeMenu">
               Want to know your Growth Score?
-              <strong>Check your website free <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></strong>
+              <strong>Check your website free <span class="amor-menu-arrow" aria-hidden="true">↗</span></strong>
             </a>
             <div class="amor-fsmenu-socials">
               <a v-for="s in socialLinks" :key="s.name" :href="s.href" target="_blank" rel="noopener" :aria-label="s.name">
@@ -240,6 +239,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="amor-fsmenu-panel amor-fsmenu-panel-right">
+          <MenuShapes />
           <div class="amor-fsmenu-cta">
             <span class="amor-fsmenu-cta-eyebrow">Got An Idea?</span>
             <h2 class="amor-fsmenu-cta-title">Let's build something <em>exceptional</em>.</h2>
@@ -302,8 +302,33 @@ onBeforeUnmount(() => {
   cursor: pointer;
   transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 
-  .material-symbols-outlined {
-    font-size: 22px;
+  .amor-menu-icon {
+    display: flex;
+    width: 17px;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .amor-menu-icon i {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+
+  .amor-menu-icon.is-close i:first-child {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+
+  .amor-menu-icon.is-close i:nth-child(2) {
+    opacity: 0;
+  }
+
+  .amor-menu-icon.is-close i:last-child {
+    transform: translateY(-5.5px) rotate(-45deg);
   }
 
   &:hover {
@@ -478,15 +503,15 @@ onBeforeUnmount(() => {
     font-weight: 700;
     transition: color 0.2s ease;
 
-    .material-symbols-outlined {
-      font-size: 18px;
+    .amor-menu-arrow {
+      font-size: 1.1rem;
       transition: transform 0.25s ease;
     }
   }
 
   &:hover strong {
     color: var(--logo-yellow, #e4c535);
-    .material-symbols-outlined { transform: translateX(3px); }
+    .amor-menu-arrow { transform: translate(3px,-2px); }
   }
 }
 
@@ -554,6 +579,27 @@ onBeforeUnmount(() => {
   }
 }
 
+.amor-close-mark {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.amor-close-mark::before,
+.amor-close-mark::after {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.amor-close-mark::before { transform: rotate(45deg); }
+.amor-close-mark::after { transform: rotate(-45deg); }
+
 .amor-fsmenu-cta {
   max-width: 26rem;
 }
@@ -616,4 +662,7 @@ onBeforeUnmount(() => {
     margin-top: 2.5rem;
   }
 }
+
+/* anchors the decorative shapes */
+.amor-fsmenu-panel-right { overflow-x: clip; }
 </style>

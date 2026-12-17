@@ -399,7 +399,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-hero-stat-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: rgba(255,255,255,0.4);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -549,7 +549,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-meta-label {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -597,7 +597,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-eyebrow {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -667,7 +667,7 @@ onBeforeUnmount(() => ctx?.revert());
   background: var(--frost);
 
   .material-symbols-outlined { font-size: 1.2rem; color: var(--accent-deep); }
-  strong { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.15rem; }
+  strong { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.15rem; }
   span, a { font-size: 0.86rem; color: #4B2E4D; text-decoration: none; }
   a:hover { color: var(--accent); }
 }
@@ -1012,7 +1012,7 @@ onBeforeUnmount(() => ctx?.revert());
 .cs-fact .material-symbols-outlined, .cs-fact strong { color: var(--plum); }
 .cs-fact span, .cs-fact a { color: var(--plum-dark); }
 .cs-client-card { background: var(--plum); border: 1px solid rgba(196,174,208,.28); }
-.cs-card-kicker { color: var(--lav-light); font-size: .67rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.cs-card-kicker { color: var(--lav-light); font-size: 0.75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .cs-quote-mark { color: var(--gold); }
 .cs-client-quote { color: var(--cream); font-family: Georgia, serif; font-size: 1.3rem; }
 .cs-client-quote-attr { color: var(--lav-light); }
@@ -1035,7 +1035,7 @@ onBeforeUnmount(() => ctx?.revert());
 .cs-mockup-wrap img { border-color: rgba(75,46,77,.15); }
 .velourah-collection-grid .cs-outcome { position: relative; overflow: hidden; background: #fffaf4; border-color: var(--blush); }
 .velourah-collection-grid .cs-outcome::after { position: absolute; content: ""; width: 120px; height: 120px; right: -66px; bottom: -67px; border: 1px solid rgba(169,139,183,.24); border-radius: 50%; box-shadow: 0 0 0 14px rgba(169,139,183,.06), 0 0 0 28px rgba(169,139,183,.04); }
-.velourah-collection-num { display: block; color: var(--gold-dark); font-size: .65rem; font-weight: 800; letter-spacing: .12em; margin-bottom: .7rem; }
+.velourah-collection-num { display: block; color: var(--gold-dark); font-size: 0.75rem; font-weight: 800; letter-spacing: .12em; margin-bottom: .7rem; }
 .cs-outcome { background: var(--cream); border-color: rgba(75,46,77,.13); }
 .cs-outcome .material-symbols-outlined { color: var(--plum); }
 .cs-outcome h4 { color: var(--plum-dark); }
@@ -1066,7 +1066,7 @@ onBeforeUnmount(() => ctx?.revert());
 @media (max-width: 768px) {
   .velourah-next { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .cs-hero-mockup-tags { gap: .4rem; }
-  .cs-hero-mockup-tags span { font-size: .68rem; }
+  .cs-hero-mockup-tags span { font-size: 0.75rem; }
 }
 
 /* Replace repetitive section counters with semantic iconography. */

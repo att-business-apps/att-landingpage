@@ -1,4 +1,5 @@
 <script setup>
+import DotShape from "@/components/DotShape.vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -195,8 +196,7 @@ onBeforeUnmount(() => {
             <div class="banner-thumbnail " style="right: 200px;bottom: 80px;">
                 <div class=""
                 style="position: relative; will-change: transform; transform: perspective(2000px) rotateX(-0.32deg) rotateY(-11.76deg) scale3d(1, 1, 1);">
-                    <img src="../assets/img/amorboy/process-1.png" class="w-100 animate__animated slideInRight"
-                    style="animation-duration: 3s" alt="Illustration">
+                    <DotShape shape="target" class="w-100" />
                 </div>
             </div>
         </div>

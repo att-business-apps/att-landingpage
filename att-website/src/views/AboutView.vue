@@ -1,7 +1,9 @@
 <script setup>
+import DotShape from "@/components/DotShape.vue";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ValuesScroll from "../components/ValuesScroll.vue";
 import dineshImg from "../assets/img/team/dinesh-founder.png";
 import sufiImg from "../assets/img/team/sufi.png";
 import gouthamImg from "../assets/img/team/goutham.png";
@@ -200,26 +202,6 @@ onMounted(() => {
       });
     });
 
-    // Values section
-    gsap.from(".att-values-eyebrow, .att-values-heading, .att-values-sub", {
-      y: 28,
-      autoAlpha: 0,
-      duration: 0.8,
-      stagger: 0.08,
-      ease: "power3.out",
-      scrollTrigger: { trigger: ".att-values-section", start: "top 78%", once: true },
-    });
-    gsap.utils.toArray(".att-value-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.7,
-        delay: (i % 3) * 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 90%", once: true },
-      });
-    });
-
     // Process section
     gsap.from(".att-process-eyebrow, .att-process-heading, .att-process-sub", {
       y: 28,
@@ -291,12 +273,7 @@ onBeforeUnmount(() => {
               transform: perspective(2000px) rotateX(-0.32deg) rotateY(-11.76deg) scale3d(1, 1, 1);
             "
           >
-            <img
-              src="../assets/img/amorboy/am-about.png"
-              class="w-75 animate__animated slideInRight"
-              style="animation-duration: 3s"
-              alt="amortree illustration"
-            />
+            <DotShape shape="people" class="w-75" />
           </div>
         </div>
       </div>
@@ -409,33 +386,7 @@ onBeforeUnmount(() => {
     <!-- ============================================================
          VALUES - Dark section, numbered grid
          ============================================================ -->
-    <section class="att-values-section">
-      <div class="att-values-inner">
-        <div class="att-values-header">
-          <div class="att-values-eyebrow att-section-label att-section-label--light">Our Values</div>
-          <h2 class="att-values-heading">
-            Why should you <span class="text-lr">work with us</span>?
-          </h2>
-          <p class="att-values-sub">
-            With a passion for innovation and a dedication to excellence, amortree is
-            committed to delivering high-quality solutions that drive your business forward.
-          </p>
-        </div>
-
-        <div class="att-values-grid">
-          <div v-for="v in values" :key="v.num" class="att-value-card">
-            <div class="att-value-top">
-              <div class="att-value-icon">
-                <span class="material-symbols-outlined">{{ v.icon }}</span>
-              </div>
-              <span class="att-value-num">{{ v.num }}</span>
-            </div>
-            <h3 class="att-value-title">{{ v.title }}</h3>
-            <p class="att-value-desc">{{ v.desc }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <ValuesScroll :values="values" />
 
     <!-- ============================================================
          PROCESS - Light section, 5-step grid
@@ -497,7 +448,7 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 // ─── Shared section label ───────────────────────────────────────────────────
 .att-section-label {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--color-primaryR, #dc3c2d);
@@ -724,7 +675,7 @@ onBeforeUnmount(() => {
   top: 0.9rem;
   left: 0.9rem;
   z-index: 1;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   color: #fff;
@@ -775,7 +726,7 @@ onBeforeUnmount(() => {
 
 .att-team-tag {
   display: flex;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -989,7 +940,7 @@ onBeforeUnmount(() => {
 }
 
 .att-ps-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #db3c2d;
@@ -1014,7 +965,7 @@ onBeforeUnmount(() => {
 }
 
 .att-ps-week {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #94a3b8;
@@ -1038,7 +989,7 @@ onBeforeUnmount(() => {
 }
 
 .att-cta-eyebrow {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   font-weight: 700;

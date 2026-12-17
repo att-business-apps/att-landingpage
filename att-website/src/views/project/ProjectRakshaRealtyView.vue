@@ -772,7 +772,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-hero-stat-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: rgba(255,255,255,0.4);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -922,7 +922,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-meta-label {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -970,7 +970,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-eyebrow {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1040,7 +1040,7 @@ onBeforeUnmount(() => ctx?.revert());
   background: var(--frost);
 
   .material-symbols-outlined { font-size: 1.2rem; color: var(--accent-deep); }
-  strong { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.15rem; }
+  strong { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.15rem; }
   span, a { font-size: 0.86rem; color: #334155; text-decoration: none; }
   a:hover { color: var(--accent); }
 }
@@ -1350,7 +1350,7 @@ onBeforeUnmount(() => ctx?.revert());
 .cs-brand-art--portrait img { max-width: 112px; }
 .cs-brand-art--wide img { height: auto; max-height: 92px; }
 .cs-brand-caption { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:.7rem; padding: .9rem 1rem; }
-.cs-brand-caption > div > span { display:block; margin-bottom:.25rem; color:#7a8490; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; }
+.cs-brand-caption > div > span { display:block; margin-bottom:.25rem; color:#7a8490; font-size:0.75rem; letter-spacing:.08em; text-transform:uppercase; }
 .cs-brand-caption h4 { margin:0; color:#20252b; font-size:.92rem; font-weight:650; line-height:1.3; }
 .cs-brand-caption > .material-symbols-outlined { color:var(--accent-deep); font-size:1.1rem; }
 .cs-brand-principle { display:flex; align-items:center; gap:1rem; max-width:850px; margin:1.5rem auto 0; padding:1rem 1.25rem; border-radius:12px; background:#fff; }
@@ -1365,7 +1365,7 @@ onBeforeUnmount(() => ctx?.revert());
 .cs-brand-palette { display:flex; flex-wrap:wrap; gap:.8rem 1rem; margin-top:1.25rem; }
 .cs-brand-swatch { display:flex; align-items:center; gap:.45rem; }
 .cs-brand-swatch > span { width:17px; height:17px; border:1px solid rgba(255,255,255,.4); border-radius:50%; }
-.cs-brand-swatch small { color:rgba(255,255,255,.76); font-size:.68rem; }
+.cs-brand-swatch small { color:rgba(255,255,255,.76); font-size:0.75rem; }
 .cs-brand-primary-logo { display:flex; min-height:200px; align-items:center; justify-content:center; padding:2rem; border-radius:14px; background:#fff; }
 .cs-brand-primary-logo img { display:block; width:min(100%,560px); max-height:150px; object-fit:contain; }
 .cs-brand-group { margin-top:3.25rem; }

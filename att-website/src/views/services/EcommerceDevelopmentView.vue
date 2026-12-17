@@ -1,4 +1,5 @@
 <script setup>
+import DotShape from "@/components/DotShape.vue";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -272,8 +273,7 @@ onBeforeUnmount(() => {
             <div class="banner-thumbnail " style="right: 100px;bottom: 0px;">
                 <div class=""
                 style="position: relative; will-change: transform; transform: perspective(2000px) rotateX(-0.32deg) rotateY(-11.76deg) scale3d(1, 1, 1);">
-                    <img src="../../assets/img/amorboy/laptop-poses-banner.png" class="w-75 animate__animated slideInRight"
-                    style="animation-duration: 3s" alt="Illustration">
+                    <DotShape shape="cart" class="w-75" />
                 </div>
             </div>
         </div>
@@ -618,7 +618,7 @@ onBeforeUnmount(() => {
 }
 
 .ecd-ps-week {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #94a3b8;
@@ -705,7 +705,7 @@ onBeforeUnmount(() => {
 }
 
 .ecd-work-tag {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #94a3b8;
@@ -734,7 +734,7 @@ onBeforeUnmount(() => {
 }
 
 .ecd-work-metric-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #94a3b8;
@@ -809,7 +809,7 @@ onBeforeUnmount(() => {
 .ecd-faq-tab.ecd-tab-active .ecd-tab-q { color: #0f172a; font-weight: 700; }
 
 .ecd-tab-num {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.15em;
   color: #94a3b8;

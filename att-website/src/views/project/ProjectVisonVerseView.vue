@@ -366,7 +366,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-hero-stat-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: rgba(255,255,255,0.4);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -516,7 +516,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-meta-label {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -564,7 +564,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-eyebrow {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -634,7 +634,7 @@ onBeforeUnmount(() => ctx?.revert());
   background: var(--frost);
 
   .material-symbols-outlined { font-size: 1.2rem; color: var(--accent-deep); }
-  strong { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.15rem; }
+  strong { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.15rem; }
   span, a { font-size: 0.86rem; color: #3D2B1F; text-decoration: none; }
   a:hover { color: var(--accent); }
 }
@@ -957,7 +957,7 @@ onBeforeUnmount(() => ctx?.revert());
 .cs-section-sub { color:#626b7c; }.cs-section-sub--light { color:rgba(247,245,239,.7); }
 .cs-lead-text { color:#10141F; }.cs-client-copy p { color:#5f6572; }
 .cs-fact { background:#fff; }.cs-fact .material-symbols-outlined,.cs-fact strong { color:#3B49D6; }.cs-fact span,.cs-fact a { color:#10141F; }
-.cs-client-card { background:#161D2E;border:1px solid rgba(231,227,216,.16); }.cs-card-kicker { color:#aab3ff;font-size:.67rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase; }
+.cs-client-card { background:#161D2E;border:1px solid rgba(231,227,216,.16); }.cs-card-kicker { color:#aab3ff;font-size:0.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase; }
 .cs-quote-mark { color:#FF6B57; }.cs-client-quote { color:#F7F5EF;font-family:Georgia,serif;font-size:1.3rem; }.cs-client-quote-attr { color:#c6c9d1; }
 .vv-client-logo { display:block;width:min(100%,190px);height:auto;margin:0 0 1.3rem;border-radius:6px; }
 .cs-challenge-row { border-color:rgba(231,227,216,.15); }.cs-challenge-num { color:rgba(231,227,216,.5); }.cs-challenge-icon { color:#8995ff; }.cs-challenge-body h3 { color:#F7F5EF; }.cs-challenge-body p { color:rgba(247,245,239,.68); }

@@ -445,7 +445,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-hero-stat-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: rgba(255,255,255,0.4);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -595,7 +595,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-meta-label {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -643,7 +643,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-eyebrow {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -713,7 +713,7 @@ onBeforeUnmount(() => ctx?.revert());
   background: var(--frost);
 
   .material-symbols-outlined { font-size: 1.2rem; color: var(--accent-deep); }
-  strong { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.15rem; }
+  strong { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.15rem; }
   span, a { font-size: 0.86rem; color: #3D2B1F; text-decoration: none; }
   a:hover { color: var(--accent); }
 }
@@ -1059,7 +1059,7 @@ onBeforeUnmount(() => ctx?.revert());
 .cs-fact .material-symbols-outlined, .cs-fact strong { color: var(--terracotta-dark); }
 .cs-fact span, .cs-fact a { color: var(--espresso); }
 .cs-client-card { background: var(--espresso); border: 1px solid rgba(212,196,176,.2); }
-.cs-card-kicker { color: var(--sage); font-size: .67rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.cs-card-kicker { color: var(--sage); font-size: 0.75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .cs-quote-mark { color: var(--terracotta); }
 .cs-client-quote { color: var(--ivory); font-family: Georgia, serif; font-size: 1.3rem; }
 .cs-client-quote-attr { color: var(--linen); }
@@ -1113,7 +1113,7 @@ onBeforeUnmount(() => ctx?.revert());
   .verde-mobile-showcase { grid-template-columns: 1fr; }
   .verde-next-grid { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .cs-hero-mockup-tags { gap: .4rem; }
-  .cs-hero-mockup-tags span { font-size: .68rem; }
+  .cs-hero-mockup-tags span { font-size: 0.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

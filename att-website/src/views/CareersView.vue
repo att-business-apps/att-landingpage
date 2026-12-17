@@ -1,9 +1,9 @@
 <script setup>
+import DotShape from "@/components/DotShape.vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import heroImage from "../assets/img/amorboy/laptop-poses-banner.png";
 import buildImage from "../assets/img/project/c1/project-uaeLinks.png";
 import designImage from "../assets/img/project/c3/peoject-mr-web.png";
 import systemsImage from "../assets/img/project/c5/als-book.png";
@@ -229,12 +229,7 @@ onBeforeUnmount(() => {
               transform: perspective(2000px) rotateX(-0.32deg) rotateY(-11.76deg) scale3d(1, 1, 1);
             "
           >
-            <img
-              :src="heroImage"
-              class="w-75 animate__animated slideInRight"
-              style="animation-duration: 3s"
-              alt="amortree team at work"
-            />
+            <DotShape shape="people" class="w-75" />
           </div>
         </div>
       </div>
@@ -380,7 +375,7 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 // â”€â”€â”€ Shared section label â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .att-section-label {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--color-primaryR, #dc3c2d);
@@ -568,7 +563,7 @@ onBeforeUnmount(() => {
 
 .careers-stories-count {
   flex-shrink: 0;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 700;
@@ -680,7 +675,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 700;
@@ -708,7 +703,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #facc15;
@@ -877,7 +872,7 @@ onBeforeUnmount(() => {
 }
 
 .careers-cta-eyebrow {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   font-weight: 700;

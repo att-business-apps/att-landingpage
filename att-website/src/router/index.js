@@ -296,6 +296,18 @@ const router = createRouter({
         import("@/views/project/ProjectVelourahView.vue"),
     },
     {
+      path: "/project/parvat",
+      name: "parvat",
+      component: () =>
+        import("@/views/project/ProjectParvatView.vue"),
+    },
+    {
+      path: "/project/snn-realty",
+      name: "snn-realty",
+      component: () =>
+        import("@/views/project/ProjectSnnRealtyView.vue"),
+    },
+    {
       path: "/pageNotFound",
       name: "pageNotFound",
       component: () => import("@/views/404.vue"),

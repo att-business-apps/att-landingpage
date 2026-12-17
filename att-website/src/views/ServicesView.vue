@@ -1,4 +1,6 @@
 <script setup>
+import DotShape from "@/components/DotShape.vue";
+import ServicesScroll from "@/components/ServicesScroll.vue";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -116,21 +118,6 @@ onMounted(() => {
       ease: "power3.out",
     });
 
-    gsap.utils.toArray(".svc-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 50,
-        autoAlpha: 0,
-        duration: 0.7,
-        delay: (i % 3) * 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 88%",
-          once: true,
-        },
-      });
-    });
-
     gsap.from(".svc-cta-inner", {
       y: 30,
       autoAlpha: 0,
@@ -166,56 +153,13 @@ onBeforeUnmount(() => {
       <div class="banner-thumbnail" style="bottom: 0px;">
         <div class=""
           style="position: relative; will-change: transform; transform: perspective(2000px) rotateX(-0.32deg) rotateY(-11.76deg) scale3d(1, 1, 1);">
-          <img src="../assets/img/amorboy/am-service.png" class="w-75 animate__animated slideInRight"
-            style="animation-duration: 3s" alt="Illustration">
+          <DotShape shape="tool" class="w-75" />
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Services Grid -->
-  <section class="svc-grid-section">
-    <div class="svc-grid-inner">
-      <div class="svc-grid">
-        <a
-          v-for="service in services"
-          :key="service.href"
-          :href="service.href"
-          class="svc-card group"
-        >
-          <div class="svc-card-top">
-            <div class="svc-card-icon">
-              <span class="material-symbols-outlined">{{ service.icon }}</span>
-            </div>
-            <span class="svc-card-tag">{{ service.tag }}</span>
-          </div>
-
-          <h3 class="svc-card-title">{{ service.title }}</h3>
-          <p class="svc-card-desc">{{ service.desc }}</p>
-
-          <div class="svc-card-best-for">
-            <span class="svc-card-best-for-label">Best for</span>
-            <div class="svc-card-best-for-tags">
-              <span v-for="tag in service.bestFor" :key="tag" class="svc-card-tag-pill">{{ tag }}</span>
-            </div>
-          </div>
-
-          <div class="svc-card-cta">
-            <span>Learn more</span>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M3 13L13 3M13 3H6M13 3V10"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <ServicesScroll :services="services" />
 
   <!-- Closing CTA -->
   <section class="svc-cta-section">
@@ -242,192 +186,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* ─── Grid Section ───────────────────────────────────────────────────── */
-.svc-grid-section {
-  padding: 6rem 4rem 8rem;
-  background: #f8fafc;
-}
-
-@media (max-width: 1100px) {
-  .svc-grid-section { padding: 4rem 2rem 5rem; }
-}
-
-@media (max-width: 768px) {
-  .svc-grid-section { padding: 3rem 1.25rem 4rem; }
-}
-
-.svc-grid-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.svc-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .svc-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .svc-grid { grid-template-columns: 1fr; }
-}
-
-.svc-card {
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  border-radius: 16px;
-  padding: 2.25rem 2rem;
-  text-decoration: none;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-  will-change: transform;
-}
-
-.svc-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(250, 204, 21, 0.4);
-  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-}
-
-.svc-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-}
-
-.svc-card-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(250, 204, 21, 0.1);
-  border: 1px solid rgba(250, 204, 21, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #0f172a;
-  flex-shrink: 0;
-  transition: background 0.35s ease, color 0.35s ease;
-}
-
-.svc-card-icon .material-symbols-outlined {
-  font-size: 1.5rem;
-}
-
-.svc-card:hover .svc-card-icon {
-  background: #facc15;
-  color: #0f172a;
-}
-
-.svc-card-tag {
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-}
-
-.svc-card-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.7rem;
-}
-
-.svc-card-desc {
-  font-size: 0.9rem;
-  color: #64748b;
-  line-height: 1.7;
-  flex-grow: 1;
-  margin-bottom: 1.25rem;
-}
-
-.svc-card-best-for {
-  margin-bottom: 1.5rem;
-}
-
-.svc-card-best-for-label {
-  display: block;
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 700;
-  margin-bottom: 0.55rem;
-}
-
-.svc-card-best-for-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.svc-card-tag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #475569;
-  background: #eef2f6;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 7px;
-  padding: 0.28rem 0.6rem 0.28rem 0.55rem;
-  line-height: 1;
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.svc-card-tag-pill::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #94a3b8;
-  flex-shrink: 0;
-  transition: background 0.3s ease;
-}
-
-.svc-card:hover .svc-card-tag-pill {
-  background: #fef9e7;
-  border-color: rgba(250, 204, 21, 0.45);
-  color: #92660a;
-}
-
-.svc-card:hover .svc-card-tag-pill::before {
-  background: #eab308;
-}
-
-.svc-card-cta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #0f172a;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(15, 23, 42, 0.07);
-  transition: color 0.3s ease, gap 0.3s ease;
-}
-
-.svc-card-cta svg {
-  transition: transform 0.3s ease;
-}
-
-.svc-card:hover .svc-card-cta {
-  color: var(--color-primaryR);
-  gap: 0.7rem;
-}
-
-.svc-card:hover .svc-card-cta svg {
-  transform: translate(2px, -2px);
-}
-
 /* ─── Closing CTA ────────────────────────────────────────────────────── */
 .svc-cta-section {
   padding: 7rem 4rem;
@@ -468,4 +226,19 @@ onBeforeUnmount(() => {
   color: rgba(255, 255, 255, 0.6);
   line-height: 1.75;
 }
+
+/* UI polish: same layout, clearer reading and feedback */
+.svc-card { position: relative; overflow: hidden; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+.svc-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #facc15; transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+.svc-card:hover::before, .svc-card:focus-visible::before { transform: scaleX(1); }
+.svc-card:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }
+.svc-card-title { font-size: 1.35rem; line-height: 1.3; }
+.svc-card-desc { font-size: 0.975rem; color: #475569; }
+.svc-card-tag, .svc-card-best-for-label { font-size: 0.75rem; letter-spacing: 0.1em; color: #5b687a; }
+.svc-card-tag-pill { font-size: 0.8rem; color: #334155; }
+.svc-card-cta { font-size: 0.9rem; }
+.svc-cta-eyebrow { font-size: 0.8rem; }
+.svc-cta-sub { font-size: 1.05rem; color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 640px) { .svc-card { padding: 1.5rem 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { .svc-card, .svc-card::before, .svc-card-cta svg { transition: none; } .svc-card:hover { transform: none; } }
 </style>

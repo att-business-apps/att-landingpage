@@ -1,4 +1,5 @@
 <script setup>
+import DotShape from "@/components/DotShape.vue";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -282,8 +283,7 @@ onBeforeUnmount(() => {
             <div class="banner-thumbnail " style="right: -150px;bottom: 0px;">
                 <div class=""
                 style="position: relative; will-change: transform; transform: perspective(2000px) rotateX(-0.32deg) rotateY(-11.76deg) scale3d(1, 1, 1);">
-                    <img src="../../assets/img/amorboy/am-why.png" class="w-50 animate__animated slideInRight"
-                    style="animation-duration: 3s" alt="Illustration">
+                    <DotShape shape="chat" class="w-50" />
                 </div>
             </div>
         </div>
@@ -611,7 +611,7 @@ onBeforeUnmount(() => {
 }
 
 .smm-work-tag {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #94a3b8;
@@ -640,7 +640,7 @@ onBeforeUnmount(() => {
 }
 
 .smm-work-metric-label {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #94a3b8;
@@ -742,7 +742,7 @@ onBeforeUnmount(() => {
 }
 
 .smm-ps-week {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #94a3b8;
@@ -819,7 +819,7 @@ onBeforeUnmount(() => {
 .smm-faq-tab.smm-tab-active .smm-tab-q { color: #0f172a; font-weight: 700; }
 
 .smm-tab-num {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.15em;
   color: #94a3b8;

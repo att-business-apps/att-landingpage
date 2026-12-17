@@ -66,7 +66,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
         <article class="att-blog-content">
 
           <div class="att-blog-intro att-blog-section">
-            <p>Once you've settled on roughly <a href="/blog/website-cost-india-2026" class="att-blog-inline-link">what you'll spend</a> and <a href="/blog/how-long-website-takes" class="att-blog-inline-link">how long it'll take</a>, there's one decision that changes both numbers more than almost anything else: are you building a landing page, or a full website?</p>
+            <p>Once you've settled on roughly <a href="/blog/how-much-does-a-website-cost-in-india" class="att-blog-inline-link">what you'll spend</a> and <a href="/blog/how-long-should-a-website-take-to-build" class="att-blog-inline-link">how long it'll take</a>, there's one decision that changes both numbers more than almost anything else: are you building a landing page, or a full website?</p>
             <p>People often use the terms interchangeably, but they're built for different jobs - and picking the wrong one is one of the most common (and expensive) mistakes we see.</p>
           </div>
 
@@ -219,7 +219,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
 .att-blog-hero-eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
   text-transform: uppercase; color: #facc15;
   border: 1px solid rgba(250,204,21,0.22);
   background: rgba(250,204,21,0.06);
@@ -296,7 +296,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 }
 
 .att-blog-toc-label {
-  font-size: 0.6rem; font-weight: 900; letter-spacing: 0.2em;
+  font-size: 0.75rem; font-weight: 900; letter-spacing: 0.2em;
   text-transform: uppercase; color: #94a3b8;
   padding: 0 0.75rem; margin-bottom: 0.75rem;
 
@@ -340,7 +340,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 }
 
 .att-blog-section-num {
-  font-size: 0.62rem; font-weight: 900; letter-spacing: 0.22em;
+  font-size: 0.75rem; font-weight: 900; letter-spacing: 0.22em;
   text-transform: uppercase; color: #facc15;
   margin-bottom: 0.5rem;
 }
@@ -389,7 +389,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
   th {
     background: #f1f5f9; padding: 0.75rem 1rem;
-    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
     text-transform: uppercase; color: #64748b;
     text-align: left; border-bottom: 1px solid #e2e8f0;
   }
@@ -453,7 +453,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
 .att-info-card-label {
   display: inline-block;
-  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em;
   text-transform: uppercase; color: #0f172a;
   background: rgba(250,204,21,0.18);
   border: 1px solid rgba(250,204,21,0.35);

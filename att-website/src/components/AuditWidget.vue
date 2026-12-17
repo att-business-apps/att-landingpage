@@ -254,8 +254,8 @@ function reset() {
               <span class="material-symbols-outlined">radar</span>
               Free Instant Audit
             </div>
-            <h3 class="aw-title">How many leads is your website losing?</h3>
-            <p class="aw-sub">Enter your URL - we'll score it on Performance, SEO, Accessibility, and Lead Generation potential in seconds.</p>
+            <h3 class="aw-title">See what’s holding your website back</h3>
+            <p class="aw-sub">Enter your URL for a quick score on performance, SEO and accessibility.</p>
           </div>
 
           <div class="aw-form">
@@ -296,8 +296,8 @@ function reset() {
               <span class="material-symbols-outlined">web</span>
               No website yet?
             </div>
-            <h3 class="aw-title">Let's build your first growth-ready website.</h3>
-            <p class="aw-sub">Tell us what your business needs. We'll help you plan the right site, scope, and next step - with a clear estimate.</p>
+            <h3 class="aw-title">Let’s build your first growth-ready website.</h3>
+            <p class="aw-sub">Tell me what your business needs. I’ll help you plan the right site, scope, and next step - with a clear estimate.</p>
           </div>
 
           <ul class="aw-new-site-list">

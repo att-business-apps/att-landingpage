@@ -3,6 +3,7 @@ import "./assets/css/animate.css";
 import "./assets/css/magnific-popup.css";
 import "./assets/css/style.css";
 import "./index.css";
+import "./assets/css/layout.css";
 
 import { createApp } from "vue";
 import { createHead } from "@unhead/vue";

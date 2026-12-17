@@ -94,7 +94,7 @@ onMounted(() => {
 
 .att-blog-hero-eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
   text-transform: uppercase; color: #facc15;
   border: 1px solid rgba(250,204,21,0.22);
   background: rgba(250,204,21,0.06);
@@ -171,7 +171,7 @@ onMounted(() => {
 }
 
 .att-blog-toc-label {
-  font-size: 0.6rem; font-weight: 900; letter-spacing: 0.2em;
+  font-size: 0.75rem; font-weight: 900; letter-spacing: 0.2em;
   text-transform: uppercase; color: #94a3b8;
   padding: 0 0.75rem; margin-bottom: 0.75rem;
 
@@ -215,7 +215,7 @@ onMounted(() => {
 }
 
 .att-blog-section-num {
-  font-size: 0.62rem; font-weight: 900; letter-spacing: 0.22em;
+  font-size: 0.75rem; font-weight: 900; letter-spacing: 0.22em;
   text-transform: uppercase; color: #facc15;
   margin-bottom: 0.5rem;
 }
@@ -264,7 +264,7 @@ onMounted(() => {
 
   th {
     background: #f1f5f9; padding: 0.75rem 1rem;
-    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
     text-transform: uppercase; color: #64748b;
     text-align: left; border-bottom: 1px solid #e2e8f0;
   }
@@ -335,7 +335,7 @@ onMounted(() => {
 
 .att-info-card-label {
   display: inline-block;
-  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em;
   text-transform: uppercase; color: #0f172a;
   background: rgba(250,204,21,0.18);
   border: 1px solid rgba(250,204,21,0.35);

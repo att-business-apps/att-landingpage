@@ -1326,8 +1326,8 @@ onBeforeUnmount(() => ctx?.revert());
   background: #fff;
 
   strong { display: block; font-size: 0.74rem; font-weight: 700; color: #0f172a; }
-  code { display: block; font-size: 0.68rem; color: var(--primary); font-family: monospace; margin: 0.1rem 0; }
-  span { display: block; font-size: 0.66rem; color: #94a3b8; }
+  code { display: block; font-size: 0.75rem; color: var(--primary); font-family: monospace; margin: 0.1rem 0; }
+  span { display: block; font-size: 0.75rem; color: #94a3b8; }
 }
 
 // ─── Typography ──────────────────────────────────────────────────────
@@ -1355,7 +1355,7 @@ onBeforeUnmount(() => ctx?.revert());
 }
 
 .cs-type-eyebrow {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;

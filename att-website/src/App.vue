@@ -70,6 +70,8 @@ const seoPages = {
   "/project/alin-salon": ["Alin Salon Website Case Study | amortree", "Explore the website project amortree delivered for Alin Salon."],
   "/project/the-verde-cozy-co": ["The Verde Cozy Co E-commerce Case Study | amortree", "See how amortree shaped a warm, considered home décor brand into a connected e-commerce experience, from product discovery to order management."],
   "/project/velourah": ["Velourah Luxury Gifting Case Study | amortree", "Explore Velourah's luxury gifting experience, with curated product discovery, WhatsApp ordering, Lead CRM and Order CRM."],
+  "/project/parvat": ["PARVAT Luxury Farm Community Case Study | amortree", "See how amortree took PARVAT's Figma design to a fluid, animated front-end website, from farm-home carousels to a private enquiry flow."],
+  "/project/snn-realty": ["SNN Realty Brand & Website Case Study | amortree", "See how amortree designed the SNN Realty logo, branding, business card and property website for a premium Bengaluru real estate advisory."],
   "/crm": ["Amortree CRM", "Internal Amortree workspace."],
   "/pageNotFound": ["Page Not Found | amortree", "The page you requested could not be found. Explore amortree services, projects, or contact us."]
 };

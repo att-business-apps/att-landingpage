@@ -24,15 +24,7 @@
       <div class="cta-visual" aria-hidden="true">
         <div class="cta-visual-ring"></div>
         <div class="cta-visual-ring cta-visual-ring--outer"></div>
-        <img
-          class="cta-visual-img"
-          src="../assets/img/amorboy/laptop-poses-banner.png"
-          width="578"
-          height="530"
-          loading="lazy"
-          decoding="async"
-          alt=""
-        />
+        <MascotStage />
       </div>
     </div>
   </section>
@@ -165,6 +157,7 @@
 </template>
 
 <script setup>
+import MascotStage from "@/components/MascotStage.vue";
 import { useRoute } from "vue-router";
 import SocialIcon from "./SocialIcon.vue";
 
