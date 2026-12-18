@@ -11,7 +11,7 @@ const root = ref(null);
 const canvas = ref(null);
 const cursor = ref(null);
 let renderer, scene, camera, geometry, ctx, seen, frame = 0, lastY = 0, velocity = 0, run = 0, moveX, moveY;
-let planes = [];
+let planes = [], lazy;
 const DEPTH = 900;
 
 const vertexShader = `
@@ -86,6 +86,7 @@ function loop(now) {
 
 function clear() {
   run++;
+  lazy?.disconnect();
   planes.forEach((p) => {
     p.media.classList.remove("is-gl");
     scene.remove(p.mesh);
@@ -107,8 +108,7 @@ async function build() {
   if (!renderer) return;
   clear();
   const id = run;
-  root.value.querySelectorAll(".pg-card").forEach((card) => {
-    const media = card.querySelector(".pg-media");
+  const make = (media) => {
     new THREE.TextureLoader().load(media.querySelector("img").src, (map) => {
       if (id !== run) return map.dispose(); // filter changed while loading
       const mesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
@@ -125,7 +125,16 @@ async function build() {
       planes.push({ media, mesh, over: false });
       media.classList.add("is-gl");
     });
-  });
+  };
+  // one image at a time, only when it is within a screen or so of the viewport
+  lazy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      lazy.unobserve(e.target);
+      make(e.target);
+    });
+  }, { rootMargin: "100% 0px" });
+  root.value.querySelectorAll(".pg-media").forEach((m) => lazy.observe(m));
 }
 
 function onMove(e) {
@@ -182,6 +191,7 @@ onBeforeUnmount(() => {
   cancelAnimationFrame(frame);
   window.removeEventListener("resize", resize);
   seen?.disconnect();
+  lazy?.disconnect();
   ctx?.revert();
   if (renderer) clear();
   geometry?.dispose();

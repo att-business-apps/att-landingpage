@@ -1,8 +1,8 @@
 <template>
   <!-- Breadcrumb hero - untouched -->
-  <div class="breadcrum-area breadcrumb-banner">
+  <div class="breadcrum-area breadcrumb-banner pv-hero">
     <div class="container">
-      <div class="breadcrumb animate__animated fadeInUp" style="animation-duration: 2s">
+      <div class="breadcrumb">
         <ul class="list-unstyled">
           <li><a href="/">Home</a></li>
           <li class="active text-lg">Case Study</li>
@@ -307,11 +307,11 @@ const animatePage = async () => {
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-    if (heroH)        tl.from(heroH, { y: 24, autoAlpha: 0, duration: 1 });
-    if (heroP)        tl.from(heroP, { y: 16, autoAlpha: 0, duration: 0.9 }, "-=0.75");
-    if (heroImage.value) tl.from(heroImage.value, { x: 60, y: 20, autoAlpha: 0, scale: 0.88, rotation: 3, duration: 1.1 }, "-=0.85");
-    if (sectionHeader.value) tl.from(sectionHeader.value, { y: 24, autoAlpha: 0, duration: 0.85 }, "-=0.7");
-    if (btns.length)  tl.from(btns, { y: 18, autoAlpha: 0, stagger: 0.07, duration: 0.75 }, "-=0.75");
+    if (heroH)        tl.from(heroH, { y: 24, duration: 1 });
+    if (heroP)        tl.from(heroP, { y: 16, duration: 0.9 }, "-=0.75");
+    if (heroImage.value) tl.from(heroImage.value, { x: 60, y: 20, rotation: 3, duration: 1.1 }, "-=0.85");
+    if (sectionHeader.value) tl.from(sectionHeader.value, { y: 24, duration: 0.85 }, "-=0.7");
+    if (btns.length)  tl.from(btns, { y: 18, stagger: 0.07, duration: 0.75 }, "-=0.75");
 
     if (heroSvgPath.value) {
       gsap.fromTo(heroSvgPath.value,
@@ -350,6 +350,9 @@ onBeforeUnmount(() => gsapContext?.revert());
 </script>
 
 <style lang="scss" scoped>
+/* shorter than a full screen, so the first projects show without scrolling */
+.breadcrumb-banner.pv-hero:not(.single-breadcrumb) { min-height: 72svh; }
+
 
 .text-ly {
       background: linear-gradient(270deg, var(--logo-light) 21.9%, var(--logo-green) 53.55%);

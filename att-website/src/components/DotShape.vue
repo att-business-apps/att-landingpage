@@ -142,7 +142,7 @@ function loop(now) {
   frame = requestAnimationFrame(loop);
 }
 
-onMounted(() => {
+function init() {
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas.value, alpha: true });
   } catch {
@@ -182,9 +182,16 @@ onMounted(() => {
     if (e.isIntersecting) frame = requestAnimationFrame(loop);
   });
   watch.observe(root.value);
+}
+
+// let the page paint first; the 3D setup is heavy enough to hold up the first frame
+let startFrame = 0;
+onMounted(() => {
+  startFrame = requestAnimationFrame(() => { startFrame = requestAnimationFrame(init); });
 });
 
 onBeforeUnmount(() => {
+  cancelAnimationFrame(startFrame);
   cancelAnimationFrame(frame);
   watch?.disconnect();
   size?.disconnect();

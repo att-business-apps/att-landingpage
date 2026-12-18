@@ -260,8 +260,7 @@ onBeforeUnmount(() => {
               Independent Digital Services - <span class="text-lr">Built Around Your Goals</span>
             </h1>
             <p>
-              amortree is Dinesh's Bengaluru-based freelance digital services business, working with founders and
-              operators who need a website that performs, not just exists.
+              amortree is an independent digital studio founded by Dinesh in Bengaluru, helping startups, entrepreneurs and growing businesses build effective websites and digital experiences that support their business goals.
             </p>
           </div>
         </div>
