@@ -24,7 +24,7 @@ const seoPages = {
   "/": ["amortree | Websites That Turn Attention Into Leads", "Work directly with Dinesh on a focused digital experience for your business. Explore the work, get a quick website audit, and start a conversation."],
   "/services": ["Digital Services | amortree", "Explore website design, development, SEO, ecommerce, branding, and digital marketing services from amortree."],
   "/about": ["Meet Dinesh | Founder of amortree", "Meet Dinesh, independent digital consultant, designer and developer behind amortree. Work directly with Dinesh from first idea to final launch."],
-  "/careers": ["Careers | amortree", "Explore career opportunities at amortree and help build thoughtful digital experiences for growing businesses."],
+  // "/careers": ["Careers | amortree", "Explore career opportunities at amortree and help build thoughtful digital experiences for growing businesses."],
   "/contact": ["Contact amortree | Start a Project", "Talk with amortree about your website, digital marketing, or growth project. Tell us what you want to build."],
   "/projects": ["Our Work | amortree Case Studies", "Explore website and digital projects by amortree, including the challenges, solutions, and results behind each case study."],
   "/blog": ["Digital Growth Articles | amortree Blog", "Practical guidance on websites, SEO, ecommerce, lead generation, and digital marketing for growing businesses."],
@@ -70,8 +70,6 @@ const seoPages = {
   "/project/alin-salon": ["Alin Salon Website Case Study | amortree", "Explore the website project amortree delivered for Alin Salon."],
   "/project/the-verde-cozy-co": ["The Verde Cozy Co E-commerce Case Study | amortree", "See how amortree shaped a warm, considered home décor brand into a connected e-commerce experience, from product discovery to order management."],
   "/project/velourah": ["Velourah Luxury Gifting Case Study | amortree", "Explore Velourah's luxury gifting experience, with curated product discovery, WhatsApp ordering, Lead CRM and Order CRM."],
-  "/project/parvat": ["PARVAT Luxury Farm Community Case Study | amortree", "See how amortree took PARVAT's Figma design to a fluid, animated front-end website, from farm-home carousels to a private enquiry flow."],
-  "/project/snn-realty": ["SNN Realty Brand & Website Case Study | amortree", "See how amortree designed the SNN Realty logo, branding, business card and property website for a premium Bengaluru real estate advisory."],
   "/crm": ["Amortree CRM", "Internal Amortree workspace."],
   "/pageNotFound": ["Page Not Found | amortree", "The page you requested could not be found. Explore amortree services, projects, or contact us."]
 };

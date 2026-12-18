@@ -38,11 +38,11 @@ const router = createRouter({
       // which is lazy-loaded when the route is visited.
       component: () => import("@/views/AboutView.vue"),
     },
-    {
-      path: "/careers",
-      name: "careers",
-      component: () => import("@/views/CareersView.vue"),
-    },
+    // {
+    //   path: "/careers",
+    //   name: "careers",
+    //   component: () => import("@/views/CareersView.vue"),
+    // },
     {
       path: "/contact",
       name: "contact",

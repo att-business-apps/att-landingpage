@@ -1,9 +1,13 @@
 <script setup>
+import "@/assets/css/blog-post.css";
+import { useArticleMenu } from "@/composables/useArticleMenu";
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
+
+useArticleMenu();
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -53,9 +57,9 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <p class="att-blog-dek">You don't need a huge budget to rank locally. These are the fundamentals that move the needle before you spend a rupee on ads.</p>
                 <div class="att-blog-meta">
                     <span>amortree</span>
-                    <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
+                    <span class="att-blog-meta-sep" aria-hidden="true">·</span>
                     <span>Published <strong>Apr 28, 2026</strong></span>
-                    <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
+                    <span class="att-blog-meta-sep" aria-hidden="true">·</span>
                     <span>8 min read</span>
                 </div>
             </div>
@@ -108,19 +112,19 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <g font-family="inherit">
                   <!-- GBP 30% -->
                   <rect class="att-chart-segment" x="0" y="10" width="192" height="34" rx="6" fill="#facc15"/>
-                  <text x="10" y="32" font-size="12" font-weight="700" fill="#0f172a">Google Business Â· 30%</text>
+                  <text x="10" y="32" font-size="12" font-weight="700" fill="#0f172a">Google Business · 30%</text>
 
                   <!-- Reviews 25% -->
                   <rect class="att-chart-segment" x="196" y="10" width="160" height="34" rx="6" fill="#0f172a"/>
-                  <text x="206" y="32" font-size="12" font-weight="700" fill="#f8fafc">Reviews Â· 25%</text>
+                  <text x="206" y="32" font-size="12" font-weight="700" fill="#f8fafc">Reviews · 25%</text>
 
                   <!-- On-page 25% -->
                   <rect class="att-chart-segment" x="360" y="10" width="160" height="34" rx="6" fill="#94a3b8"/>
-                  <text x="370" y="32" font-size="11.5" font-weight="700" fill="#0f172a">On-page Â· 25%</text>
+                  <text x="370" y="32" font-size="11.5" font-weight="700" fill="#0f172a">On-page · 25%</text>
 
                   <!-- Citations 20% -->
                   <rect class="att-chart-segment" x="524" y="10" width="116" height="34" rx="6" fill="#e2e8f0"/>
-                  <text x="534" y="32" font-size="11" font-weight="700" fill="#0f172a">Citations Â· 20%</text>
+                  <text x="534" y="32" font-size="11" font-weight="700" fill="#0f172a">Citations · 20%</text>
                 </g>
                 <text x="0" y="80" font-size="12" fill="#64748b">This is a general guideline, not a fixed algorithm - Google weighs these signals</text>
                 <text x="0" y="98" font-size="12" fill="#64748b">differently by industry and location, but the relative order rarely flips.</text>
@@ -211,7 +215,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <div class="att-timeline-dot">2</div>
                 <div class="att-timeline-body">
                   <div class="att-timeline-title">Early movement</div>
-                  <div class="att-timeline-days">Month 2â€“3</div>
+                  <div class="att-timeline-days">Month 2–3</div>
                   <p>Small ranking improvements for specific, less competitive local searches start to appear.</p>
                 </div>
               </div>
@@ -220,7 +224,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <div class="att-timeline-dot">3</div>
                 <div class="att-timeline-body">
                   <div class="att-timeline-title">Steady growth</div>
-                  <div class="att-timeline-days">Month 4â€“6</div>
+                  <div class="att-timeline-days">Month 4–6</div>
                   <p>More consistent visibility across relevant searches as reviews and content accumulate.</p>
                 </div>
               </div>
@@ -290,7 +294,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 </template>
 
 <style lang="scss" scoped>
-// â”€â”€ Page shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Page shell ────────────────────────────────────────────────────────────────
 .att-blog-page {
   background: #f8fafc;
   min-height: 100vh;
@@ -300,7 +304,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   padding-top: 10vh;
   background-color: #06060a;
 }
-// â”€â”€ Hero strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Hero strip ────────────────────────────────────────────────────────────────
 .att-blog-hero {
   position: relative;
   overflow: hidden;
@@ -376,7 +380,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
 .att-blog-meta-sep { color: #1e293b; }
 
-// â”€â”€ Body layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Body layout ───────────────────────────────────────────────────────────────
 .att-blog-body {
   max-width: 1200px; margin: 0 auto;
   padding: 5rem 4rem;
@@ -394,7 +398,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   @media (max-width: 1024px) { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 
-// â”€â”€ TOC sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── TOC sidebar ───────────────────────────────────────────────────────────────
 .att-blog-toc {
   position: sticky;
   top: calc(var(--header-height, 96px) + 24px);
@@ -431,7 +435,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   }
 }
 
-// â”€â”€ Content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Content ──────────────────────────────────────────────────────────────────
 .att-blog-content {
   display: flex; flex-direction: column; gap: 0;
 }
@@ -533,7 +537,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   margin: 0 0 0.4rem;
 }
 
-// â”€â”€ Ranking-factors chart card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Ranking-factors chart card ──────────────────────────────────────────────
 .att-chart-card {
   margin: 1.5rem 0 0.5rem;
   padding: 1.5rem 1.75rem 1.25rem;
@@ -549,7 +553,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   width: 100%; height: auto; display: block;
 }
 
-// â”€â”€ Info cards (kept for structural consistency across blog pages) â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Info cards (kept for structural consistency across blog pages) ─────────
 .att-info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -576,7 +580,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   margin-bottom: 0.7rem;
 }
 
-// â”€â”€ Results timeline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Results timeline ─────────────────────────────────────────────────────────
 .att-timeline {
   position: relative;
   display: grid;
@@ -636,7 +640,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   font-size: 0.82rem; line-height: 1.6; color: #64748b; margin: 0; max-width: none;
 }
 
-// â”€â”€ CTA strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CTA strip ─────────────────────────────────────────────────────────────────
 .att-blog-cta {
   background: #0f172a;
   border-top: 1px solid rgba(255,255,255,0.06);

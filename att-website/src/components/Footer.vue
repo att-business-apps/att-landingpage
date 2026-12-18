@@ -189,7 +189,7 @@ const serviceLinks = [
 
 const companyLinks = [
   { label: "About", href: "/about" },
-  { label: "Careers", href: "/careers" },
+  // { label: "Careers", href: "/careers" },
   { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },

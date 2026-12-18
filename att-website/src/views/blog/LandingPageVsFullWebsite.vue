@@ -1,9 +1,13 @@
 <script setup>
+import "@/assets/css/blog-post.css";
+import { useArticleMenu } from "@/composables/useArticleMenu";
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
+
+useArticleMenu();
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -37,9 +41,9 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <p class="att-blog-dek">They solve different problems. Picking the wrong one means paying for pages nobody visits, or cramming everything onto one page that can't hold it.</p>
                 <div class="att-blog-meta">
                     <span>amortree</span>
-                    <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
+                    <span class="att-blog-meta-sep" aria-hidden="true">·</span>
                     <span>Published <strong>Mar 9, 2026</strong></span>
-                    <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
+                    <span class="att-blog-meta-sep" aria-hidden="true">·</span>
                     <span>6 min read</span>
                 </div>
             </div>
@@ -84,7 +88,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
             <ul class="att-blog-list">
               <li><strong>You're promoting one specific thing</strong> - a product launch, an event, a limited offer, a single service</li>
               <li><strong>You're running paid ads</strong> - sending ad traffic to a focused page converts far better than sending it to a general homepage where visitors have to hunt for what the ad promised</li>
-              <li><strong>You need something live fast</strong> - a landing page can typically go live in 1â€“2 weeks, useful for time-sensitive launches</li>
+              <li><strong>You need something live fast</strong> - a landing page can typically go live in 1–2 weeks, useful for time-sensitive launches</li>
               <li><strong>You're testing an idea</strong> - before investing in a full site, a landing page lets you validate demand with a smaller upfront cost</li>
             </ul>
           </section>
@@ -109,8 +113,8 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                   <tr><th>Factor</th><th>Landing page</th><th>Full website</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Typical cost</td><td>â‚¹8,000 â€“ â‚¹25,000</td><td>â‚¹25,000 â€“ â‚¹80,000+</td></tr>
-                  <tr><td>Typical timeline</td><td>1â€“2 weeks</td><td>3â€“6 weeks</td></tr>
+                  <tr><td>Typical cost</td><td>₹8,000 – ₹25,000</td><td>₹25,000 – ₹80,000+</td></tr>
+                  <tr><td>Typical timeline</td><td>1–2 weeks</td><td>3–6 weeks</td></tr>
                   <tr><td>Best for</td><td>One offer, one goal, ad traffic</td><td>Multiple services, SEO, credibility</td></tr>
                   <tr><td>Structure</td><td>Single scrolling page</td><td>Multiple linked pages</td></tr>
                   <tr><td>SEO potential</td><td>Limited - one page to rank</td><td>Higher - many pages targeting different searches</td></tr>
@@ -175,7 +179,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 </template>
 
 <style lang="scss" scoped>
-// â”€â”€ Page shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Page shell ────────────────────────────────────────────────────────────────
 .att-blog-page {
   background: #f8fafc;
   min-height: 100vh;
@@ -185,7 +189,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   padding-top: 10vh;
   background-color: #06060a;
 }
-// â”€â”€ Hero strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Hero strip ────────────────────────────────────────────────────────────────
 .att-blog-hero {
   position: relative;
   overflow: hidden;
@@ -261,7 +265,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
 .att-blog-meta-sep { color: #1e293b; }
 
-// â”€â”€ Body layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Body layout ───────────────────────────────────────────────────────────────
 .att-blog-body {
   max-width: 1200px; margin: 0 auto;
   padding: 5rem 4rem;
@@ -279,7 +283,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   @media (max-width: 1024px) { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 
-// â”€â”€ TOC sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── TOC sidebar ───────────────────────────────────────────────────────────────
 .att-blog-toc {
   position: sticky;
   top: calc(var(--header-height, 96px) + 24px);
@@ -316,7 +320,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   }
 }
 
-// â”€â”€ Content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€.att-blog-introâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Content ───────────────────────────────.att-blog-intro────────────────────────────────────
 .att-blog-content {
   display: flex; flex-direction: column; gap: 0;
 }
@@ -418,7 +422,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   margin: 0 0 0.4rem;
 }
 
-// â”€â”€ Cost breakdown chart card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Cost breakdown chart card ───────────────────────────────────────────────
 .att-chart-card {
   margin: 1.5rem 0 0.5rem;
   padding: 1.5rem 1.75rem 1.25rem;
@@ -434,7 +438,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   width: 100%; height: auto; display: block;
 }
 
-// â”€â”€ Pricing model info cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Pricing model info cards ────────────────────────────────────────────────
 .att-info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -461,7 +465,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   margin-bottom: 0.7rem;
 }
 
-// â”€â”€ Build process timeline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Build process timeline ──────────────────────────────────────────────────
 .att-timeline {
   position: relative;
   display: grid;
@@ -521,7 +525,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   font-size: 0.82rem; line-height: 1.6; color: #64748b; margin: 0; max-width: none;
 }
 
-// â”€â”€ CTA strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CTA strip ─────────────────────────────────────────────────────────────────
 .att-blog-cta {
   background: #0f172a;
   border-top: 1px solid rgba(255,255,255,0.06);

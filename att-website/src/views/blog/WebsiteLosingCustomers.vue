@@ -1,9 +1,13 @@
 <script setup>
+import "@/assets/css/blog-post.css";
+import { useArticleMenu } from "@/composables/useArticleMenu";
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
+
+useArticleMenu();
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -53,9 +57,9 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <p class="att-blog-dek">Not just "looking dated" - these are concrete, checkable signs that your site is actively pushing potential customers away before they ever reach out.</p>
                 <div class="att-blog-meta">
                     <span>amortree</span>
-                    <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
+                    <span class="att-blog-meta-sep" aria-hidden="true">·</span>
                     <span>Published <strong>Jul 20, 2026</strong></span>
-                    <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
+                    <span class="att-blog-meta-sep" aria-hidden="true">·</span>
                     <span>8 min read</span>
                 </div>
             </div>
@@ -108,22 +112,22 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <g font-family="inherit">
                   <!-- 1s -->
                   <rect class="att-chart-segment" x="0" y="10" width="120" height="34" rx="6" fill="#e2e8f0"/>
-                  <text x="10" y="32" font-size="12" font-weight="700" fill="#0f172a">1s Â· Low risk</text>
+                  <text x="10" y="32" font-size="12" font-weight="700" fill="#0f172a">1s · Low risk</text>
 
                   <!-- 3s -->
                   <rect class="att-chart-segment" x="0" y="56" width="320" height="34" rx="6" fill="#facc15"/>
-                  <text x="10" y="78" font-size="12" font-weight="700" fill="#0f172a">3s Â· Moderate risk</text>
+                  <text x="10" y="78" font-size="12" font-weight="700" fill="#0f172a">3s · Moderate risk</text>
 
                   <!-- 5s -->
                   <rect class="att-chart-segment" x="0" y="102" width="560" height="34" rx="6" fill="#0f172a"/>
-                  <text x="10" y="124" font-size="12" font-weight="700" fill="#f8fafc">5s Â· High risk</text>
+                  <text x="10" y="124" font-size="12" font-weight="700" fill="#f8fafc">5s · High risk</text>
                 </g>
                 <text x="0" y="160" font-size="12" fill="#64748b">Every additional second of load time compounds visitor drop-off -</text>
                 <text x="0" y="178" font-size="12" fill="#64748b">the gap between 1s and 5s is far larger than it feels while you're waiting.</text>
               </svg>
             </figure>
 
-            <p><strong>Quick check:</strong> open your site on mobile data (not wifi) and time how long it takes to become usable. If it's more than 3â€“4 seconds, this is likely costing you leads right now.</p>
+            <p><strong>Quick check:</strong> open your site on mobile data (not wifi) and time how long it takes to become usable. If it's more than 3–4 seconds, this is likely costing you leads right now.</p>
           </section>
 
           <section class="att-blog-section" id="sign-no-cta">
@@ -174,11 +178,11 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
             <p>Count how many of the seven signs above apply to your current website, then use this as a rough guide:</p>
             <div class="att-info-grid">
               <div class="att-info-card">
-                <div class="att-info-card-label">0â€“1 signs</div>
+                <div class="att-info-card-label">0–1 signs</div>
                 <p>You're in reasonably good shape. Worth revisiting periodically, but no urgent action needed.</p>
               </div>
               <div class="att-info-card">
-                <div class="att-info-card-label">2â€“3 signs</div>
+                <div class="att-info-card-label">2–3 signs</div>
                 <p>Your site is likely leaking leads. A focused round of fixes - not necessarily a full rebuild - should recover meaningful ground.</p>
               </div>
               <div class="att-info-card">
@@ -209,7 +213,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <div class="att-timeline-dot">2</div>
                 <div class="att-timeline-body">
                   <div class="att-timeline-title">Trust &amp; content</div>
-                  <div class="att-timeline-days">2â€“3 weeks</div>
+                  <div class="att-timeline-days">2–3 weeks</div>
                   <p>Add testimonials, reviews, or client examples. Tighten navigation labels based on real user testing.</p>
                 </div>
               </div>
@@ -218,7 +222,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <div class="att-timeline-dot">3</div>
                 <div class="att-timeline-body">
                   <div class="att-timeline-title">Performance &amp; mobile</div>
-                  <div class="att-timeline-days">4â€“6 weeks</div>
+                  <div class="att-timeline-days">4–6 weeks</div>
                   <p>Optimize images, fix mobile layout issues, and address load-time problems - usually needs a developer's help.</p>
                 </div>
               </div>
@@ -276,7 +280,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 </template>
 
 <style lang="scss" scoped>
-// â”€â”€ Page shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Page shell ────────────────────────────────────────────────────────────────
 .att-blog-page {
   background: #f8fafc;
   min-height: 100vh;
@@ -286,7 +290,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   padding-top: 10vh;
   background-color: #06060a;
 }
-// â”€â”€ Hero strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Hero strip ────────────────────────────────────────────────────────────────
 .att-blog-hero {
   position: relative;
   overflow: hidden;
@@ -362,7 +366,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
 .att-blog-meta-sep { color: #1e293b; }
 
-// â”€â”€ Body layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Body layout ───────────────────────────────────────────────────────────────
 .att-blog-body {
   max-width: 1200px; margin: 0 auto;
   padding: 5rem 4rem;
@@ -380,7 +384,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   @media (max-width: 1024px) { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 
-// â”€â”€ TOC sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── TOC sidebar ───────────────────────────────────────────────────────────────
 .att-blog-toc {
   position: sticky;
   top: calc(var(--header-height, 96px) + 24px);
@@ -417,7 +421,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   }
 }
 
-// â”€â”€ Content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Content ────────────────────────────────────────────────────────────────
 .att-blog-content {
   display: flex; flex-direction: column; gap: 0;
 }
@@ -526,7 +530,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   margin: 0 0 0.4rem;
 }
 
-// â”€â”€ Cost/stat breakdown chart card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Cost/stat breakdown chart card ──────────────────────────────────────────
 .att-chart-card {
   margin: 1.5rem 0 0.5rem;
   padding: 1.5rem 1.75rem 1.25rem;
@@ -542,7 +546,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   width: 100%; height: auto; display: block;
 }
 
-// â”€â”€ Info cards (3-up grid) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Info cards (3-up grid) ──────────────────────────────────────────────────
 .att-info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -569,7 +573,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   margin-bottom: 0.7rem;
 }
 
-// â”€â”€ Process / priority timeline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Process / priority timeline ─────────────────────────────────────────────
 .att-timeline {
   position: relative;
   display: grid;
@@ -629,7 +633,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   font-size: 0.82rem; line-height: 1.6; color: #64748b; margin: 0; max-width: none;
 }
 
-// â”€â”€ CTA strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CTA strip ─────────────────────────────────────────────────────────────────
 .att-blog-cta {
   background: #0f172a;
   border-top: 1px solid rgba(255,255,255,0.06);

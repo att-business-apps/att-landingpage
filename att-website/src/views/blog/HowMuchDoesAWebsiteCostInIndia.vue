@@ -1,9 +1,13 @@
 <script setup>
+import "@/assets/css/blog-post.css";
+import { useArticleMenu } from "@/composables/useArticleMenu";
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
+
+useArticleMenu();
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -53,9 +57,9 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <p class="att-blog-dek">A transparent, no-fluff pricing guide for small business owners in India - what actually drives the cost, how the build process works, and how to avoid overpaying (or underpaying).</p>
                 <div class="att-blog-meta">
                     <span>amortree</span>
-                    <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
+                    <span class="att-blog-meta-sep" aria-hidden="true">·</span>
                     <span>Published <strong>Jun 20, 2026</strong></span>
-                    <span class="att-blog-meta-sep" aria-hidden="true">Â·</span>
+                    <span class="att-blog-meta-sep" aria-hidden="true">·</span>
                     <span>9 min read</span>
                 </div>
             </div>
@@ -85,7 +89,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
         <article class="att-blog-content">
 
           <div class="att-blog-intro att-blog-section">
-            <p>If you've asked three different people "how much should my website cost," you've probably gotten three wildly different answers - anywhere from â‚¹3,000 to â‚¹3,00,000. That's not because anyone's lying to you. It's because "website" means completely different things depending on who's building it and why.</p>
+            <p>If you've asked three different people "how much should my website cost," you've probably gotten three wildly different answers - anywhere from ₹3,000 to ₹3,00,000. That's not because anyone's lying to you. It's because "website" means completely different things depending on who's building it and why.</p>
             <p>This guide breaks down real numbers so you can budget with confidence, whether you're a solo consultant who needs a single page or a growing business that needs a proper digital presence.</p>
           </div>
 
@@ -94,9 +98,9 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
             <h2 class="att-blog-section-title">The Short Answer</h2>
             <p>For most small businesses in India in 2026, a professionally designed website falls into one of three brackets:</p>
             <ul class="att-blog-list">
-              <li><strong>â‚¹8,000 â€“ â‚¹25,000</strong> - a single, well-designed landing page for a specific service or launch</li>
-              <li><strong>â‚¹25,000 â€“ â‚¹80,000</strong> - a multi-page business website with custom design, animations, and SEO basics</li>
-              <li><strong>â‚¹80,000+</strong> - a full digital presence with custom functionality, integrations, or e-commerce</li>
+              <li><strong>₹8,000 – ₹25,000</strong> - a single, well-designed landing page for a specific service or launch</li>
+              <li><strong>₹25,000 – ₹80,000</strong> - a multi-page business website with custom design, animations, and SEO basics</li>
+              <li><strong>₹80,000+</strong> - a full digital presence with custom functionality, integrations, or e-commerce</li>
             </ul>
             <p>The right number for you depends on what the website needs to <em>do</em> - not just what it needs to look like. That's what the rest of this guide is for.</p>
           </section>
@@ -120,19 +124,19 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <g font-family="inherit">
                   <!-- Design 30% -->
                   <rect class="att-chart-segment" x="0" y="10" width="192" height="34" rx="6" fill="#facc15"/>
-                  <text x="10" y="32" font-size="12" font-weight="700" fill="#0f172a">Design &amp; UX Â· 30%</text>
+                  <text x="10" y="32" font-size="12" font-weight="700" fill="#0f172a">Design &amp; UX · 30%</text>
 
                   <!-- Development 40% -->
                   <rect class="att-chart-segment" x="196" y="10" width="256" height="34" rx="6" fill="#0f172a"/>
-                  <text x="206" y="32" font-size="12" font-weight="700" fill="#f8fafc">Development Â· 40%</text>
+                  <text x="206" y="32" font-size="12" font-weight="700" fill="#f8fafc">Development · 40%</text>
 
                   <!-- Content 15% -->
                   <rect class="att-chart-segment" x="456" y="10" width="96" height="34" rx="6" fill="#94a3b8"/>
-                  <text x="466" y="32" font-size="11.5" font-weight="700" fill="#0f172a">Content Â· 15%</text>
+                  <text x="466" y="32" font-size="11.5" font-weight="700" fill="#0f172a">Content · 15%</text>
 
                   <!-- Testing/launch 15% -->
                   <rect class="att-chart-segment" x="556" y="10" width="84" height="34" rx="6" fill="#e2e8f0"/>
-                  <text x="563" y="32" font-size="11" font-weight="700" fill="#0f172a">QA &amp; Launch Â· 15%</text>
+                  <text x="563" y="32" font-size="11" font-weight="700" fill="#0f172a">QA &amp; Launch · 15%</text>
                 </g>
                 <text x="0" y="80" font-size="12" fill="#64748b">This is a general guideline, not a formula - a content-heavy site shifts more budget</text>
                 <text x="0" y="98" font-size="12" fill="#64748b">toward copywriting and photography; a highly custom UI shifts more toward design.</text>
@@ -175,25 +179,25 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <tbody>
                   <tr>
                     <td>DIY builder<br><span class="att-blog-table-sub">(Wix, Squarespace, etc.)</span></td>
-                    <td>â‚¹0 â€“ â‚¹8,000/yr</td>
+                    <td>₹0 – ₹8,000/yr</td>
                     <td>Testing an idea before investing</td>
                     <td>Generic look, your own time cost, weak SEO foundation</td>
                   </tr>
                   <tr>
                     <td>Freelancer</td>
-                    <td>â‚¹10,000 â€“ â‚¹50,000</td>
+                    <td>₹10,000 – ₹50,000</td>
                     <td>Simple, well-defined projects</td>
                     <td>Quality varies widely; limited strategy or ongoing support</td>
                   </tr>
                   <tr>
                     <td>Boutique studio<br><span class="att-blog-table-sub">(like Amortree)</span></td>
-                    <td>â‚¹25,000 â€“ â‚¹1,50,000</td>
+                    <td>₹25,000 – ₹1,50,000</td>
                     <td>Businesses that need it to actually convert visitors into leads</td>
                     <td>Higher upfront cost, but design + strategy + build in one place</td>
                   </tr>
                   <tr>
                     <td>Large agency</td>
-                    <td>â‚¹2,00,000+</td>
+                    <td>₹2,00,000+</td>
                     <td>Enterprises with complex, multi-stakeholder needs</td>
                     <td>Slower timelines, more process overhead</td>
                   </tr>
@@ -207,10 +211,10 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
             <h2 class="att-blog-section-title">Cost by Business Type</h2>
             <p>Different business types tend to need different things from a site, which shifts the budget:</p>
             <ul class="att-blog-list">
-              <li><strong>Local service business</strong> (clinics, salons, contractors) - a strong single landing page with clear contact/booking flow usually covers it: â‚¹15,000â€“â‚¹40,000.</li>
-              <li><strong>Real estate / property listings</strong> - needs structured project pages, image galleries, and enquiry forms: â‚¹40,000â€“â‚¹1,00,000.</li>
-              <li><strong>Fintech / SaaS startups</strong> - needs to build trust fast, often with interactive product previews and compliance-related pages: â‚¹60,000â€“â‚¹2,00,000+.</li>
-              <li><strong>Personal brand / consultant</strong> - usually one polished page is enough: â‚¹8,000â€“â‚¹25,000.</li>
+              <li><strong>Local service business</strong> (clinics, salons, contractors) - a strong single landing page with clear contact/booking flow usually covers it: ₹15,000–₹40,000.</li>
+              <li><strong>Real estate / property listings</strong> - needs structured project pages, image galleries, and enquiry forms: ₹40,000–₹1,00,000.</li>
+              <li><strong>Fintech / SaaS startups</strong> - needs to build trust fast, often with interactive product previews and compliance-related pages: ₹60,000–₹2,00,000+.</li>
+              <li><strong>Personal brand / consultant</strong> - usually one polished page is enough: ₹8,000–₹25,000.</li>
             </ul>
           </section>
 
@@ -226,7 +230,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <div class="att-timeline-dot">1</div>
                 <div class="att-timeline-body">
                   <div class="att-timeline-title">Discovery</div>
-                  <div class="att-timeline-days">1â€“3 days</div>
+                  <div class="att-timeline-days">1–3 days</div>
                   <p>Understanding your business, audience, and what the site needs to achieve - enquiries, bookings, credibility, or sales.</p>
                 </div>
               </div>
@@ -235,7 +239,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <div class="att-timeline-dot">2</div>
                 <div class="att-timeline-body">
                   <div class="att-timeline-title">Design</div>
-                  <div class="att-timeline-days">3â€“10 days</div>
+                  <div class="att-timeline-days">3–10 days</div>
                   <p>Wireframes, then visual design in tools like Figma. This is where layout, hierarchy, and brand feel get locked in before any code is written.</p>
                 </div>
               </div>
@@ -244,7 +248,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <div class="att-timeline-dot">3</div>
                 <div class="att-timeline-body">
                   <div class="att-timeline-title">Development</div>
-                  <div class="att-timeline-days">5â€“20 days</div>
+                  <div class="att-timeline-days">5–20 days</div>
                   <p>Turning the approved design into a working, responsive site - including animations, forms, and any integrations.</p>
                 </div>
               </div>
@@ -253,7 +257,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
                 <div class="att-timeline-dot">4</div>
                 <div class="att-timeline-body">
                   <div class="att-timeline-title">QA &amp; Launch</div>
-                  <div class="att-timeline-days">2â€“5 days</div>
+                  <div class="att-timeline-days">2–5 days</div>
                   <p>Cross-browser and mobile testing, speed checks, and a final review before the site goes live on your domain.</p>
                 </div>
               </div>
@@ -267,8 +271,8 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
             <h2 class="att-blog-section-title">Hidden Costs to Watch For</h2>
             <p>The quoted price is rarely the full picture. Ask about these before you sign anything:</p>
             <ul class="att-blog-list">
-              <li><strong>Domain and hosting</strong> - usually â‚¹1,000â€“â‚¹5,000/year, separate from the design cost</li>
-              <li><strong>Stock photography or custom photography</strong> - can add â‚¹5,000â€“â‚¹20,000 if you don't have your own assets</li>
+              <li><strong>Domain and hosting</strong> - usually ₹1,000–₹5,000/year, separate from the design cost</li>
+              <li><strong>Stock photography or custom photography</strong> - can add ₹5,000–₹20,000 if you don't have your own assets</li>
               <li><strong>Post-launch changes</strong> - clarify how many free revision rounds are included, and what happens after</li>
               <li><strong>Platform lock-in</strong> - some cheap builds are only editable through the original provider, meaning you're stuck paying them forever for small changes</li>
             </ul>
@@ -277,7 +281,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
           <section class="att-blog-section" id="budgeting">
             <div class="att-blog-section-num" aria-hidden="true">08</div>
             <h2 class="att-blog-section-title">How to Budget It Right</h2>
-            <p>A useful way to think about it: your website should cost roughly what one new customer is worth to you, not more than a few months of what you'd spend on ads to get the same result. If a single client or booking is worth â‚¹20,000 to your business, spending â‚¹30,000â€“â‚¹50,000 on a site that reliably converts visitors into enquiries pays for itself within a couple of clients.</p>
+            <p>A useful way to think about it: your website should cost roughly what one new customer is worth to you, not more than a few months of what you'd spend on ads to get the same result. If a single client or booking is worth ₹20,000 to your business, spending ₹30,000–₹50,000 on a site that reliably converts visitors into enquiries pays for itself within a couple of clients.</p>
             <p>Start by defining what the site needs to <em>do</em> - get phone calls, collect enquiry forms, showcase a portfolio - before asking anyone for a quote. A clear brief gets you a more accurate number and prevents scope creep later.</p>
           </section>
 
@@ -297,7 +301,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
             <h2 class="att-blog-section-title">Frequently Asked Questions</h2>
 
             <div class="att-blog-faq-item">
-              <h3 class="att-blog-faq-q">Is a â‚¹5,000 website actually worth it?</h3>
+              <h3 class="att-blog-faq-q">Is a ₹5,000 website actually worth it?</h3>
               <p>For a true one-page brochure with no ongoing changes, sometimes. But most businesses outgrow it within a year and end up paying twice - once for the cheap site, once to redo it properly.</p>
             </div>
             <div class="att-blog-faq-item">
@@ -334,7 +338,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 </template>
 
 <style lang="scss" scoped>
-// â”€â”€ Page shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Page shell ────────────────────────────────────────────────────────────────
 .att-blog-page {
   background: #f8fafc;
   min-height: 100vh;
@@ -344,7 +348,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   padding-top: 10vh;
   background-color: #06060a;
 }
-// â”€â”€ Hero strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Hero strip ────────────────────────────────────────────────────────────────
 .att-blog-hero {
   position: relative;
   overflow: hidden;
@@ -420,7 +424,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
 .att-blog-meta-sep { color: #1e293b; }
 
-// â”€â”€ Body layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Body layout ───────────────────────────────────────────────────────────────
 .att-blog-body {
   max-width: 1200px; margin: 0 auto;
   padding: 5rem 4rem;
@@ -438,7 +442,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   @media (max-width: 1024px) { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 
-// â”€â”€ TOC sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── TOC sidebar ───────────────────────────────────────────────────────────────
 .att-blog-toc {
   position: sticky;
   top: calc(var(--header-height, 96px) + 24px);
@@ -475,7 +479,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   }
 }
 
-// â”€â”€ Content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€.att-blog-introâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Content ───────────────────────────────.att-blog-intro────────────────────────────────────
 .att-blog-content {
   display: flex; flex-direction: column; gap: 0;
 }
@@ -577,7 +581,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   margin: 0 0 0.4rem;
 }
 
-// â”€â”€ Cost breakdown chart card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Cost breakdown chart card ───────────────────────────────────────────────
 .att-chart-card {
   margin: 1.5rem 0 0.5rem;
   padding: 1.5rem 1.75rem 1.25rem;
@@ -593,7 +597,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   width: 100%; height: auto; display: block;
 }
 
-// â”€â”€ Pricing model info cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Pricing model info cards ────────────────────────────────────────────────
 .att-info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -620,7 +624,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   margin-bottom: 0.7rem;
 }
 
-// â”€â”€ Build process timeline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Build process timeline ──────────────────────────────────────────────────
 .att-timeline {
   position: relative;
   display: grid;
@@ -680,7 +684,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   font-size: 0.82rem; line-height: 1.6; color: #64748b; margin: 0; max-width: none;
 }
 
-// â”€â”€ CTA strip â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CTA strip ─────────────────────────────────────────────────────────────────
 .att-blog-cta {
   background: #0f172a;
   border-top: 1px solid rgba(255,255,255,0.06);

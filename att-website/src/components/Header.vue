@@ -24,7 +24,7 @@ const portfolioActive = computed(() =>
 );
 
 const aboutActive    = computed(() => route.path === "/about");
-const careersActive  = computed(() => route.path === "/careers");
+// const careersActive  = computed(() => route.path === "/careers");
 const contactActive  = computed(() => route.path === "/contact");
 
 /* ------------------------------------------------------------------
@@ -60,7 +60,7 @@ const mainLinks = [
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Careers", href: "/careers" },
+  // { label: "Careers", href: "/careers" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
