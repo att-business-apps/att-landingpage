@@ -142,7 +142,7 @@ function loop(now) {
   frame = requestAnimationFrame(loop);
 }
 
-function init() {
+onMounted(() => {
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas.value, alpha: true });
   } catch {
@@ -182,16 +182,9 @@ function init() {
     if (e.isIntersecting) frame = requestAnimationFrame(loop);
   });
   watch.observe(root.value);
-}
-
-// let the page paint first; the 3D setup is heavy enough to hold up the first frame
-let startFrame = 0;
-onMounted(() => {
-  startFrame = requestAnimationFrame(() => { startFrame = requestAnimationFrame(init); });
 });
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(startFrame);
   cancelAnimationFrame(frame);
   watch?.disconnect();
   size?.disconnect();
@@ -261,4 +254,17 @@ onBeforeUnmount(() => {
 }
 
 .breadcrumb-banner .banner-thumbnail:has(.dot-shape) > div { width: 100%; }
+
+/* One compact hero size for every page (Projects, Services, service pages, About, Contact...):
+   not a full-screen band, whatever the viewport height or headline length. */
+@media (min-width: 992px) {
+  .breadcrumb-banner { padding: clamp(9.5rem, 21vh, 12.5rem) 0 clamp(2.5rem, 5vh, 3.5rem) !important; }
+  .breadcrumb-banner .breadcrumb ul { margin-bottom: 1.6rem; }
+  .breadcrumb-banner .section-heading .title { width: 58%; margin-bottom: 1rem !important; font-size: clamp(2.1rem, 3.3vw, 3.3rem); line-height: 1.14; }
+  .breadcrumb-banner .section-heading p { width: 46%; margin-bottom: 0; }
+}
+@media (max-width: 991px) {
+  .breadcrumb-banner { padding: 9rem 0 1rem !important; }
+}
+
 </style>

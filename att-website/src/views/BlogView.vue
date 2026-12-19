@@ -170,6 +170,7 @@ const topicArt = {
   Growth: { a: "#ff9ac1", b: "#c2467d", icon: "M5 19V9M12 19V5M19 19v-7" },
   SEO: { a: "#c7a6ff", b: "#6b4bd1", icon: "M11 4a7 7 0 105 12l4 4M11 8v6M8 11h6" },
 };
+const cover = (slug) => new URL(`../assets/img/blog/${slug}.svg`, import.meta.url).href;
 const artFor = (cat) => topicArt[cat] ?? topicArt["Web Design"];
 const artStyle = (cat) => ({ "--art-a": artFor(cat).a, "--art-b": artFor(cat).b });
 
@@ -254,7 +255,7 @@ function reset() {
       <!-- Featured -->
       <router-link v-if="showFeatured" :to="featured.link" class="att-blog-idx-featured" :style="artStyle(featured.category)">
         <div class="att-blog-idx-featured-art" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path :d="artFor(featured.category).icon" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <img :src="cover(featured.slug)" :alt="featured.title" loading="eager" />
         </div>
         <div class="att-blog-idx-featured-content">
           <div class="att-blog-idx-badges">
@@ -273,8 +274,8 @@ function reset() {
       <!-- Grid -->
       <div class="att-blog-idx-grid">
         <router-link v-for="post in results" :key="post.slug" :to="post.link" class="att-blog-idx-card" :style="artStyle(post.category)">
-          <div class="att-blog-idx-card-thumb" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path :d="artFor(post.category).icon" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div class="att-blog-idx-card-thumb">
+            <img :src="cover(post.slug)" alt="" loading="lazy" />
             <span>{{ post.readTime.replace(" read", "") }}</span>
           </div>
           <div class="att-blog-idx-card-body">
@@ -314,7 +315,7 @@ function reset() {
 .att-blog-idx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* hero */
-.att-blog-idx-hero { position: relative; overflow: hidden; padding: clamp(8rem, 14vh, 10.5rem) clamp(1.25rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem); background: radial-gradient(ellipse 60% 80% at 85% 0%, rgba(255, 211, 77, 0.13), transparent 62%), radial-gradient(ellipse 50% 70% at 0% 100%, rgba(74, 112, 168, 0.2), transparent 65%), var(--ink); }
+.att-blog-idx-hero { position: relative; overflow: hidden; padding: clamp(8rem, 14vh, 10.5rem) clamp(1.25rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem); background: url(../assets/img/lite-line.svg) center -8.625rem / cover no-repeat, radial-gradient(ellipse 60% 80% at 85% 0%, rgba(255, 211, 77, 0.13), transparent 62%), radial-gradient(ellipse 50% 70% at 0% 100%, rgba(74, 112, 168, 0.2), transparent 65%), var(--ink); }
 .att-blog-idx-hero-grid { position: absolute; inset: 0; opacity: 0.12; background-image: linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 90%); mask-image: linear-gradient(180deg, #000, transparent 90%); pointer-events: none; }
 .att-blog-idx-hero-inner { position: relative; max-width: 1200px; margin: 0 auto; }
 .att-blog-idx-eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.4rem; color: var(--gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -355,7 +356,8 @@ a.att-blog-idx-card:hover .att-blog-idx-read b { transform: translateX(5px); }
 .att-blog-idx-featured:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 32px 70px rgba(8, 11, 15, 0.26); }
 .att-blog-idx-featured-art { position: relative; display: grid; min-height: 18rem; place-items: center; overflow: hidden; background: radial-gradient(circle at 30% 20%, var(--art-a), transparent 60%), linear-gradient(135deg, var(--art-b), #0d1218 85%); color: rgba(255,255,255,.92); }
 .att-blog-idx-featured-art::before { content: ""; position: absolute; inset: 0; opacity: .2; background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); background-size: 38px 38px; -webkit-mask-image: radial-gradient(circle, #000, transparent 75%); mask-image: radial-gradient(circle, #000, transparent 75%); }
-.att-blog-idx-featured-art svg { position: relative; width: clamp(5.5rem, 12vw, 8.5rem); height: auto; filter: drop-shadow(0 12px 30px rgba(0,0,0,.35)); }
+.att-blog-idx-featured-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.att-blog-idx-featured-art::before { display: none; }
 .att-blog-idx-featured-content { display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: clamp(1.75rem, 4vw, 3.2rem); }
 .att-blog-idx-badges { display: flex; align-items: center; gap: 0.5rem; }
 .att-blog-idx-latest { padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--gold); color: #0b0f14; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -369,10 +371,11 @@ a.att-blog-idx-card:hover .att-blog-idx-read b { transform: translateX(5px); }
 .att-blog-idx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
 .att-blog-idx-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e1e5ea; border-radius: 1.3rem; background: #fff; color: inherit; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .att-blog-idx-card:hover { border-color: #d3d9e0; color: inherit; transform: translateY(-4px); box-shadow: 0 22px 44px rgba(15, 23, 42, 0.1); }
-.att-blog-idx-card-thumb { position: relative; display: grid; height: 9.5rem; place-items: center; overflow: hidden; background: radial-gradient(circle at 25% 15%, var(--art-a), transparent 62%), linear-gradient(135deg, var(--art-b), #0d1218 95%); color: rgba(255,255,255,.92); }
+.att-blog-idx-card-thumb { position: relative; display: block; aspect-ratio: 1200 / 630; place-items: center; overflow: hidden; background: radial-gradient(circle at 25% 15%, var(--art-a), transparent 62%), linear-gradient(135deg, var(--art-b), #0d1218 95%); color: rgba(255,255,255,.92); }
 .att-blog-idx-card-thumb::before { content: ""; position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); background-size: 30px 30px; -webkit-mask-image: radial-gradient(circle, #000, transparent 78%); mask-image: radial-gradient(circle, #000, transparent 78%); }
-.att-blog-idx-card-thumb svg { position: relative; width: 3.6rem; height: 3.6rem; transition: transform .4s ease; }
-.att-blog-idx-card:hover .att-blog-idx-card-thumb svg { transform: scale(1.12) rotate(-3deg); }
+.att-blog-idx-card-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.att-blog-idx-card:hover .att-blog-idx-card-thumb img { transform: scale(1.05); }
+.att-blog-idx-card-thumb::before { display: none; }
 .att-blog-idx-card-thumb span { position: absolute; right: 0.8rem; bottom: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(8, 11, 15, 0.55); color: #fff; font-size: 0.7rem; font-weight: 700; backdrop-filter: blur(6px); }
 .att-blog-idx-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.35rem 1.4rem 1.3rem; }
 .att-blog-idx-card-title { margin: 0; color: #0b0f14; font-size: 1.15rem; font-weight: 650; letter-spacing: -0.022em; line-height: 1.3; }

@@ -272,7 +272,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">Lead Generation</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Turn Traffic Into a <span class="text-ly">Predictable Pipeline</span>.
                 </h1>
                 <p>

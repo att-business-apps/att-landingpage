@@ -272,7 +272,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">Digital Marketing</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Digital Marketing That Delivers <span class="text-ly">Measurable Business Growth.</span>
                 </h1>
                 <p>

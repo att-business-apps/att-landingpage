@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">LinkedIn Marketing</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Reach Decision-Makers <span class="text-ly">Where They Actually Are.</span>
                 </h1>
                 <p>

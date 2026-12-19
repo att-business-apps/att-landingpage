@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">Ecommerce Development</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Ecommerce Stores That Convert More <span class="text-ly">Visitors Into Loyal Customers.</span>
                 </h1>
                 <p>

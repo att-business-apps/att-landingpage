@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">Branding</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Build a Brand People <span class="text-ly">Trust, Remember & Choose.</span>
                 </h1>
                 <p>

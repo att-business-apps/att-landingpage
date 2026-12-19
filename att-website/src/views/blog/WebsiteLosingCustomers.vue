@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/website-losing-customers.svg", import.meta.url).href;
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -44,7 +45,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   <main class="att-blog-page">
 
     <!-- Hero strip -->
-    <div class="breadcrum-area breadcrumb-banner">
+    <div class="att-blog-hero-wrap">
         <div class="att-blog-hero">
             <div class="att-blog-hero-grid" aria-hidden="true"></div>
             <div class="att-blog-hero-glow" aria-hidden="true"></div>
@@ -88,6 +89,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
         <!-- Main content -->
         <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="7 Signs Your Website Is Losing You Customers" width="1200" height="630" /></figure>
 
           <div class="att-blog-intro att-blog-section">
             <p>Most business owners assume a website loses customers because it "looks old." Sometimes that's true - but far more often, the real damage comes from a handful of specific, fixable problems that have nothing to do with taste and everything to do with friction: the visitor wanted to do something, and the site made it harder than it needed to be.</p>

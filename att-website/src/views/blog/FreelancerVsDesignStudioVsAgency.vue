@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/freelancer-vs-design-studio-vs-agency.svg", import.meta.url).href;
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -27,7 +28,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   <main class="att-blog-page">
 
     <!-- Hero strip -->
-    <div class="breadcrum-area breadcrumb-banner">
+    <div class="att-blog-hero-wrap">
         <div class="att-blog-hero">
             <div class="att-blog-hero-grid" aria-hidden="true"></div>
             <div class="att-blog-hero-glow" aria-hidden="true"></div>
@@ -67,6 +68,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
         <!-- Main content -->
         <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="Freelancer, Design Studio, or Agency?" width="1200" height="630" /></figure>
 
           <div class="att-blog-intro att-blog-section">
             <p>Once you've figured out roughly <a href="/blog/how-much-does-a-website-cost-in-india" class="att-blog-inline-link">what a website should cost</a>, the next question is who should actually build it. This decision matters more than most business owners expect - it affects not just the price, but the timeline, the quality, and how much of a headache the process becomes.</p>

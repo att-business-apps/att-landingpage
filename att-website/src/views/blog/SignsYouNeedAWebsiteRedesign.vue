@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/signs-you-need-a-website-redesign.svg", import.meta.url).href;
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -44,7 +45,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   <main class="att-blog-page">
 
     <!-- Hero strip -->
-    <div class="breadcrum-area breadcrumb-banner">
+    <div class="att-blog-hero-wrap">
         <div class="att-blog-hero">
             <div class="att-blog-hero-grid" aria-hidden="true"></div>
             <div class="att-blog-hero-glow" aria-hidden="true"></div>
@@ -86,6 +87,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
         <!-- Main content -->
         <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="7 Signs Your Website Is Quietly Costing You Customers" width="1200" height="630" /></figure>
 
           <div class="att-blog-intro att-blog-section">
             <p>Most businesses don't notice their website is underperforming - they just notice that enquiries have quietly dropped, or that the phone doesn't ring as much as it used to. The website rarely gets blamed, because it's still technically "up." But a site can be online and still be losing you customers every single day.</p>

@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/website-brief-checklist.svg", import.meta.url).href;
 
 onMounted(() => {
   gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -18,7 +19,7 @@ onMounted(() => {
 
 <template>
   <main class="att-blog-page">
-    <div class="breadcrum-area breadcrumb-banner"><div class="att-blog-hero"><div class="att-blog-hero-grid" aria-hidden="true"></div><div class="att-blog-hero-glow" aria-hidden="true"></div><div class="att-blog-hero-inner">
+    <div class="att-blog-hero-wrap"><div class="att-blog-hero"><div class="att-blog-hero-grid" aria-hidden="true"></div><div class="att-blog-hero-glow" aria-hidden="true"></div><div class="att-blog-hero-inner">
       <div class="att-blog-hero-eyebrow"><span class="att-blog-hero-dot" aria-hidden="true"></span> Strategy</div>
       <h1 class="att-blog-title">How to Write a Website Brief <span class="att-blog-title-accent">Your Designer Can Actually Use</span></h1>
       <p class="att-blog-dek">Gather the goals, audience details, content, and practical requirements that lead to clearer proposals and a smoother project.</p>
@@ -27,6 +28,7 @@ onMounted(() => {
     <div class="att-blog-body"><div class="att-blog-layout">
       <nav class="att-blog-toc" aria-label="Article sections"><div class="att-blog-toc-label">On this page</div><a href="#why-brief" class="att-blog-toc-item">Why a brief helps</a><a href="#goals" class="att-blog-toc-item">Business goals</a><a href="#audience" class="att-blog-toc-item">Audience &amp; offer</a><a href="#content" class="att-blog-toc-item">Content &amp; proof</a><a href="#requirements" class="att-blog-toc-item">Requirements</a><a href="#budget-timeline" class="att-blog-toc-item">Budget &amp; timing</a><a href="#evaluate" class="att-blog-toc-item">How to evaluate ideas</a><a href="#faq" class="att-blog-toc-item">FAQ</a></nav>
       <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="How to Write a Website Brief Your Designer Can Actually Use" width="1200" height="630" /></figure>
         <div class="att-blog-intro att-blog-section"><p>“We need a modern website” is a reasonable starting thought, but it leaves a designer guessing about what the site must accomplish, who it needs to serve, and what “modern” means for your business. Those guesses often show up later as mismatched proposals, extra rounds of revision, or a schedule that slips while everyone waits for content.</p><p>A website brief does not need to be a formal document or contain every answer. Its job is to explain the business, the customer, the desired outcome, and the known constraints clearly enough that a designer can ask useful questions and recommend an appropriate solution.</p></div>
 
         <section class="att-blog-section" id="why-brief"><div class="att-blog-section-num" aria-hidden="true">01</div><h2 class="att-blog-section-title">Why a Brief Makes the Project Better</h2><p>A good brief gives every proposal the same starting point. It helps a designer separate necessary features from nice-to-have ideas, spot dependencies early, and explain the trade-offs between scope, budget, and timing. You get a more useful estimate because the work is described in business terms rather than a list of unexplained technical requests.</p><p>It also helps your own team agree on what success means. If one person expects a site to generate enquiries and another expects an online catalogue, that difference is better discovered before design begins. If you are comparing potential partners, our guide to <a href="/blog/before-you-hire-a-web-designer" class="att-blog-inline-link">questions to ask before hiring a web designer</a> can help you discuss the proposal.</p></section>

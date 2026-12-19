@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">Website Maintenance</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Keep Your Website <span class="text-ly">Secure, Fast & Future-Ready.</span>
                 </h1>
                 <p>

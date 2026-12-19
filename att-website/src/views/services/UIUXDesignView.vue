@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">UI/UX Design</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Every Screen Should Guide <span class="text-ly">Users Toward A Better Decision.</span>
                 </h1>
                 <p>

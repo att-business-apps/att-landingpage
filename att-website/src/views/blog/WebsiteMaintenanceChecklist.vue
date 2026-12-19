@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/website-maintenance-checklist.svg", import.meta.url).href;
 
 onMounted(() => {
   gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -18,7 +19,7 @@ onMounted(() => {
 
 <template>
   <main class="att-blog-page">
-    <div class="breadcrum-area breadcrumb-banner"><div class="att-blog-hero"><div class="att-blog-hero-grid" aria-hidden="true"></div><div class="att-blog-hero-glow" aria-hidden="true"></div><div class="att-blog-hero-inner">
+    <div class="att-blog-hero-wrap"><div class="att-blog-hero"><div class="att-blog-hero-grid" aria-hidden="true"></div><div class="att-blog-hero-glow" aria-hidden="true"></div><div class="att-blog-hero-inner">
       <div class="att-blog-hero-eyebrow"><span class="att-blog-hero-dot" aria-hidden="true"></span> Web Design</div>
       <h1 class="att-blog-title">A Practical Website <span class="att-blog-title-accent">Maintenance Checklist</span> for Small Businesses</h1>
       <p class="att-blog-dek">A simple routine for keeping your business website secure, accurate, fast, and ready to turn visits into enquiries.</p>
@@ -30,6 +31,7 @@ onMounted(() => {
         <a href="#why-maintenance" class="att-blog-toc-item">Why maintenance matters</a><a href="#monthly" class="att-blog-toc-item">Your monthly check</a><a href="#quarterly" class="att-blog-toc-item">Quarterly review</a><a href="#security" class="att-blog-toc-item">Security &amp; backups</a><a href="#priority" class="att-blog-toc-item">What to fix first</a><a href="#maintenance-plan" class="att-blog-toc-item">Build a routine</a><a href="#faq" class="att-blog-toc-item">FAQ</a>
       </nav>
       <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="A Practical Website Maintenance Checklist for Small Businesses" width="1200" height="630" /></figure>
         <div class="att-blog-intro att-blog-section"><p>A website can be online and still be out of date, difficult to use, or quietly failing at an important job. Forms stop sending, team details change, software gets old, and a link that worked last month suddenly does not. Most of these problems are easier to handle when someone checks regularly.</p><p>Maintenance does not mean changing the design every few weeks. It means keeping the site dependable for customers and protecting the time and money already invested in it. Here is a practical routine a small business can manage without turning website upkeep into a full-time job.</p></div>
 
         <section class="att-blog-section" id="why-maintenance"><div class="att-blog-section-num" aria-hidden="true">01</div><h2 class="att-blog-section-title">Why Website Maintenance Matters</h2><p>Your website is often the first place a potential customer checks before calling, booking, or asking for a quote. If the phone number is wrong, a service page promises something you no longer offer, or a form disappears into an unmonitored inbox, the site creates friction at the point where trust matters most.</p><p>There is also a technical side. Content management systems, extensions, and hosting environments change over time. Keeping them current, maintaining backups, and removing access that is no longer needed lowers the chance that a preventable issue turns into downtime or data loss. For ongoing support options, see our <a href="/website-maintenance" class="att-blog-inline-link">website maintenance service</a>.</p></section>

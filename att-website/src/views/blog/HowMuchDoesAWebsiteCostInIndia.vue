@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/how-much-does-a-website-cost-in-india.svg", import.meta.url).href;
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -44,7 +45,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   <main class="att-blog-page">
 
     <!-- Hero strip -->
-    <div class="breadcrum-area breadcrumb-banner">
+    <div class="att-blog-hero-wrap">
         <div class="att-blog-hero">
             <div class="att-blog-hero-grid" aria-hidden="true"></div>
             <div class="att-blog-hero-glow" aria-hidden="true"></div>
@@ -87,6 +88,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
         <!-- Main content -->
         <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="How Much Does a Website Really Cost in 2026?" width="1200" height="630" /></figure>
 
           <div class="att-blog-intro att-blog-section">
             <p>If you've asked three different people "how much should my website cost," you've probably gotten three wildly different answers - anywhere from ₹3,000 to ₹3,00,000. That's not because anyone's lying to you. It's because "website" means completely different things depending on who's building it and why.</p>

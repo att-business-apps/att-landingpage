@@ -256,11 +256,12 @@ onBeforeUnmount(() => {
             <li class="active text-lr">About Us</li>
           </ul>
           <div class="section-heading heading-left">
-            <h1 class="title h2 mb-4">
+            <h1 class="title h2 mb-3">
               Independent Digital Services - <span class="text-lr">Built Around Your Goals</span>
             </h1>
             <p>
-              amortree is an independent digital studio founded by Dinesh in Bengaluru, helping startups, entrepreneurs and growing businesses build effective websites and digital experiences that support their business goals.
+              amortree is Dinesh's Bengaluru-based freelance digital services business, working with founders and
+              operators who need a website that performs, not just exists.
             </p>
           </div>
         </div>
@@ -276,11 +277,6 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </div>
-      <ul class="shape-group-breadcrum-1 list-unstyled">
-        <li class="shape shape-3 sal-animate" data-sal="slide-up" data-sal-duration="500" data-sal-delay="300">
-          <img src="../assets/img/shapes/line-5.png" alt="line" />
-        </li>
-      </ul>
     </div>
 
     <!-- ============================================================

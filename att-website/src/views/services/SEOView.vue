@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">SEO</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Get Found by the Right Customers <span class="text-ly">at the Right Time.</span>
                 </h1>
                 <p>

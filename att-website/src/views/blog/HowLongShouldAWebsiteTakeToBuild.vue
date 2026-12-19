@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/how-long-should-a-website-take-to-build.svg", import.meta.url).href;
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -44,7 +45,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   <main class="att-blog-page">
 
     <!-- Hero strip -->
-    <div class="breadcrum-area breadcrumb-banner">
+    <div class="att-blog-hero-wrap">
         <div class="att-blog-hero">
             <div class="att-blog-hero-grid" aria-hidden="true"></div>
             <div class="att-blog-hero-glow" aria-hidden="true"></div>
@@ -85,6 +86,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
         <!-- Main content -->
         <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="How Long Should a Website Actually Take?" width="1200" height="630" /></figure>
 
           <div class="att-blog-intro att-blog-section">
             <p>"How long will it take?" is usually the second question business owners ask, right after <a href="/blog/how-much-does-a-website-cost-in-india" class="att-blog-inline-link">how much it costs</a>. And like cost, the honest answer is "it depends" - but the factors it depends on are specific and predictable, not mysterious.</p>

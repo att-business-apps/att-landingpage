@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">Shopify Development</li>
                 </ul>
                 <div class="section-heading heading-left">
-                    <h1 class="title h2 mb-0">
+                    <h1 class="title h2 mb-3">
                         Shopify Stores Built to <span class="text-ly">Convert, Not Just Look Good.</span>
                     </h1>
                     <p>

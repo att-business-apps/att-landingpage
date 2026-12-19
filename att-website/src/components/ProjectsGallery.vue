@@ -11,7 +11,7 @@ const root = ref(null);
 const canvas = ref(null);
 const cursor = ref(null);
 let renderer, scene, camera, geometry, ctx, seen, frame = 0, lastY = 0, velocity = 0, run = 0, moveX, moveY;
-let planes = [], lazy;
+let planes = [];
 const DEPTH = 900;
 
 const vertexShader = `
@@ -86,7 +86,6 @@ function loop(now) {
 
 function clear() {
   run++;
-  lazy?.disconnect();
   planes.forEach((p) => {
     p.media.classList.remove("is-gl");
     scene.remove(p.mesh);
@@ -108,7 +107,8 @@ async function build() {
   if (!renderer) return;
   clear();
   const id = run;
-  const make = (media) => {
+  root.value.querySelectorAll(".pg-card").forEach((card) => {
+    const media = card.querySelector(".pg-media");
     new THREE.TextureLoader().load(media.querySelector("img").src, (map) => {
       if (id !== run) return map.dispose(); // filter changed while loading
       const mesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
@@ -125,16 +125,7 @@ async function build() {
       planes.push({ media, mesh, over: false });
       media.classList.add("is-gl");
     });
-  };
-  // one image at a time, only when it is within a screen or so of the viewport
-  lazy = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      lazy.unobserve(e.target);
-      make(e.target);
-    });
-  }, { rootMargin: "100% 0px" });
-  root.value.querySelectorAll(".pg-media").forEach((m) => lazy.observe(m));
+  });
 }
 
 function onMove(e) {
@@ -162,6 +153,7 @@ onMounted(() => {
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas.value, alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setClearColor(0x000000, 0); // always transparent, never a black sheet over the page
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(50, 1, 1, 3000);
       camera.position.z = DEPTH;
@@ -174,8 +166,13 @@ onMounted(() => {
       seen = new IntersectionObserver(([e]) => {
         cancelAnimationFrame(frame);
         lastY = window.scrollY;
-        if (e.isIntersecting) frame = requestAnimationFrame(loop);
-        else renderer.clear();
+        if (e.isIntersecting) {
+          frame = requestAnimationFrame(loop);
+          canvas.value.classList.add("is-live");
+        } else {
+          renderer.clear();
+          canvas.value.classList.remove("is-live");
+        }
       });
       seen.observe(root.value);
     } catch {
@@ -191,7 +188,6 @@ onBeforeUnmount(() => {
   cancelAnimationFrame(frame);
   window.removeEventListener("resize", resize);
   seen?.disconnect();
-  lazy?.disconnect();
   ctx?.revert();
   if (renderer) clear();
   geometry?.dispose();
@@ -238,7 +234,8 @@ onBeforeUnmount(() => {
   ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
   li { margin: 0; padding: 0.25rem 0.75rem; border: 1px solid #2e2e2e; border-radius: 99px; color: #bbb; font-size: 0.78rem; }
 }
-.pg-canvas { position: fixed; top: 0; left: 0; z-index: 2; width: 100%; height: 100vh; pointer-events: none; }
+.pg-canvas { position: fixed; top: 0; left: 0; z-index: 2; width: 100%; height: 100vh; pointer-events: none; background: transparent; visibility: hidden; }
+.pg-canvas.is-live { visibility: visible; }
 .pg-cursor { position: fixed; top: 0; left: 0; z-index: 3; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #eaa805; color: #111; font-weight: 700; pointer-events: none; transform: scale(0); }
 @media (max-width: 800px) {
   .pg { gap: 3rem; }

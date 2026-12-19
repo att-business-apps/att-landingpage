@@ -256,6 +256,7 @@ watch(activeId, () => nextTick(revealActive));
   overflow: hidden;
   padding: clamp(8rem, 14vh, 10.5rem) clamp(1.25rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem);
   background:
+    url(../assets/img/lite-line.svg) center -8.625rem / cover no-repeat,
     radial-gradient(ellipse 60% 80% at 85% 0%, rgba(255, 211, 77, 0.13), transparent 62%),
     radial-gradient(ellipse 50% 70% at 0% 100%, rgba(74, 112, 168, 0.2), transparent 65%),
     var(--legal-ink);

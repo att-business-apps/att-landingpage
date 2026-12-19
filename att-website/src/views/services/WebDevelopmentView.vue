@@ -259,7 +259,7 @@ onBeforeUnmount(() => {
                         <li class="active">Web Development</li>
                     </ul>
                 <div class="section-heading heading-left">
-                    <h1 class="title h2 mb-0">Web Development That Scales With Your Business. <span class="text-ly">Fast. Secure. Built to Grow.</span></h1>
+                    <h1 class="title h2 mb-3">Web Development That Scales With Your Business. <span class="text-ly">Fast. Secure. Built to Grow.</span></h1>
                     <p>Custom web development engineered for performance, scalability, and long-term business growth-from marketing websites to enterprise platforms.</p>
                 </div>
             </div>

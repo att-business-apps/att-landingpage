@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/whatsapp-lead-gen-for-local-business.svg", import.meta.url).href;
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -44,7 +45,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   <main class="att-blog-page">
 
     <!-- Hero strip -->
-    <div class="breadcrum-area breadcrumb-banner">
+    <div class="att-blog-hero-wrap">
         <div class="att-blog-hero">
             <div class="att-blog-hero-grid" aria-hidden="true"></div>
             <div class="att-blog-hero-glow" aria-hidden="true"></div>
@@ -87,6 +88,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
         <!-- Main content -->
         <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="Turning WhatsApp Into Your Best Lead Gen Channel" width="1200" height="630" /></figure>
 
           <div class="att-blog-intro att-blog-section">
             <p>Most small business websites still lead with a contact form - name, email, message, submit, wait. For a shopper in India who already has WhatsApp open on their phone, that's friction they don't need to accept. A single tap into a chat feels faster, more personal, and far less likely to get abandoned halfway through.</p>

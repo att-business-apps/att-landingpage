@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/landing-page-vs-full-website.svg", import.meta.url).href;
 
 onMounted(() => {
 gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -28,7 +29,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
   <main class="att-blog-page">
 
     <!-- Hero strip -->
-    <div class="breadcrum-area breadcrumb-banner">
+    <div class="att-blog-hero-wrap">
         <div class="att-blog-hero">
             <div class="att-blog-hero-grid" aria-hidden="true"></div>
             <div class="att-blog-hero-glow" aria-hidden="true"></div>
@@ -68,6 +69,7 @@ gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: 
 
         <!-- Main content -->
         <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="Landing Page or Full Website?" width="1200" height="630" /></figure>
 
           <div class="att-blog-intro att-blog-section">
             <p>Once you've settled on roughly <a href="/blog/how-much-does-a-website-cost-in-india" class="att-blog-inline-link">what you'll spend</a> and <a href="/blog/how-long-should-a-website-take-to-build" class="att-blog-inline-link">how long it'll take</a>, there's one decision that changes both numbers more than almost anything else: are you building a landing page, or a full website?</p>

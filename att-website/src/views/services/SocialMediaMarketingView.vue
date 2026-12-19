@@ -272,7 +272,7 @@ onBeforeUnmount(() => {
                     <li class="active text-ly">Social Media Marketing</li>
                 </ul>
                 <div class="section-heading heading-left">
-                <h1 class="title h2 mb-0">
+                <h1 class="title h2 mb-3">
                     Build an Audience That <span class="text-ly">Actually Buys.</span>
                 </h1>
                 <p>

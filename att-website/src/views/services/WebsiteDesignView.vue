@@ -282,7 +282,7 @@ onBeforeUnmount(() => {
           <li class="active">Website Design</li>
         </ul>
         <div class="section-heading heading-left">
-          <h1 class="title h2 mb-0">Websites That Turn First Impressions Into <span class="text-ly">Lasting Business Growth</span></h1>
+          <h1 class="title h2 mb-3">Websites That Turn First Impressions Into <span class="text-ly">Lasting Business Growth</span></h1>
           <p>We design premium, conversion-focused websites that build credibility, engage your
         audience, and turn visitors into loyal customers.</p>
         </div>

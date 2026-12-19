@@ -1,12 +1,13 @@
 <script setup>
 import "@/assets/css/blog-post.css";
-// import { useArticleMenu } from "@/composables/useArticleMenu";
+import { useArticleMenu } from "@/composables/useArticleMenu";
 import { onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 useArticleMenu();
+const coverUrl = new URL("../../assets/img/blog/ecommerce-checkout-improvements.svg", import.meta.url).href;
 
 onMounted(() => {
   gsap.from(".att-blog-hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out", delay: 0.1 });
@@ -18,7 +19,7 @@ onMounted(() => {
 
 <template>
   <main class="att-blog-page">
-    <div class="breadcrum-area breadcrumb-banner"><div class="att-blog-hero"><div class="att-blog-hero-grid" aria-hidden="true"></div><div class="att-blog-hero-glow" aria-hidden="true"></div><div class="att-blog-hero-inner">
+    <div class="att-blog-hero-wrap"><div class="att-blog-hero"><div class="att-blog-hero-grid" aria-hidden="true"></div><div class="att-blog-hero-glow" aria-hidden="true"></div><div class="att-blog-hero-inner">
       <div class="att-blog-hero-eyebrow"><span class="att-blog-hero-dot" aria-hidden="true"></span> Growth</div>
       <h1 class="att-blog-title">7 Checkout Improvements That <span class="att-blog-title-accent">Make Buying Easier</span></h1>
       <p class="att-blog-dek">Reduce avoidable friction in your online store with clearer delivery details, simpler forms, trusted payment options, and a better mobile checkout.</p>
@@ -27,6 +28,7 @@ onMounted(() => {
     <div class="att-blog-body"><div class="att-blog-layout">
       <nav class="att-blog-toc" aria-label="Article sections"><div class="att-blog-toc-label">On this page</div><a href="#start" class="att-blog-toc-item">Start with evidence</a><a href="#guest" class="att-blog-toc-item">Guest checkout</a><a href="#costs" class="att-blog-toc-item">Show the full cost</a><a href="#forms" class="att-blog-toc-item">Simplify the form</a><a href="#mobile" class="att-blog-toc-item">Design for mobile</a><a href="#payments" class="att-blog-toc-item">Payment &amp; trust</a><a href="#after-order" class="att-blog-toc-item">After the order</a><a href="#faq" class="att-blog-toc-item">FAQ</a></nav>
       <article class="att-blog-content">
+<figure class="att-blog-cover"><img :src="coverUrl" alt="7 Checkout Improvements That Make Buying Easier" width="1200" height="630" /></figure>
         <div class="att-blog-intro att-blog-section"><p>A shopper has chosen a product and started checkout. Then the process asks them to create an account, hides delivery charges until the last step, or makes them pinch and zoom to fill in a form. Each extra question or surprise is a reason to stop.</p><p>There is no universal checkout layout that fits every store. The useful improvements come from finding where your own customers hesitate and making that moment clearer. These seven principles are a strong place to begin, especially if a large share of your visitors shop on a phone.</p></div>
 
         <section class="att-blog-section" id="start"><div class="att-blog-section-num" aria-hidden="true">01</div><h2 class="att-blog-section-title">Start With the Point Where People Leave</h2><p>Before changing fields or buttons, inspect the journey from product page to order confirmation. Look at analytics by device and checkout step, compare completed purchases with checkout starts, and read recent customer questions. If shoppers leave as soon as delivery appears, shortening the address form will not solve the main problem.</p><p>Test the flow yourself on a real phone, including a slower connection if you can. Note how much typing is required, when the total becomes clear, what happens after a declined payment, and whether an error tells you how to recover. Fix the biggest observed obstacle first, then watch the same measure after the change.</p><div class="att-info-card"><p><strong>Useful rule:</strong> Change one meaningful part of checkout at a time. If several things change together, it becomes difficult to tell what helped.</p></div></section>

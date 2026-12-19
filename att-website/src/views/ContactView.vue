@@ -153,7 +153,7 @@ onBeforeUnmount(() => {
             <li class="active text-ly">Contact</li>
           </ul>
           <div class="section-heading heading-left">
-            <h1 class="title h2 mb-4">Start Your Next Growth Project <span class="text-ly">With Confidence</span>.</h1>
+            <h1 class="title h2 mb-3">Start Your Next Growth Project <span class="text-ly">With Confidence</span>.</h1>
             <p>
               We help startups and growing businesses create strategic websites, exceptional
               digital experiences, and scalable solutions that build trust, generate qualified
@@ -167,11 +167,6 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </div>
-      <ul class="shape-group-breadcrum-1 list-unstyled">
-        <li class="shape shape-3 sal-animate" data-sal="slide-up" data-sal-duration="500" data-sal-delay="300">
-          <img src="../assets/img/shapes/line-5.png" alt="circle" />
-        </li>
-      </ul>
     </div>
 
     <!-- ============================================================

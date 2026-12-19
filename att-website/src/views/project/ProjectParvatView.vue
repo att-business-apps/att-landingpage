@@ -117,8 +117,7 @@ onBeforeUnmount(() => ctx?.revert());
             <div class="cs-hero-stat"><span class="cs-hero-stat-val">1</span><span class="cs-hero-stat-label">Fluid system</span></div>
           </div>
         </div>
-        <div class="cs-hero-ctas"><a href="/projects" class="cs-btn-ghost">All Projects</a></div>
-        <!-- TODO: add a "Visit Live Site" button (cs-btn-primary) here once the PARVAT domain is live. -->
+        <div class="cs-hero-ctas"><a href="https://parvat.world/" target="_blank" rel="noopener" class="cs-btn-primary">Visit Live Site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><a href="/projects" class="cs-btn-ghost">All Projects</a></div>
         <div class="cs-hero-mockup-wrap">
           <div class="cs-hero-mockup"><img :src="heroMockup" alt="PARVAT luxury farm community website on desktop and mobile" /></div>
           <div class="cs-hero-mockup-float"><span class="float-dot"></span>Figma to front-end</div>
