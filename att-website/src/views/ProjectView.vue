@@ -100,6 +100,7 @@
 <script setup>
 import DotShape from "@/components/DotShape.vue";
 import ProjectsGallery from "@/components/ProjectsGallery.vue";
+import { caseStudies } from "@/data/caseStudies";
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from "vue";
 import { useRoute } from "vue-router";
 import { gsap } from "gsap";
@@ -149,134 +150,7 @@ const pinBar = () => {
   }
 };
 
-const projects = ref([
-  {
-    id: "snn-realty",
-    title: "SNN Realty",
-    href: "/project/snn-realty",
-    img: new URL("../assets/img/project/c21/project-thum-snn.png", import.meta.url).href,
-    subtitle: "A gold-and-navy brand, logo, business card and property website for a premium Bengaluru real estate advisory.",
-    year: "2026",
-    categories: ["Logo", "Branding", "UI/UX Design", "Website"],
-  },
-  {
-    id: "the-verde-cozy-co",
-    title: "The Verde Cozy Co",
-    href: "/project/the-verde-cozy-co",
-    img: new URL("../assets/img/project/c18/project-thum-vc.png", import.meta.url).href,
-    subtitle: "A calm, brand-led home décor store built around an easier way to discover and shop.",
-    year: "2026",
-    categories: ["UI/UX Design", "Website", "E-commerce", "Custom Development"],
-  },
-  {
-    id: "parvat",
-    title: "PARVAT",
-    href: "/project/parvat",
-    img: new URL("../assets/img/project/c25/project-thum-pv.png", import.meta.url).href,
-    subtitle: "A luxury farm-community website carried faithfully from Figma design to fluid, animated front-end.",
-    year: "2026",
-    categories: ["UI/UX Design", "Website", "Custom Development"],
-  },
-  {
-    id: "velourah",
-    title: "Velourah",
-    href: "/project/velourah",
-    img: new URL("../assets/img/project/c17/project-thum-vl.png", import.meta.url).href,
-    subtitle: "A luxury gifting experience connecting curated collections, WhatsApp orders and customer workflows.",
-    year: "2026",
-    categories: ["UI/UX Design", "Logo", "Website", "E-commerce", "Custom Development"],
-  },
-  {
-    id: "raksha-realty",
-    title: "Raksha Realty",
-    href: "/project/raksha-realty",
-    img: new URL("../assets/img/project/c12/project-thum-rr.png", import.meta.url).href,
-    subtitle: "Designing a modern real estate advisory brand identity and digital presence for Raksha Realty.",
-    year: "2026",
-    categories: ["Redesign", "Logo", "UI/UX Design", "Custom Development", "Branding", "Pitch Deck", "GA"],
-  },
-  {
-    id: "steadyasset",
-    title: "SteadyAsset",
-    href: "/project/steadyasset",
-    img: new URL("../assets/img/project/c4/project-thum-sa.png", import.meta.url).href,
-    subtitle: "Logo, Branding, UI/UX Design, Website, GMB, GA",
-    year: "2024",
-    categories: ["Branding", "Logo", "UI/UX Design", "Website", "GMB"],
-  },
-  {
-    id: "savedesk",
-    title: "SaveDesk",
-    href: "/project/savedesk",
-    img: new URL("../assets/img/project/c7/project-thum-sd.png", import.meta.url).href,
-    subtitle: "Designing a scalable customer support platform for modern enterprises.",
-    year: "2025",
-    categories: ["Product Design", "UI/UX Design", "SaaS Application", "Enterprise Dashboard"],
-  },
-  {
-    id: "microrelic",
-    title: "Microrelic Technologies",
-    href: "/project/microrelic",
-    img: new URL("../assets/img/project/c3/project-thum-mr.png", import.meta.url).href,
-    subtitle: "Transforming an IT consulting brand into a modern digital experience.",
-    year: "2023",
-    categories: ["Branding", "Website", "Redesign", "GA", "UI/UX Design"],
-  },
-  {
-    id: "al-shamil",
-    title: "Al-Shamil",
-    href: "/project/al-shamil-computers",
-    img: new URL("../assets/img/project/c5/project-thum-als.png", import.meta.url).href,
-    subtitle: "Empowering businesses with a modern digital presence for enterprise IT solutions.",
-    year: "2024",
-    categories: ["UI/UX Design", "Corporate Website", "Web Development", "Digital Strategy"],
-  },
-  {
-    id: "uae-links",
-    title: "UAE Links",
-    href: "/project/uae-links",
-    img: new URL("../assets/img/project/c1/project-thum-uaeLinks.png", import.meta.url).href,
-    subtitle: "One Portal. Every UAE Government Service.",
-    year: "2024",
-    categories: ["UI/UX Design", "Logo", "Website Design", "Web Development"],
-  },
-  {
-    id: "solved-cube",
-    title: "SolvedCube IT Solutions",
-    href: "/project/solved-cube-it-solutions",
-    img: new URL("../assets/img/project/c2/project-thum-sc.png", import.meta.url).href,
-    subtitle: "Elevating an IT consulting brand with a modern digital presence.",
-    year: "2024",
-    categories: ["Branding", "Logo", "UI/UX Design", "Website", "Web Development", "GMB"],
-  },
-  {
-    id: "visonverse",
-    title: "VisonVerse Technology",
-    href: "/project/visonverse",
-    img: new URL("../assets/img/project/c8/project-thum-vv.png", import.meta.url).href,
-    subtitle: "Building a memorable technology brand from identity to local search visibility.",
-    year: "2025",
-    categories: ["Logo Design", "Logo", "Brand Identity", "Website Design", "Google Business Profile", "Local SEO"],
-  },
-  {
-    id: "samsiddhi-designs",
-    title: "Samsiddhi Designs",
-    href: "/project/samsiddhi-designs",
-    img: new URL("../assets/img/project/c9/project-thum-sd.png", import.meta.url).href,
-    subtitle: "Logo, Branding, UI/UX Design, Website, GMB, GA",
-    year: "2025",
-    categories: ["Branding", "Logo", "UI/UX Design", "Website", "GMB"],
-  },
-  {
-    id: "alin-salon",
-    title: "Alin Salon",
-    href: "/project/alin-salon",
-    img: new URL("../assets/img/project/c13/project-thum-as.png", import.meta.url).href,
-    subtitle: "Designing a modern salon brand identity and digital presence for Alin Salon.",
-    year: "2026",
-    categories: ["Website Design", "Logo", "UI/UX Design", "Custom Development", "GMB"],
-  },
-]);
+const projects = ref(caseStudies.map((p) => ({ ...p })));
 
 // Several projects tag the same thing differently ("Website Design", "Logo Design"...).
 // Map them onto the filter names so every project shows up where people expect it.

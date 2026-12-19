@@ -3,6 +3,9 @@ import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
 import { scrollToY, scrollToSection } from "@/composables/smoothAnchor";
 import AuditWidget from "@/components/AuditWidget.vue";
 import ClientsWall from "@/components/ClientsWall.vue";
+import ProjectsWork from "@/components/ProjectsWork.vue";
+import ProjectsBackdrop from "@/components/ProjectsBackdrop.vue";
+import { caseStudies } from "@/data/caseStudies";
 import SiteCheck from "@/components/SiteCheck.vue";
 import heroBackground from "@/assets/img/banner-bg.svg";
 import founderPhoto from "@/assets/img/team/dinesh-founder.png";
@@ -42,36 +45,6 @@ onBeforeUnmount(() => {
   window.removeEventListener("load", queueScene);
   window.clearTimeout(sceneTimer);
 });
-
-const projects = [
-  {
-    name: "The Verde Cozy Co",
-    type: "E-commerce · Home décor",
-    summary: "A warm storefront that makes thoughtful home finds easier to discover.",
-    image: verdeScreen,
-    alt: "The Verde Cozy Co online store and home décor collection",
-    href: "/project/the-verde-cozy-co",
-    tone: "verde",
-  },
-  {
-    name: "Velourah",
-    type: "E-commerce · Luxury gifting",
-    summary: "Curated collections and a clear ordering journey for considered gifting.",
-    image: velourahScreen,
-    alt: "Velourah luxury gifting website and curated product collection",
-    href: "/project/velourah",
-    tone: "velourah",
-  },
-  {
-    name: "Raksha Realty",
-    type: "Brand · Real estate",
-    summary: "A confident digital presence designed to build trust before the first call.",
-    image: rakshaScreen,
-    alt: "Raksha Realty website for a modern real estate advisory",
-    href: "/project/raksha-realty",
-    tone: "raksha",
-  },
-];
 
 const services = [
   { icon: "website", short: "Build", title: "Website design & development", copy: "A clear, fast website shaped around your customers, business goals, and next step.", outcome: "Build trust and earn more enquiries", href: "/website-design", label: "Explore website design" },
@@ -255,18 +228,7 @@ const faqs = [
     </section>
 
     <section id="work" class="home-section home-work" aria-labelledby="work-title">
-      <div class="home-container">
-        <div class="home-section-heading home-work-heading">
-          <div><span class="home-eyebrow">Selected projects</span><h2 id="work-title">Work shaped around<br /><em>real business needs.</em></h2></div>
-          <a class="home-text-link" href="/projects">See all projects <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="home-project-grid">
-          <a v-for="project in projects" :key="project.name" class="home-project-card" :class="`home-project-${project.tone}`" :href="project.href">
-            <div class="home-project-image"><img :src="project.image" :alt="project.alt" loading="lazy" decoding="async" /><span class="home-project-open" aria-hidden="true">↗</span></div>
-            <div class="home-project-copy"><span>{{ project.type }}</span><h3>{{ project.name }}</h3><p>{{ project.summary }}</p><b>View project <span aria-hidden="true">↗</span></b></div>
-          </a>
-        </div>
-      </div>
+      <ProjectsWork :items="caseStudies" />
     </section>
 
     <SiteCheck />
@@ -322,7 +284,7 @@ const faqs = [
     </section>
 
     <section id="contact" class="home-final-cta" aria-labelledby="contact-title">
-      <div class="home-close-backdrop" aria-hidden="true"><img :src="verdeScreen" alt="" loading="lazy" /><span></span></div>
+      <ProjectsBackdrop :items="caseStudies" :fallback="verdeScreen" />
       <div class="home-container home-close-layout">
         <div class="home-close-copy">
           <span class="home-eyebrow">Personal attention · Direct with Dinesh</span>
@@ -507,6 +469,7 @@ html.am-home-scroll { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .home-services-audit a span { transition:transform .2s ease; }
 .home-services-audit a:hover span { transform:translate(3px,-2px); }
 .home-work { background:#11161c; }
+.home-work.home-section { padding:0; overflow:hidden; }
 .home-work-heading { align-items:end; }
 .home-work-heading .home-text-link { margin-bottom:.45rem; }
 .home-project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
