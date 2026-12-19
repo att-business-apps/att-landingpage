@@ -57,7 +57,7 @@ onBeforeUnmount(() => media?.revert());
 
 <style>
 /* art on top, text anchored below it, so the two never compete for space */
-div.amor-fsmenu-panel.amor-fsmenu-panel-right { justify-content: flex-end; gap: 1.75rem; min-height: 0; }
+div.amor-fsmenu-panel.amor-fsmenu-panel-right { justify-content: flex-end; gap: 1.75rem; min-height: auto; }
 @media (max-width: 900px), (max-height: 560px) {
   .amor-fsmenu-panel-right .ms { display: none; }
 }

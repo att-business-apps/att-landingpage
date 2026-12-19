@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
   <div>
     <section ref="root" class="vs" :class="{ 'vs--still': still }" aria-labelledby="vs-title">
       <header class="vs__head">
-        <h2 id="vs-title">Why should you <span>work with us</span>?</h2>
+        <h2 id="vs-title">Why <span>work with amortree</span>?</h2>
         <p>With a passion for innovation and a dedication to excellence, amortree is committed to delivering high-quality solutions that drive your business forward.</p>
       </header>
       <canvas v-if="!still" ref="canvas" class="vs__canvas" aria-hidden="true"></canvas>

@@ -30,37 +30,38 @@
   <section class="pv-section">
     <div class="pv-container">
 
-      <!-- Section header + filter -->
+      <!-- Section header -->
       <div class="pv-header" ref="sectionHeader">
-        <div class="pv-header-left">
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-3">
-            <span class="text-ly">Our Work</span>
-          </div>
-          <h2 class="pv-header-title">
-            Projects That <span class="text-ly">Shipped & Performed</span>
-          </h2>
-          <p class="pv-header-sub">
-            <!-- {{ filteredProjects.length }} project{{ filteredProjects.length !== 1 ? 's' : '' }} - -->
-            each one scoped, built, and measured against real business outcomes.
-          </p>
+        <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-3">
+          <span class="text-ly">Our Work</span>
         </div>
+        <h2 class="pv-header-title">
+          Projects That <span class="text-ly">Shipped &amp; Performed</span>
+        </h2>
+        <p class="pv-header-sub">each one scoped, built, and measured against real business outcomes.</p>
+      </div>
 
-        <!-- Filter pills -->
-        <div class="pv-filter" ref="filterBar">
+      <!-- Sticky filter bar -->
+      <div class="pv-bar-slot" ref="barSlot" :style="slotStyle">
+      <div class="pv-bar" :class="{ 'pv-bar--low': !headerHidden, 'pv-bar--fixed': barFixed }" :style="barStyle" ref="filterBar">
+        <div class="pv-filter" role="group" aria-label="Filter projects by type">
           <button
             v-for="cat in categories"
-            :key="cat"
+            :key="cat.name"
             type="button"
             class="pv-filter-btn"
-            :class="{ 'pv-filter-btn--active': activeCategory === cat }"
-            @click="setCategory(cat)"
-            @mouseenter="animateButton($event, 1.04)"
-            @mouseleave="animateButton($event, 1)"
-            ref="filterButtons"
+            :class="{ 'pv-filter-btn--active': activeCategory === cat.name }"
+            :aria-pressed="activeCategory === cat.name"
+            @click="setCategory(cat.name)"
           >
-            {{ cat }}
+            {{ cat.name }}<span class="pv-filter-count">{{ cat.count }}</span>
           </button>
         </div>
+        <p class="pv-count" role="status" aria-live="polite">
+          Showing <strong>{{ filteredProjects.length }}</strong> of {{ projects.length }} projects
+          <button v-if="activeCategory !== 'All'" type="button" class="pv-clear" @click="setCategory('All')">Clear filter</button>
+        </p>
+      </div>
       </div>
 
       <!-- Project gallery -->
@@ -70,6 +71,7 @@
       <div v-if="filteredProjects.length === 0" class="pv-empty">
         <span class="material-symbols-outlined pv-empty-icon">search_off</span>
         <p>No projects in this category yet.</p>
+        <button type="button" class="pv-clear pv-clear--solid" @click="setCategory('All')">Show all projects</button>
       </div>
 
     </div>
@@ -99,29 +101,55 @@
 import DotShape from "@/components/DotShape.vue";
 import ProjectsGallery from "@/components/ProjectsGallery.vue";
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from "vue";
+import { useRoute } from "vue-router";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const categories = ["All", "Logo", "Branding", "UI/UX Design", "Website", "GMB"];
-const activeCategory = ref("All");
+const route = useRoute();
 
-const heroTitle    = ref(null);
-const heroImage    = ref(null);
-const heroSvgPath  = ref(null);
+const heroTitle = ref(null);
 const sectionHeader = ref(null);
-const filterBar    = ref(null);
-const filterButtons = ref([]);
-const projectCards  = ref([]);
-const ctaBand       = ref(null);
+const filterBar = ref(null);
+const ctaBand = ref(null);
+const headerHidden = ref(false);
+const barSlot = ref(null);
+const barFixed = ref(false);
+const barStyle = ref({});
+const slotStyle = ref({});
 let gsapContext;
+let headerObserver;
+
+// The filter bar is pinned with JS (position: fixed) instead of CSS sticky. Sticky silently
+// stops working when any ancestor has overflow set; this works in every layout.
+const pinBar = () => {
+  const slot = barSlot.value, bar = filterBar.value;
+  if (!slot || !bar) return;
+  const narrow = window.innerWidth <= 768;
+  // sit a clear gap below the site header while it is showing, at the top edge when it hides
+  const nav = document.querySelector(".amor-mainmenu");
+  const navBottom = nav && !headerHidden.value ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+  const top = navBottom ? Math.round(navBottom + 14) : (narrow ? 8 : 16);
+  const s = slot.getBoundingClientRect();
+  const end = slot.closest(".pv-container").getBoundingClientRect().bottom;
+  const h = bar.offsetHeight;
+  if (s.top <= top && end > top + h + 24) {
+    barFixed.value = true;
+    slotStyle.value = { height: `${h}px` };
+    barStyle.value = { top: `${top}px`, left: `${s.left}px`, width: `${s.width}px` };
+  } else if (barFixed.value) {
+    barFixed.value = false;
+    barStyle.value = {};
+    slotStyle.value = {};
+  }
+};
 
 const projects = ref([
   {
     id: "snn-realty",
     title: "SNN Realty",
-    href: "project/snn-realty",
+    href: "/project/snn-realty",
     img: new URL("../assets/img/project/c21/project-thum-snn.png", import.meta.url).href,
     subtitle: "A gold-and-navy brand, logo, business card and property website for a premium Bengaluru real estate advisory.",
     year: "2026",
@@ -130,7 +158,7 @@ const projects = ref([
   {
     id: "the-verde-cozy-co",
     title: "The Verde Cozy Co",
-    href: "project/the-verde-cozy-co",
+    href: "/project/the-verde-cozy-co",
     img: new URL("../assets/img/project/c18/project-thum-vc.png", import.meta.url).href,
     subtitle: "A calm, brand-led home décor store built around an easier way to discover and shop.",
     year: "2026",
@@ -139,7 +167,7 @@ const projects = ref([
   {
     id: "parvat",
     title: "PARVAT",
-    href: "project/parvat",
+    href: "/project/parvat",
     img: new URL("../assets/img/project/c25/project-thum-pv.png", import.meta.url).href,
     subtitle: "A luxury farm-community website carried faithfully from Figma design to fluid, animated front-end.",
     year: "2026",
@@ -148,25 +176,25 @@ const projects = ref([
   {
     id: "velourah",
     title: "Velourah",
-    href: "project/velourah",
+    href: "/project/velourah",
     img: new URL("../assets/img/project/c17/project-thum-vl.png", import.meta.url).href,
     subtitle: "A luxury gifting experience connecting curated collections, WhatsApp orders and customer workflows.",
     year: "2026",
-    categories: ["UI/UX Design", "Website", "E-commerce", "Custom Development"],
+    categories: ["UI/UX Design", "Logo", "Website", "E-commerce", "Custom Development"],
   },
   {
     id: "raksha-realty",
     title: "Raksha Realty",
-    href: "project/raksha-realty",
+    href: "/project/raksha-realty",
     img: new URL("../assets/img/project/c12/project-thum-rr.png", import.meta.url).href,
     subtitle: "Designing a modern real estate advisory brand identity and digital presence for Raksha Realty.",
     year: "2026",
-    categories: ["Redesign", "UI/UX Design", "Custom Development", "Pitch Deck", "GA"],
+    categories: ["Redesign", "Logo", "UI/UX Design", "Custom Development", "Branding", "Pitch Deck", "GA"],
   },
   {
     id: "steadyasset",
     title: "SteadyAsset",
-    href: "project/steadyasset",
+    href: "/project/steadyasset",
     img: new URL("../assets/img/project/c4/project-thum-sa.png", import.meta.url).href,
     subtitle: "Logo, Branding, UI/UX Design, Website, GMB, GA",
     year: "2024",
@@ -175,7 +203,7 @@ const projects = ref([
   {
     id: "savedesk",
     title: "SaveDesk",
-    href: "project/savedesk",
+    href: "/project/savedesk",
     img: new URL("../assets/img/project/c7/project-thum-sd.png", import.meta.url).href,
     subtitle: "Designing a scalable customer support platform for modern enterprises.",
     year: "2025",
@@ -184,7 +212,7 @@ const projects = ref([
   {
     id: "microrelic",
     title: "Microrelic Technologies",
-    href: "project/microrelic",
+    href: "/project/microrelic",
     img: new URL("../assets/img/project/c3/project-thum-mr.png", import.meta.url).href,
     subtitle: "Transforming an IT consulting brand into a modern digital experience.",
     year: "2023",
@@ -193,7 +221,7 @@ const projects = ref([
   {
     id: "al-shamil",
     title: "Al-Shamil",
-    href: "project/al-shamil-computers",
+    href: "/project/al-shamil-computers",
     img: new URL("../assets/img/project/c5/project-thum-als.png", import.meta.url).href,
     subtitle: "Empowering businesses with a modern digital presence for enterprise IT solutions.",
     year: "2024",
@@ -202,16 +230,16 @@ const projects = ref([
   {
     id: "uae-links",
     title: "UAE Links",
-    href: "project/uae-links",
+    href: "/project/uae-links",
     img: new URL("../assets/img/project/c1/project-thum-uaeLinks.png", import.meta.url).href,
     subtitle: "One Portal. Every UAE Government Service.",
     year: "2024",
-    categories: ["UI/UX Design", "Website Design", "Web Development"],
+    categories: ["UI/UX Design", "Logo", "Website Design", "Web Development"],
   },
   {
     id: "solved-cube",
     title: "SolvedCube IT Solutions",
-    href: "project/solved-cube-it-solutions",
+    href: "/project/solved-cube-it-solutions",
     img: new URL("../assets/img/project/c2/project-thum-sc.png", import.meta.url).href,
     subtitle: "Elevating an IT consulting brand with a modern digital presence.",
     year: "2024",
@@ -220,16 +248,16 @@ const projects = ref([
   {
     id: "visonverse",
     title: "VisonVerse Technology",
-    href: "project/visonverse",
+    href: "/project/visonverse",
     img: new URL("../assets/img/project/c8/project-thum-vv.png", import.meta.url).href,
     subtitle: "Building a memorable technology brand from identity to local search visibility.",
     year: "2025",
-    categories: ["Logo Design", "Brand Identity", "Website Design", "Google Business Profile", "Local SEO"],
+    categories: ["Logo Design", "Logo", "Brand Identity", "Website Design", "Google Business Profile", "Local SEO"],
   },
   {
     id: "samsiddhi-designs",
     title: "Samsiddhi Designs",
-    href: "project/samsiddhi-designs",
+    href: "/project/samsiddhi-designs",
     img: new URL("../assets/img/project/c9/project-thum-sd.png", import.meta.url).href,
     subtitle: "Logo, Branding, UI/UX Design, Website, GMB, GA",
     year: "2025",
@@ -238,115 +266,97 @@ const projects = ref([
   {
     id: "alin-salon",
     title: "Alin Salon",
-    href: "project/alin-salon",
+    href: "/project/alin-salon",
     img: new URL("../assets/img/project/c13/project-thum-as.png", import.meta.url).href,
     subtitle: "Designing a modern salon brand identity and digital presence for Alin Salon.",
     year: "2026",
-    categories: ["Website Design", "UI/UX Design", "Custom Development", "GMB"],
+    categories: ["Website Design", "Logo", "UI/UX Design", "Custom Development", "GMB"],
   },
 ]);
 
-const filteredProjects = computed(() => {
-  if (activeCategory.value === "All") return projects.value;
-  return projects.value.filter((p) => p.categories.includes(activeCategory.value));
+// Several projects tag the same thing differently ("Website Design", "Logo Design"...).
+// Map them onto the filter names so every project shows up where people expect it.
+const ALIASES = {
+  "Website Design": "Website",
+  "Corporate Website": "Website",
+  "Logo Design": "Logo",
+  "Brand Identity": "Branding",
+  "Google Business Profile": "GMB",
+};
+const FILTERS = ["Logo", "Branding", "UI/UX Design", "Website", "E-commerce", "GMB"];
+const tagsOf = (p) => new Set(p.categories.map((c) => ALIASES[c] ?? c));
+
+// Only filters that have projects are shown, each with its count.
+const categories = computed(() => [
+  { name: "All", count: projects.value.length },
+  ...FILTERS.map((name) => ({ name, count: projects.value.filter((p) => tagsOf(p).has(name)).length })).filter((c) => c.count),
+]);
+
+// The chosen filter lives in the URL (?type=Website) so refresh, back and shared links keep it.
+const valid = (v) => categories.value.some((c) => c.name === v);
+const activeCategory = ref(valid(route.query.type) ? route.query.type : "All");
+
+const filteredProjects = computed(() =>
+  activeCategory.value === "All" ? projects.value : projects.value.filter((p) => tagsOf(p).has(activeCategory.value))
+);
+
+const setCategory = (name) => {
+  if (name === activeCategory.value) return;
+  activeCategory.value = name;
+  // replaceState, not router.replace: the router would scroll the page back to the top
+  const url = new URL(window.location.href);
+  if (name === "All") url.searchParams.delete("type");
+  else url.searchParams.set("type", name);
+  window.history.replaceState(window.history.state, "", url);
+};
+
+// after filtering, make sure the first result is on screen instead of leaving the user mid-page
+watch(activeCategory, async () => {
+  await nextTick();
+  ScrollTrigger.refresh();
+  const bar = filterBar.value;
+  if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start", behavior: "smooth" });
 });
-
-const animateButton = (event, scale = 1.04) => {
-  gsap.to(event.currentTarget, { scale, duration: 0.25, ease: "power2.out", overwrite: true });
-};
-
-const setCategory = (cat) => {
-  activeCategory.value = cat;
-};
-
-const createScrollAnimations = () => {
-  const cards = projectCards.value.filter(Boolean);
-  cards.forEach((card) => {
-    const img    = card.querySelector(".pv-card-img");
-    const float  = card.querySelector(".pv-card-float");
-    const content = card.querySelector(".pv-card-content");
-    const glow   = card.querySelector(".pv-card-glow");
-
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: card, start: "top 88%", once: true },
-    });
-
-    tl.from(card, { y: 70, autoAlpha: 0, duration: 0.9, ease: "power3.out" })
-      .from(img,    { scale: 1.06, autoAlpha: 0, duration: 1, ease: "power3.out" }, "-=0.75")
-      .from(float,  { y: 20, autoAlpha: 0, duration: 0.85, ease: "power2.out" }, "-=0.75")
-      .from(content,{ y: 16, autoAlpha: 0, duration: 0.8, ease: "power2.out" }, "-=0.7");
-
-    // parallax
-    // gsap.to(img, {
-    //   yPercent: 10,
-    //   ease: "none",
-    //   scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 0.6 },
-    // });
-
-    // float bob
-    if (float) {
-      gsap.to(float, { y: -7, repeat: -1, yoyo: true, duration: 3.2, ease: "sine.inOut", delay: 1.5 });
-    }
-
-    // glow hover
-    if (glow && !card.dataset.gsapHover) {
-      card.dataset.gsapHover = "true";
-      card.addEventListener("mouseenter", () => gsap.to(glow, { opacity: 1, duration: 0.4, ease: "power2.out" }));
-      card.addEventListener("mouseleave", () => gsap.to(glow, { opacity: 0.7, duration: 0.55, ease: "power2.out" }));
-    }
-  });
-};
 
 const animatePage = async () => {
   await nextTick();
   gsapContext?.revert();
   gsapContext = gsap.context(() => {
-    const heroH  = heroTitle.value?.querySelector("h1");
-    const heroP  = heroTitle.value?.querySelector("p");
-    const btns   = filterButtons.value.filter(Boolean);
-
+    const heroH = heroTitle.value?.querySelector("h1");
+    const heroP = heroTitle.value?.querySelector("p");
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-    if (heroH)        tl.from(heroH, { y: 24, duration: 1 });
-    if (heroP)        tl.from(heroP, { y: 16, duration: 0.9 }, "-=0.75");
-    if (heroImage.value) tl.from(heroImage.value, { x: 60, y: 20, rotation: 3, duration: 1.1 }, "-=0.85");
+    if (heroH) tl.from(heroH, { y: 24, duration: 1 });
+    if (heroP) tl.from(heroP, { y: 16, duration: 0.9 }, "-=0.75");
     if (sectionHeader.value) tl.from(sectionHeader.value, { y: 24, duration: 0.85 }, "-=0.7");
-    if (btns.length)  tl.from(btns, { y: 18, stagger: 0.07, duration: 0.75 }, "-=0.75");
-
-    if (heroSvgPath.value) {
-      gsap.fromTo(heroSvgPath.value,
-        { strokeDasharray: 480, strokeDashoffset: 480 },
-        { strokeDashoffset: 0, duration: 1.8, ease: "power1.out" }
-      );
-    }
-
-    if (heroImage.value) {
-      gsap.to(heroImage.value, {
-        y: -18, ease: "none",
-        scrollTrigger: { trigger: heroImage.value, start: "top bottom", end: "bottom top", scrub: 0.7 },
-      });
-    }
-
     if (ctaBand.value) {
       gsap.from(ctaBand.value, {
-        y: 40, autoAlpha: 0, duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: ctaBand.value, start: "top 82%", once: true },
+        y: 40, duration: 0.9, ease: "power3.out",
+        scrollTrigger: { trigger: ctaBand.value, start: "top 85%", once: true },
       });
     }
-
-    createScrollAnimations();
   });
 };
 
-onMounted(() => animatePage());
-
-watch(activeCategory, async () => {
-  await nextTick();
+onMounted(() => {
   animatePage();
-  ScrollTrigger.refresh();
+  window.addEventListener("scroll", pinBar, { passive: true });
+  window.addEventListener("resize", pinBar, { passive: true });
+  // the site header hides while scrolling down; the sticky filter bar follows it up
+  const nav = document.querySelector(".amor-mainmenu");
+  if (nav) {
+    const sync = () => { headerHidden.value = nav.classList.contains("is-hidden"); pinBar(); };
+    headerObserver = new MutationObserver(sync);
+    headerObserver.observe(nav, { attributes: true, attributeFilter: ["class"] });
+    sync();
+  }
 });
 
-onBeforeUnmount(() => gsapContext?.revert());
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", pinBar);
+  window.removeEventListener("resize", pinBar);
+  gsapContext?.revert();
+  headerObserver?.disconnect();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -381,22 +391,7 @@ onBeforeUnmount(() => gsapContext?.revert());
 
 // ─── Section header ───────────────────────────────────────────────────
 .pv-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 3.5rem;
-  flex-wrap: wrap;
-
-  @media (max-width: 900px) {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-.pv-header-left {
-  flex: 1;
-  min-width: 280px;
+  margin-bottom: 2rem;
 }
 
 .pv-header-title {
@@ -413,26 +408,53 @@ onBeforeUnmount(() => gsapContext?.revert());
   margin: 0;
 }
 
-// ─── Filter pill bar ──────────────────────────────────────────────────
-.pv-filter {
+// ─── Sticky filter bar ────────────────────────────────────────────────
+.pv-bar-slot { margin: 0 0 2.5rem; }
+
+.pv-bar {
+  position: relative;
+  z-index: 20;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  background: #fff;
+  margin: 0;
+  padding: 0.5rem;
   border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 999px;
-  padding: 0.4rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+  backdrop-filter: blur(12px);
+
+  &--fixed {
+    position: fixed;
+    transition: top 0.3s ease;
+  }
 
   @media (max-width: 768px) {
-    border-radius: 16px;
+    border-radius: 18px;
+  }
+}
+
+.pv-filter {
+  display: flex;
+  gap: 0.4rem;
+  min-width: 0;
+
+  @media (max-width: 768px) {
     width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
   }
 }
 
 .pv-filter-btn {
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 1.2rem;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
@@ -445,16 +467,18 @@ onBeforeUnmount(() => gsapContext?.revert());
   white-space: nowrap;
 
   &:hover {
-    background: rgba(15, 23, 42, 0.05);
+    background: rgba(15, 23, 42, 0.06);
     color: #0f172a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--logo-green);
+    outline-offset: 2px;
   }
 
   &--active {
     background: #0f172a;
     color: var(--logo-green);
-    visibility: visible !important;
-    opacity: 1 !important;
-    transform: translate(0px, 0px) !important;
 
     &:hover {
       background: #0f172a;
@@ -463,223 +487,44 @@ onBeforeUnmount(() => gsapContext?.revert());
   }
 }
 
-// ─── Project grid ─────────────────────────────────────────────────────
-.pv-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+.pv-filter-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.6;
 }
 
-// ─── Project card ─────────────────────────────────────────────────────
-.pv-card {
-  position: relative;
-  display: block;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 32px 80px rgba(8, 14, 30, 0.2);
-  cursor: pointer;
-  text-decoration: none;
-  transition: box-shadow 0.4s ease, transform 0.4s ease;
+.pv-count {
+  margin: 0 0.9rem 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+  white-space: nowrap;
 
-  &:hover {
-    box-shadow: 0 40px 100px rgba(8, 14, 30, 0.28);
-    transform: translateY(-4px);
-  }
-}
-
-// ─── Image wrap ───────────────────────────────────────────────────────
-.pv-card-img-wrap {
-  position: relative;
-  width: 100%;
-  height: clamp(320px, 62vh, 680px);
-  overflow: hidden;
-
-  @media (max-width: 575px) {
-    height: 250px;
-  }
-}
-
-.pv-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: saturate(1.05) contrast(1.02);
-  will-change: transform;
-  transition: transform 0.6s ease;
-
-  .pv-card:hover & {
-    transform: scale(1.025);
-  }
-}
-
-// dark vignette over image
-.pv-card-img-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(4,9,20,0.04) 0%, rgba(4,9,20,0.35) 100%),
-    linear-gradient(90deg,  rgba(4,9,20,0.18) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-// ─── Glow overlay ─────────────────────────────────────────────────────
-.pv-card-glow {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.7;
-  mix-blend-mode: soft-light;
-  filter: blur(1.5px);
-  background:
-    radial-gradient(circle at 16% 22%, rgba(92, 176, 77, 0.18), transparent 28%),
-    radial-gradient(circle at 78% 60%, rgba(86, 189, 255, 0.14), transparent 26%);
-}
-
-// ─── Number badge ─────────────────────────────────────────────────────
-.pv-card-num {
-  position: absolute;
-  top: 1.5rem;
-  left: 1.75rem;
-  z-index: 6;
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.5);
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(255,255,255,0.12);
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  backdrop-filter: blur(10px);
-}
-
-// ─── Float info card (top-right) ─────────────────────────────────────
-.pv-card-float {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.75rem;
-  z-index: 6;
-  width: min(36%, 320px);
-  min-height: 0;
+  strong { color: #0f172a; }
 
   @media (max-width: 768px) {
-    display: none;
+    margin: 0 0.5rem 0.25rem;
   }
 }
 
-// ─── Glass content overlay (bottom-left) ─────────────────────────────
-.pv-card-content {
-  position: absolute;
-  left: 1.75rem;
-  bottom: 1.75rem;
-  z-index: 6;
-  width: min(56%, 660px);
-  max-width: calc(100% - 3.5rem);
-  padding: 1.5rem 1.75rem;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(10, 17, 34, 0.9), rgba(7, 12, 24, 0.82));
-  border: 1px solid rgba(255,255,255,0.13);
-  box-shadow: 0 20px 60px rgba(2,8,23,0.32);
-  backdrop-filter: blur(18px);
-
-  @media (max-width: 991px) {
-    position: static;
-    width: 100%;
-    max-width: 100%;
-    border-radius: 0 0 18px 18px;
-    background: #0b1222;
-    backdrop-filter: none;
-    border: none;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-}
-
-.pv-card-top {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.pv-card-label {
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--logo-green);
-  background: rgba(92, 176, 77, 0.12);
-  border: 1px solid rgba(92, 176, 77, 0.22);
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-}
-
-.pv-card-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 0.85rem;
-}
-
-.pv-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.28rem 0.65rem;
-  border-radius: 7px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.16);
-  color: #fff;
-  font-size: 0.72rem;
+.pv-clear {
+  margin-left: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0f172a;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  backdrop-filter: blur(8px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 
-  &::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--logo-green);
-    margin-right: 0.4rem;
-    flex-shrink: 0;
-  }
-}
-
-.pv-card-title {
-  font-size: clamp(1.8rem, 2.8vw, 2.7rem);
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.6rem;
-}
-
-.pv-card-desc {
-  font-size: 0.85rem;
-  color: rgba(220,228,255,0.8);
-  line-height: 1.65;
-  margin-bottom: 1rem;
-  max-width: 86%;
-}
-
-.pv-meta-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.1);
-  color: rgba(220,228,255,0.75);
-  font-size: 0.78rem;
-
-  .material-symbols-outlined {
-    font-size: 0.95rem;
+  &--solid {
+    margin: 1.25rem 0 0;
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #fff;
+    text-decoration: none;
   }
 }
 
@@ -734,12 +579,4 @@ onBeforeUnmount(() => gsapContext?.revert());
   position: relative;
 }
 
-.hero-svg-animation {
-  position: absolute;
-  left: 0;
-  bottom: -10px;
-  width: 100%;
-  height: 120px;
-  pointer-events: none;
-}
 </style>

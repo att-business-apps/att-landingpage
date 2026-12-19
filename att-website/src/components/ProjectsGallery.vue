@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
 .pg-canvas.is-live { visibility: visible; }
 .pg-cursor { position: fixed; top: 0; left: 0; z-index: 3; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #eaa805; color: #111; font-weight: 700; pointer-events: none; transform: scale(0); }
 @media (max-width: 800px) {
-  .pg { gap: 3rem; }
+  .pg { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .pg-card:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
 }
 </style>

@@ -257,11 +257,10 @@ onBeforeUnmount(() => {
           </ul>
           <div class="section-heading heading-left">
             <h1 class="title h2 mb-3">
-              Independent Digital Services - <span class="text-lr">Built Around Your Goals</span>
+              Independent Digital Studio - <span class="text-lr">Built Around Your Goals</span>
             </h1>
             <p>
-              amortree is Dinesh's Bengaluru-based freelance digital services business, working with founders and
-              operators who need a website that performs, not just exists.
+              amortree is an independent digital studio founded by Dinesh in Bengaluru. I work with startups, entrepreneurs and growing businesses to create thoughtful websites, digital experiences and solutions that support their business goals.
             </p>
           </div>
         </div>
@@ -295,12 +294,13 @@ onBeforeUnmount(() => {
           </h2>
           <div class="att-story-copy">
             <p>
-              I'm Dinesh, an independent digital consultant, designer and developer. Through
-              <strong>amortree</strong>, I help businesses turn ideas into effective digital experiences.
+              I'm Dinesh, the independent digital consultant behind <strong>amortree</strong>.
             </p>
             <p>
-              I work directly with clients, bringing design, custom website development, UI/UX,
-              SEO and digital strategy together from the first idea to the final launch.
+              I bring together design, development and digital strategy to help businesses build a stronger online presence. Every project receives direct attention, thoughtful execution and solutions shaped around real business needs.
+            </p>
+            <p>
+              You work directly with me, from the first conversation to the final delivery.
             </p>
           </div>
 

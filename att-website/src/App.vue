@@ -217,4 +217,11 @@ watch(isLoading, (loading) => {
     transform: rotate(360deg);
   }
 }
+
+
+@media(max-width:767px) {
+  .chat-widget-launcher {
+    bottom: 110px;
+  }
+}
 </style>

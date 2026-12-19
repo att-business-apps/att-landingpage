@@ -395,7 +395,7 @@ html.am-home-scroll { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   .home-hero-quote { max-width:none; }
 }
 .home-eyebrow { display:inline-flex; align-items:center; gap:.6rem; color:#e8c756; font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
-.home-button { display:inline-flex; min-height:3.2rem; align-items:center; justify-content:center; gap:.75rem; padding:.85rem 1.15rem; border:1px solid transparent; border-radius:999px; font-size:.83rem; font-weight:800; text-align:center; text-decoration:none; transition:transform .2s ease,background .2s ease,border-color .2s ease; }
+.home-button { display:inline-flex; align-items:center; justify-content:center; gap:.75rem; padding:.85rem 1.15rem; border:1px solid transparent; border-radius:999px; font-size:.83rem; font-weight:800; text-align:center; text-decoration:none; transition:transform .2s ease,background .2s ease,border-color .2s ease; }
 .home-button:hover { transform:translateY(-2px); }
 .home-button-primary { color:#111318; background:var(--home-gold); box-shadow:0 12px 32px rgba(255,211,77,.13); }
 .home-button-primary:hover { color:#111318; background:#ffe071; }

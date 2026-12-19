@@ -255,16 +255,18 @@ onBeforeUnmount(() => {
 
 .breadcrumb-banner .banner-thumbnail:has(.dot-shape) > div { width: 100%; }
 
-/* One compact hero size for every page (Projects, Services, service pages, About, Contact...):
-   not a full-screen band, whatever the viewport height or headline length. */
+/* One hero size for every page (Projects, Services, service pages, About, Contact...):
+   a fixed 72% of the screen, so the next section always peeks in. */
 @media (min-width: 992px) {
-  .breadcrumb-banner { padding: clamp(9.5rem, 21vh, 12.5rem) 0 clamp(2.5rem, 5vh, 3.5rem) !important; }
+  .breadcrumb-banner:not(.single-breadcrumb) {
+    min-height: 72svh;
+    padding: clamp(9.5rem, 27vh, 15rem) 0 clamp(2.5rem, 5vh, 3.5rem) !important;
+  }
   .breadcrumb-banner .breadcrumb ul { margin-bottom: 1.6rem; }
   .breadcrumb-banner .section-heading .title { width: 58%; margin-bottom: 1rem !important; font-size: clamp(2.1rem, 3.3vw, 3.3rem); line-height: 1.14; }
   .breadcrumb-banner .section-heading p { width: 46%; margin-bottom: 0; }
 }
 @media (max-width: 991px) {
-  .breadcrumb-banner { padding: 9rem 0 1rem !important; }
+  .breadcrumb-banner:not(.single-breadcrumb) { min-height: 0; padding: 9rem 0 1rem !important; }
 }
-
 </style>
