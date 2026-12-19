@@ -34,7 +34,7 @@ const testimonials = [
     quote: "They did an excellent job on our website. They were highly understanding of our needs, thoughtful in their design approach, and very practical in aligning their ideas with our vision.",
     author: "Ganesh Moorthy",
     role: "Founder, Raksha Realty",
-    logo: new URL("../assets/img/project/c12/icon-rr.svg", import.meta.url).href,
+    logo: new URL("../assets/img/project/c12/rr-logo-icon.svg", import.meta.url).href,
     stars: 4,
     tag: "Redesign & Pitch Deck",
   },

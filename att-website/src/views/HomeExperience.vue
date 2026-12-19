@@ -12,7 +12,7 @@ import solvedCubeLogo from "@/assets/img/project/c2/scit-logo.png";
 import microrelicLogo from "@/assets/img/clients-logo/microrelic.svg";
 import sprLogo from "@/assets/img/project/c6/spr-logo.svg";
 import saveDeskLogo from "@/assets/img/project/c7/logo-sd.png";
-import samsiddhiLogo from "@/assets/img/project/c9/icon-sd.svg";
+import samsiddhiLogo from "@/assets/img/project/c9/sd-logo.png";
 import rakshaLogo from "@/assets/img/project/c12/rr-logo-Horizontal.svg";
 import alShamilLogo from "@/assets/img/project/c5/alshamil-logo-user.svg";
 import alinSalonLogo from "@/assets/img/clients-logo/alinsalon.png";
@@ -110,7 +110,7 @@ const reviews = [
     quote: "They were highly understanding of our needs, thoughtful in their design approach, and very practical in aligning their ideas with our vision.",
     author: "Ganesh Moorthy",
     role: "Founder, Raksha Realty",
-    logo: new URL("../assets/img/project/c12/icon-rr.svg", import.meta.url).href,
+    logo: new URL("../assets/img/project/c12/rr-logo-icon.svg", import.meta.url).href,
   },
   {
     quote: "They did an excellent job on our website. The site looks exactly how we envisioned it and performs better than we hoped.",
