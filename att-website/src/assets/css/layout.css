@@ -27,8 +27,8 @@ html, body { overflow-x: clip; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 72vh;
+  min-height: 72svh;
   padding: 7rem 0 3rem !important;
 }
 @media (min-width: 992px) {
