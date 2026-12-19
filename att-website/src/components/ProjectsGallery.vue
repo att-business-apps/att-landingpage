@@ -192,6 +192,8 @@ onBeforeUnmount(() => {
   if (renderer) clear();
   geometry?.dispose();
   renderer?.dispose();
+  renderer?.forceContextLoss();
+  renderer = null;
 });
 </script>
 

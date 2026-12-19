@@ -179,6 +179,8 @@ onBeforeUnmount(() => {
   points?.geometry.dispose();
   points?.material.dispose();
   renderer?.dispose();
+  renderer?.forceContextLoss();
+  renderer = null;
 });
 </script>
 

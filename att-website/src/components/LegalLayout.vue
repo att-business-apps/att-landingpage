@@ -1,4 +1,5 @@
 <script setup>
+import { scrollToSection, scrollToY, isAnchorScrolling } from "@/composables/smoothAnchor";
 /**
  * Shared shell for long-form legal pages (Terms, Privacy).
  *
@@ -44,7 +45,7 @@ function collectSections() {
 }
 
 function updateSpy() {
-  if (!sections.length) return;
+  if (!sections.length || isAnchorScrolling) return; // the click already chose the section
   const line = window.innerHeight * 0.28; // "current" = the last section whose top has passed this line
   let current = sections[0].id;
   for (const section of sections) {
@@ -77,8 +78,10 @@ let blockedFrames = 0;
 
 /** The site header hides while scrolling down, so the menu can sit higher then. */
 function stickyTop() {
-  const headerHidden = !!document.querySelector(".amor-mainmenu.is-hidden");
-  return headerHidden ? 24 : 104;
+  const nav = document.querySelector(".amor-mainmenu");
+  if (!nav || nav.classList.contains("is-hidden")) return 24;
+  // clear gap below the real header height (it varies with logo size and screen)
+  return Math.round(Math.max(0, nav.getBoundingClientRect().bottom) + 16);
 }
 
 function clearManual(nav) {
@@ -118,7 +121,7 @@ function update() {
     // Once the layout has scrolled well past the menu, native sticky must be holding it near `top`.
     // If it keeps travelling with the page for several frames, sticky is blocked by an ancestor.
     const scrolledPast = layoutRect.top < top - 80 && layoutRect.bottom > top + navHeight + 80;
-    if (scrolledPast && Math.abs(nav.getBoundingClientRect().top - top) > 8) blockedFrames += 1;
+    if (scrolledPast && Math.abs(nav.getBoundingClientRect().top - (parseFloat(getComputedStyle(nav).top) || top)) > 8) blockedFrames += 1;
     else blockedFrames = 0;
     if (blockedFrames >= 3) manual = true;
     else return;
@@ -144,7 +147,12 @@ function onScroll() {
 }
 
 function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  scrollToY(0);
+}
+
+function goTo(id) {
+  activeId.value = id;
+  scrollToSection(id, { onDone: updateSpy });
 }
 
 onMounted(async () => {
@@ -204,13 +212,13 @@ watch(activeId, () => nextTick(revealActive));
             class="att-legal-toc-item"
             :class="{ 'is-active': activeId === item.id }"
             :aria-current="activeId === item.id ? 'location' : undefined"
-            @click="activeId = item.id"
+            @click.prevent="goTo(item.id)"
           >
             <span class="att-legal-toc-num" aria-hidden="true">{{ String(i + 1).padStart(2, "0") }}</span>
             <span>{{ item.label }}</span>
           </a>
           <button type="button" class="att-legal-toc-top" @click="scrollToTop">
-            Back to top <span aria-hidden="true">↑</span>
+            Back to top <span aria-hidden="true" class="att-ico-wrap"><svg class="att-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
           </button>
         </nav>
 
@@ -223,7 +231,7 @@ watch(activeId, () => nextTick(revealActive));
               <strong>{{ related.label }}</strong>
               <em>{{ related.text }}</em>
             </span>
-            <i aria-hidden="true">→</i>
+            <i aria-hidden="true"><svg class="att-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
           </router-link>
         </article>
       </div>
@@ -232,7 +240,7 @@ watch(activeId, () => nextTick(revealActive));
     <!-- Closing strip -->
     <div class="att-legal-cta">
       <p>{{ ctaTitle }}</p>
-      <a href="mailto:hi@amortree.com" class="att-legal-cta-btn">Email us directly <span aria-hidden="true">↗</span></a>
+      <a href="mailto:hi@amortree.com" class="att-legal-cta-btn">Email us directly <span aria-hidden="true" class="att-ico-wrap"><svg class="att-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
     </div>
   </main>
 </template>
@@ -367,6 +375,7 @@ watch(activeId, () => nextTick(revealActive));
   --legal-top: 104px;
   position: sticky;
   top: var(--legal-top);
+  transition: top 0.25s ease; /* follows the header smoothly when it hides/shows */
   grid-column: 1;
   grid-row: 1;
   align-self: start;
@@ -567,6 +576,7 @@ watch(activeId, () => nextTick(revealActive));
 .att-legal-related small { color: #64748b; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
 .att-legal-related strong { color: #0b0f14; font-size: 1.15rem; font-weight: 650; }
 .att-legal-related em { color: #64748b; font-size: 0.9rem; font-style: normal; }
+.att-ico { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
 .att-legal-related i {
   display: grid;
   width: 2.6rem;

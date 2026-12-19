@@ -68,9 +68,12 @@ const fragmentShader = `
   }`;
 
 function measure() {
+  let last = -1;
   stops = SECTIONS.map((s) => {
     const el = document.querySelector(s.el);
-    return el ? el.getBoundingClientRect().top + window.scrollY + el.offsetHeight / 2 : 0;
+    // a section that is not in the page yet must not break the order of the others
+    last = el ? Math.max(el.getBoundingClientRect().top + window.scrollY + el.offsetHeight / 2, last + 1) : last + 1;
+    return last;
   });
 }
 
@@ -130,11 +133,13 @@ function render(now = 0) {
 }
 
 function loop(now) {
+  if (!renderer) return;
   render(now);
   frame = requestAnimationFrame(loop);
 }
 
 function resize() {
+  if (!renderer || !points) return;
   const w = window.innerWidth, h = window.innerHeight;
   mobile = w <= 720;
   renderer.setSize(w, h, false);
@@ -150,6 +155,9 @@ const onMove = (e) => {
   if (e.pointerType !== "touch") mouse.set((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2);
 };
 const onScroll = () => reduced && render();
+// the browser may drop the GL context (background tab, too many contexts): keep it restorable
+const onLost = (e) => { e.preventDefault(); cancelAnimationFrame(frame); frame = 0; };
+const onRestored = () => { resize(); if (!reduced && !frame) frame = requestAnimationFrame(loop); else if (reduced) render(); };
 
 onMounted(() => {
   try {
@@ -194,7 +202,13 @@ onMounted(() => {
   logo.src = logoUrl;
 
   observer = new ResizeObserver(resize); // also catches page height changes
-  observer.observe(document.querySelector(".home-page"));
+  const homePage = document.querySelector(".home-page");
+  if (homePage) observer.observe(homePage);
+  observer.observe(document.body);
+  canvas.value.addEventListener("webglcontextlost", onLost);
+  canvas.value.addEventListener("webglcontextrestored", onRestored);
+  window.addEventListener("load", resize);
+  document.fonts?.ready.then(() => renderer && resize());
   window.addEventListener("resize", resize, { passive: true });
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -205,6 +219,9 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cancelAnimationFrame(frame);
   observer?.disconnect();
+  canvas.value?.removeEventListener("webglcontextlost", onLost);
+  canvas.value?.removeEventListener("webglcontextrestored", onRestored);
+  window.removeEventListener("load", resize);
   window.removeEventListener("resize", resize);
   window.removeEventListener("pointermove", onMove);
   window.removeEventListener("scroll", onScroll);

@@ -62,14 +62,24 @@ function material(vertexShader) {
   });
 }
 
-// point on a rectangle outline, u in [0, 1)
-function onOutline(u, w, h) {
-  let d = (((u % 1) + 1) % 1) * 2 * (w + h);
-  if (d < w) return [d - w / 2, h / 2];
-  if ((d -= w) < h) return [w / 2, h / 2 - d];
-  if ((d -= h) < w) return [w / 2 - d, -h / 2];
-  return [-w / 2, -h / 2 + (d - w)];
+// point on a rounded-rectangle outline (corner radius r, like the tile's border-radius), u in [0, 1)
+function onOutline(u, w, h, r = 0) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  const sx = w - 2 * r, sy = h - 2 * r, arc = (Math.PI * r) / 2;
+  let d = (((u % 1) + 1) % 1) * (2 * sx + 2 * sy + 4 * arc);
+  const corner = (cx, cy, a0, dd) => { const a = a0 - dd / (r || 1); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+  if (d < sx) return [-sx / 2 + d, h / 2];                                  // top edge, left to right
+  d -= sx; if (d < arc) return corner(sx / 2, sy / 2, Math.PI / 2, d);      // top-right corner
+  d -= arc; if (d < sy) return [w / 2, sy / 2 - d];                         // right edge, downward
+  d -= sy; if (d < arc) return corner(sx / 2, -sy / 2, 0, d);               // bottom-right corner
+  d -= arc; if (d < sx) return [sx / 2 - d, -h / 2];                        // bottom edge, right to left
+  d -= sx; if (d < arc) return corner(-sx / 2, -sy / 2, -Math.PI / 2, d);   // bottom-left corner
+  d -= arc; if (d < sy) return [-w / 2, -sy / 2 + d];                       // left edge, upward
+  d -= sy; return corner(-sx / 2, sy / 2, Math.PI, d);                      // top-left corner
 }
+
+// the tile's real corner radius in px, so the particles follow the rounded shape
+const radiusOf = (item) => parseFloat(getComputedStyle(item.querySelector(".cw__tile") || item).borderTopLeftRadius) || 0;
 
 function clearScene() {
   scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
@@ -94,7 +104,7 @@ function build() {
     const cx = tile.offsetLeft + tile.offsetWidth / 2 - w / 2;
     const cy = h / 2 - (tile.offsetTop + tile.offsetHeight / 2);
     for (let n = 0; n < PER_TILE; n++) {
-      const [x, y] = onOutline(n / PER_TILE, tile.offsetWidth, tile.offsetHeight);
+      const [x, y] = onOutline(n / PER_TILE, tile.offsetWidth, tile.offsetHeight, radiusOf(tile));
       to.push(cx + x, cy + y, 0);
       from.push((Math.random() - 0.5) * w * 1.4, (Math.random() - 0.5) * h * 1.4, -Math.random() * 900);
       delay.push(i * STAGGER + Math.random() * 0.2);
@@ -144,8 +154,9 @@ function draw(now) {
       const cx = t.offsetLeft + t.offsetWidth / 2 - root.value.clientWidth / 2;
       const cy = root.value.clientHeight / 2 - (t.offsetTop + t.offsetHeight / 2) + 5;
       const pos = halo.geometry.attributes.position;
+      const rad = radiusOf(t) + 4; // read once per frame, not per particle
       for (let i = 0; i < pos.count; i++) {
-        const [x, y] = onOutline(time * 0.45 - i * 0.004, t.offsetWidth + 8, t.offsetHeight + 8);
+        const [x, y] = onOutline(time * 0.45 - i * 0.004, t.offsetWidth + 8, t.offsetHeight + 8, rad);
         pos.setXYZ(i, cx + x, cy + y, 0);
       }
       pos.needsUpdate = true;

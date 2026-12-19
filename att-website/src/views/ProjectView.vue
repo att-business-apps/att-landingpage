@@ -123,14 +123,18 @@ let headerObserver;
 
 // The filter bar is pinned with JS (position: fixed) instead of CSS sticky. Sticky silently
 // stops working when any ancestor has overflow set; this works in every layout.
+const pinTop = () => {
+  const narrow = window.innerWidth <= 768;
+  // a clear gap below the site header while it is showing, the top edge when it hides
+  const nav = document.querySelector(".amor-mainmenu");
+  const navBottom = nav && !headerHidden.value ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+  return navBottom ? Math.round(navBottom + 14) : (narrow ? 8 : 16);
+};
 const pinBar = () => {
   const slot = barSlot.value, bar = filterBar.value;
   if (!slot || !bar) return;
   const narrow = window.innerWidth <= 768;
-  // sit a clear gap below the site header while it is showing, at the top edge when it hides
-  const nav = document.querySelector(".amor-mainmenu");
-  const navBottom = nav && !headerHidden.value ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
-  const top = navBottom ? Math.round(navBottom + 14) : (narrow ? 8 : 16);
+  const top = pinTop();
   const s = slot.getBoundingClientRect();
   const end = slot.closest(".pv-container").getBoundingClientRect().bottom;
   const h = bar.offsetHeight;
@@ -310,12 +314,38 @@ const setCategory = (name) => {
   window.history.replaceState(window.history.state, "", url);
 };
 
-// after filtering, make sure the first result is on screen instead of leaving the user mid-page
+// After a filter click, snap back to the start of the results. The list usually gets shorter,
+// so without this the browser leaves you far down the page (often at the footer).
+let snapRun = 0;
 watch(activeCategory, async () => {
+  const run = ++snapRun;
   await nextTick();
+  await new Promise((r) => requestAnimationFrame(r));
+  const slot = barSlot.value;
+  if (!slot || run !== snapRun) return;
+  // where the bar would sit unpinned, with the results directly below it
+  const target = () => Math.max(0, slot.getBoundingClientRect().top + window.scrollY - pinTop());
+  const goal = target();
+  if (window.scrollY <= goal) { ScrollTrigger.refresh(); return; }
+  window.scrollTo({ top: goal, behavior: "instant" });
+  // Layout keeps changing for a moment (images load, ScrollTrigger refreshes and can restore the
+  // old scroll position), so hold the snap for a second unless the user scrolls themselves.
+  let moved = false;
+  const stop = () => (moved = true);
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
+  const until = performance.now() + 1200;
+  const hold = () => {
+    if (moved || run !== snapRun || performance.now() > until) {
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((e) => window.removeEventListener(e, stop));
+      return;
+    }
+    const g = target();
+    if (Math.abs(window.scrollY - g) > 2 && window.scrollY > g) window.scrollTo({ top: g, behavior: "instant" });
+    requestAnimationFrame(hold);
+  };
+  requestAnimationFrame(hold);
   ScrollTrigger.refresh();
-  const bar = filterBar.value;
-  if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start", behavior: "smooth" });
+  pinBar();
 });
 
 const animatePage = async () => {

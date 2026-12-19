@@ -1,5 +1,6 @@
 <script setup>
 import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
+import { scrollToY, scrollToSection } from "@/composables/smoothAnchor";
 import AuditWidget from "@/components/AuditWidget.vue";
 import ClientsWall from "@/components/ClientsWall.vue";
 import SiteCheck from "@/components/SiteCheck.vue";
@@ -128,6 +129,39 @@ const reviews = [
 
 const activeReview = ref(0);
 
+// In-page links (#audit, #contact, #work) glide to their section instead of jumping.
+// The audit card is centred in the free space under the header, then its URL field is focused.
+function onAnchor(event) {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const id = link.getAttribute("href").slice(1);
+  const el = id && document.getElementById(id);
+  if (!el) return;
+  event.preventDefault();
+  if (id !== "audit") return void scrollToSection(id, { offset: 96 });
+  const clearTop = 132; // room for the site header
+  const rect = el.getBoundingClientRect();
+  const free = window.innerHeight - clearTop - 24;
+  const gap = rect.height < free ? (free - rect.height) / 2 : 0;
+  scrollToY(rect.top + window.scrollY - clearTop - gap, {
+    onDone: () => {
+      el.querySelector("input")?.focus({ preventScroll: true });
+      el.classList.remove("is-nudged");
+      void el.offsetWidth; // restart the highlight if it is clicked twice
+      el.classList.add("is-nudged");
+      window.setTimeout(() => el.classList.remove("is-nudged"), 1400);
+    },
+  });
+}
+
+// Only one answer open at a time. The native `name` attribute does this in current browsers;
+// this keeps older ones consistent too.
+function onFaqToggle(event) {
+  const opened = event.target;
+  if (!opened.open) return;
+  opened.parentElement.querySelectorAll("details[open]").forEach((d) => { if (d !== opened) d.open = false; });
+}
+
 const showMobileBar = ref(false);
 let barObserver;
 onMounted(() => {
@@ -152,7 +186,7 @@ const faqs = [
   },
   {
     question: "How long does a project take?",
-    answer: "Many projects take around 2–10 weeks from planning to launch. The timeline depends on the scope, feedback, and content readiness, and we agree on milestones before work begins.",
+    answer: "Many projects take around 2-10 weeks from planning to launch. The timeline depends on the scope, feedback, and content readiness, and we agree on milestones before work begins.",
   },
   {
     question: "Can you help beyond the website build?",
@@ -171,7 +205,7 @@ const faqs = [
 
 <template>
   <PageScene v-if="showScene" />
-  <main ref="page" class="home-page">
+  <main ref="page" class="home-page" @click="onAnchor">
     <a class="home-skip-link" href="#work">Skip to our work</a>
     <section class="home-hero" :style="{ '--home-hero-art': `url(${heroBackground})` }" aria-labelledby="home-title">
       <div class="home-hero-grid" aria-hidden="true"></div>
@@ -192,7 +226,7 @@ const faqs = [
           <dl class="home-hero-stats">
             <div><dt>Building websites since</dt><dd>2014</dd></div>
             <div><dt>Brands served</dt><dd>{{ clients.length }}+</dd></div>
-            <div><dt>Typical project</dt><dd>2–10 weeks</dd></div>
+            <div><dt>Typical project</dt><dd>2-10 weeks</dd></div>
           </dl>
         </div>
 
@@ -283,7 +317,7 @@ const faqs = [
     <section class="home-section home-faq" aria-labelledby="faq-title">
       <div class="home-container home-faq-layout">
         <div class="home-faq-heading"><span class="home-eyebrow">Common questions</span><h2 id="faq-title">A few useful<br /><em>things to know.</em></h2><p>Still deciding? Start with a quick audit or tell me what you have in mind.</p><a class="home-text-link" href="/contact">Ask Dinesh a question <span aria-hidden="true">↗</span></a></div>
-        <div class="home-faq-list"><details v-for="(faq, index) in faqs" :key="faq.question" :open="index === 0"><summary>{{ faq.question }}<span aria-hidden="true">+</span></summary><p>{{ faq.answer }}</p></details></div>
+        <div class="home-faq-list"><details v-for="(faq, index) in faqs" :key="faq.question" name="home-faq" :open="index === 0" @toggle="onFaqToggle"><summary>{{ faq.question }}<span aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>{{ faq.answer }}</p></details></div>
       </div>
     </section>
 
@@ -308,6 +342,8 @@ const faqs = [
 </template>
 
 <style>
+@keyframes homeAuditNudge { 0% { box-shadow: 0 0 0 0 rgba(255,211,77,.55); } 100% { box-shadow: 0 0 0 22px rgba(255,211,77,0); } }
+.home-page .home-audit-panel.is-nudged { animation: homeAuditNudge 1.2s ease-out; }
 html.am-home-scroll { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .home-page,.home-page *,.home-page *::before,.home-page *::after { box-sizing:border-box; }
 .home-page { --home-ink:#090c10; --home-ink-soft:#11161d; --home-paper:#f5f6f7; --home-gold:#ffd34d; --home-text:#f5f7fa; --home-muted:#a8b2bf; width:100%; min-width:0; color:var(--home-text); background:var(--home-ink); font-family:inherit; overflow:hidden; }
@@ -395,7 +431,7 @@ html.am-home-scroll { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   .home-hero-quote { max-width:none; }
 }
 .home-eyebrow { display:inline-flex; align-items:center; gap:.6rem; color:#e8c756; font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
-.home-button { display:inline-flex; align-items:center; justify-content:center; gap:.75rem; padding:.85rem 1.15rem; border:1px solid transparent; border-radius:999px; font-size:.83rem; font-weight:800; text-align:center; text-decoration:none; transition:transform .2s ease,background .2s ease,border-color .2s ease; }
+.home-button { display:inline-flex; min-height:3.2rem; align-items:center; justify-content:center; gap:.75rem; padding:.85rem 1.15rem; border:1px solid transparent; border-radius:999px; font-size:.83rem; font-weight:800; text-align:center; text-decoration:none; transition:transform .2s ease,background .2s ease,border-color .2s ease; }
 .home-button:hover { transform:translateY(-2px); }
 .home-button-primary { color:#111318; background:var(--home-gold); box-shadow:0 12px 32px rgba(255,211,77,.13); }
 .home-button-primary:hover { color:#111318; background:#ffe071; }
@@ -520,7 +556,7 @@ html.am-home-scroll { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .home-faq-list details:first-child { border-top:1px solid rgba(255,255,255,.13); }
 .home-faq-list summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.2rem 0; color:#edf0f4; font-size:.93rem; font-weight:650; list-style:none; cursor:pointer; }
 .home-faq-list summary::-webkit-details-marker { display:none; }
-.home-faq-list summary span { color:var(--home-gold); font-size:1.25rem; transition:transform .2s ease; }
+.home-faq-list summary span { display:grid; place-items:center; flex:none; color:var(--home-gold); font-size:1.15rem; transition:transform .25s ease; }
 .home-faq-list details[open] summary span { transform:rotate(45deg); }
 .home-faq-list details p { max-width:670px; margin:-.25rem 2.2rem 1.25rem 0; color:#a5afbb; font-size:.82rem; line-height:1.75; }
 .home-final-cta { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(4.5rem,8vw,7rem); background:radial-gradient(ellipse at 12% 80%,rgba(46,69,96,.2),transparent 42%),#080b0f; }

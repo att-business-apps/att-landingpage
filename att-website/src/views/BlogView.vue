@@ -221,7 +221,7 @@ function reset() {
           <p class="att-blog-idx-dek">Straight-talking guides on web design, pricing and digital growth, written for founders and small business owners, not other agencies.</p>
 
           <label class="att-blog-idx-search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 4a7 7 0 105 12l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <span class="att-blog-idx-sr">Search articles</span>
             <input v-model="query" type="search" placeholder="Search articles, e.g. cost, SEO, checkout" autocomplete="off" />
             <kbd v-if="!query" aria-hidden="true">{{ posts.length }} articles</kbd>
@@ -266,7 +266,7 @@ function reset() {
           <p class="att-blog-idx-featured-excerpt">{{ featured.excerpt }}</p>
           <div class="att-blog-idx-featured-foot">
             <span class="att-blog-idx-meta"><time :datetime="featured.date">{{ featured.dateLabel }}</time><i aria-hidden="true"></i>{{ featured.readTime }}</span>
-            <span class="att-blog-idx-read">Read article <b aria-hidden="true">→</b></span>
+            <span class="att-blog-idx-read">Read article <b aria-hidden="true"><svg class="att-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></span>
           </div>
         </div>
       </router-link>
@@ -284,7 +284,7 @@ function reset() {
             <p class="att-blog-idx-card-excerpt">{{ post.excerpt }}</p>
             <div class="att-blog-idx-card-foot">
               <span class="att-blog-idx-meta"><time :datetime="post.date">{{ post.dateLabel }}</time></span>
-              <span class="att-blog-idx-read">Read <b aria-hidden="true">→</b></span>
+              <span class="att-blog-idx-read">Read <b aria-hidden="true"><svg class="att-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></span>
             </div>
           </div>
         </router-link>
@@ -304,7 +304,7 @@ function reset() {
           <p class="att-blog-idx-cta-title">Have a project in mind?</p>
           <p class="att-blog-idx-cta-sub">Get a free audit and a straight-up quote. No vague ranges, no pressure.</p>
         </div>
-        <a href="/audit" class="att-blog-idx-cta-btn">Claim your free audit <span aria-hidden="true">↗</span></a>
+        <a href="/audit" class="att-blog-idx-cta-btn">Claim your free audit <span aria-hidden="true" class="att-ico-wrap"><svg class="att-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>
   </main>
@@ -347,6 +347,7 @@ function reset() {
 .att-blog-idx-meta { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 600; }
 .att-blog-idx-meta i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 .att-blog-idx-read { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; font-weight: 700; }
+.att-ico { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
 .att-blog-idx-read b { display: inline-block; font-weight: 700; transition: transform .2s ease; }
 a.att-blog-idx-featured:hover .att-blog-idx-read b,
 a.att-blog-idx-card:hover .att-blog-idx-read b { transform: translateX(5px); }

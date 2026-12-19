@@ -1,4 +1,5 @@
 import { onBeforeUnmount, onMounted, nextTick } from "vue";
+import { scrollToSection, isAnchorScrolling } from "@/composables/smoothAnchor";
 
 /**
  * Makes the "On this page" menu of a long-form page reliable:
@@ -25,7 +26,11 @@ export function useArticleMenu(options = {}) {
   let blocked = 0;
   let active = "";
 
-  const stickyTop = () => (document.querySelector(".amor-mainmenu.is-hidden") ? 24 : 104);
+  const stickyTop = () => {
+    const nav = document.querySelector(".amor-mainmenu");
+    if (!nav || nav.classList.contains("is-hidden")) return 24;
+    return Math.round(Math.max(0, nav.getBoundingClientRect().bottom) + 16);
+  };
 
   function clearManual() {
     nav.style.position = "";
@@ -36,7 +41,7 @@ export function useArticleMenu(options = {}) {
   }
 
   function spy() {
-    if (!sections.length) return;
+    if (!sections.length || isAnchorScrolling) return;
     const line = window.innerHeight * 0.28;
     let current = sections[0].id;
     for (const s of sections) {
@@ -88,7 +93,7 @@ export function useArticleMenu(options = {}) {
 
     if (!manual) {
       const past = lr.top < top - 80 && lr.bottom > top + h + 80;
-      if (past && Math.abs(nav.getBoundingClientRect().top - top) > 8) blocked += 1;
+      if (past && Math.abs(nav.getBoundingClientRect().top - (parseFloat(getComputedStyle(nav).top) || top)) > 8) blocked += 1;
       else blocked = 0;
       if (blocked >= 3) manual = true;
       else return;
@@ -105,6 +110,17 @@ export function useArticleMenu(options = {}) {
     nav.style.zIndex = "5";
   }
 
+  function onNavClick(e) {
+    const a = e.target.closest(sel.item);
+    if (!a) return;
+    const id = (a.getAttribute("href") || "").slice(1);
+    if (!document.getElementById(id)) return;
+    e.preventDefault();
+    active = "";
+    items.forEach((x) => { x.classList.toggle("is-active", x === a); });
+    scrollToSection(id, { onDone: () => { active = ""; spy(); } });
+  }
+
   function onScroll() {
     if (ticking) return;
     ticking = true;
@@ -119,12 +135,14 @@ export function useArticleMenu(options = {}) {
     if (!layout || !nav || !content) return;
     items = [...nav.querySelectorAll(sel.item)];
     sections = items.map((a) => document.getElementById((a.getAttribute("href") || "").slice(1))).filter(Boolean);
+    nav.addEventListener("click", onNavClick);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
   });
 
   onBeforeUnmount(() => {
+    nav?.removeEventListener("click", onNavClick);
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onScroll);
   });
