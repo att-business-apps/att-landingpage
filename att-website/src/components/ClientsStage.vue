@@ -15,7 +15,8 @@ const cursor = ref("grab");
 
 // layout: you stand inside a cylinder of logo tiles, three rows that drift in opposite directions
 const ROWS = 3, R = 900, TW = 290, TH = 160, ROW_GAP = 200, Y0 = -70;
-const ROW_SPEED = [0.03, -0.045, 0.026]; // rad/s
+// Rows drift together at one speed and each row starts 6 logos further along, so the logos on screen never repeat
+const ROW_SPEED = [0.03, 0.03, 0.03]; // rad/s
 const FOCUS_RING = 650 / 580;
 
 let renderer, scene, camera, frame, observer, resizer, stars, clock;
@@ -211,7 +212,9 @@ function resize() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h, false);
   camera.aspect = a;
-  camera.fov = a >= 1.2 ? 62 : Math.min(84, 62 + (1.2 - a) * 40);
+  const fov = a >= 1.2 ? 62 : Math.min(84, 62 + (1.2 - a) * 40);
+  // very wide screens: never show more than ~5 logos per row, or a logo could reappear in another row
+  camera.fov = Math.min(fov, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(52)) / a)));
   camera.updateProjectionMatrix();
 }
 

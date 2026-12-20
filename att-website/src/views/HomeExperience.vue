@@ -1,6 +1,8 @@
 <script setup>
 import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
 import { scrollToY, scrollToSection } from "@/composables/smoothAnchor";
+import { useSectionSnap } from "@/composables/useSectionSnap";
+import { playAuditSpotlight } from "@/composables/auditSpotlight";
 import AuditWidget from "@/components/AuditWidget.vue";
 import ClientsWall from "@/components/ClientsWall.vue";
 import ProjectsWork from "@/components/ProjectsWork.vue";
@@ -123,6 +125,7 @@ function onAnchor(event) {
       void el.offsetWidth; // restart the highlight if it is clicked twice
       el.classList.add("is-nudged");
       window.setTimeout(() => el.classList.remove("is-nudged"), 1400);
+      playAuditSpotlight(el); // three.js spotlight; the panel itself scales via .is-spot-fx
     },
   });
 }
@@ -149,6 +152,7 @@ onMounted(() => {
 onBeforeUnmount(() => barObserver?.disconnect());
 const currentYear = new Date().getFullYear();
 
+useSectionSnap(page);
 onMounted(() => document.documentElement.classList.add("am-home-scroll"));
 onBeforeUnmount(() => document.documentElement.classList.remove("am-home-scroll"));
 
@@ -284,7 +288,7 @@ const faqs = [
     </section>
 
     <section id="contact" class="home-final-cta" aria-labelledby="contact-title">
-      <ProjectsBackdrop :items="caseStudies" :fallback="verdeScreen" />
+      <ProjectsBackdrop :fallback="verdeScreen" />
       <div class="home-container home-close-layout">
         <div class="home-close-copy">
           <span class="home-eyebrow">Personal attention · Direct with Dinesh</span>
@@ -306,6 +310,9 @@ const faqs = [
 <style>
 @keyframes homeAuditNudge { 0% { box-shadow: 0 0 0 0 rgba(255,211,77,.55); } 100% { box-shadow: 0 0 0 22px rgba(255,211,77,0); } }
 .home-page .home-audit-panel.is-nudged { animation: homeAuditNudge 1.2s ease-out; }
+.home-page .home-audit-panel { transition: transform .7s cubic-bezier(.2,.9,.2,1), box-shadow .7s; }
+.home-page .home-audit-panel.is-spot-fx, .home-page .home-audit-panel:focus-within { z-index: 5; transform: scale(1.045); box-shadow: 0 50px 120px rgba(0,0,0,.6), 0 0 120px rgba(255,211,77,.28); }
+@media (prefers-reduced-motion: reduce) { .home-page .home-audit-panel { transition: none; } }
 html.am-home-scroll { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .home-page,.home-page *,.home-page *::before,.home-page *::after { box-sizing:border-box; }
 .home-page { --home-ink:#090c10; --home-ink-soft:#11161d; --home-paper:#f5f6f7; --home-gold:#ffd34d; --home-text:#f5f7fa; --home-muted:#a8b2bf; width:100%; min-width:0; color:var(--home-text); background:var(--home-ink); font-family:inherit; overflow:hidden; }
@@ -522,7 +529,7 @@ html.am-home-scroll { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .home-faq-list summary span { display:grid; place-items:center; flex:none; color:var(--home-gold); font-size:1.15rem; transition:transform .25s ease; }
 .home-faq-list details[open] summary span { transform:rotate(45deg); }
 .home-faq-list details p { max-width:670px; margin:-.25rem 2.2rem 1.25rem 0; color:#a5afbb; font-size:.82rem; line-height:1.75; }
-.home-final-cta { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(4.5rem,8vw,7rem); background:radial-gradient(ellipse at 12% 80%,rgba(46,69,96,.2),transparent 42%),#080b0f; }
+.home-final-cta { display:flex; align-items:center; min-height:100vh; min-height:100svh; position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(4.5rem,8vw,7rem); background:radial-gradient(ellipse at 12% 80%,rgba(46,69,96,.2),transparent 42%),#080b0f; }
 .home-close-backdrop { position:absolute; z-index:-1; inset:0 0 0 42%; overflow:hidden; opacity:.2; pointer-events:none; }
 .home-close-backdrop img { width:100%; height:100%; object-fit:cover; object-position:top center; filter:grayscale(.25) saturate(.7); }
 .home-close-backdrop span { position:absolute; inset:0; background:linear-gradient(90deg,#080b0f 0%,rgba(8,11,15,.74) 38%,rgba(8,11,15,.55)),linear-gradient(0deg,#080b0f 0%,transparent 40%,rgba(8,11,15,.35)); }

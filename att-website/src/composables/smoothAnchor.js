@@ -6,7 +6,10 @@ export let isAnchorScrolling = false;
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-export function scrollToY(y, { onDone } = {}) {
+// a softer curve for gentle snapping: slow start, long glide, barely-there landing
+export const softEase = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+export function scrollToY(y, { onDone, duration: fixed, easing = ease } = {}) {
   cancelAnimationFrame(raf);
   const max = document.documentElement.scrollHeight - window.innerHeight;
   const to = Math.max(0, Math.min(y, max));
@@ -27,11 +30,11 @@ export function scrollToY(y, { onDone } = {}) {
   }
   isAnchorScrolling = true;
   ["wheel", "touchstart", "keydown"].forEach((e) => window.addEventListener(e, cancel, { once: true, passive: true }));
-  const duration = Math.min(900, Math.max(380, dist * 0.45));
+  const duration = fixed ?? Math.min(900, Math.max(380, dist * 0.45));
   const start = performance.now();
   const step = (now) => {
     const t = Math.min(1, (now - start) / duration);
-    window.scrollTo({ top: from + (to - from) * ease(t), behavior: "instant" });
+    window.scrollTo({ top: from + (to - from) * easing(t), behavior: "instant" });
     if (t < 1) raf = requestAnimationFrame(step);
     else finish();
   };
