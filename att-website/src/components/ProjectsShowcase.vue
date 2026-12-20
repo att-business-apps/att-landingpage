@@ -1,4 +1,5 @@
 <script setup>
+import { useImmersive } from "@/composables/useImmersive";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import * as THREE from "three";
@@ -8,6 +9,7 @@ const emit = defineEmits(["fail"]);
 const router = useRouter();
 
 const stage = ref(null);
+useImmersive(stage);
 const canvas = ref(null);
 const active = ref(0);
 const cursor = ref("grab");

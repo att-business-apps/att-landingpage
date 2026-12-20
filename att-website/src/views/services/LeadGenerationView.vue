@@ -1,5 +1,8 @@
 <script setup>
 import DotShape from "@/components/DotShape.vue";
+import FeatureScroll from "@/components/FeatureScroll.vue";
+import ProjectsWork from "@/components/ProjectsWork.vue";
+import { caseStudies } from "@/data/caseStudies";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -80,32 +83,6 @@ const steps = [
   },
 ];
 
-const work = [
-  {
-    name: "UAE Links",
-    tag: "UI/UX Design · Website",
-    metricVal: "10K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c1/project-thum-uaeLinks.png", import.meta.url).href,
-    href: "/project/uae-links",
-  },
-  {
-    name: "SteadyAsset",
-    tag: "Brand Identity · UI/UX · Website",
-    metricVal: "3K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c4/project-thum-sa.png", import.meta.url).href,
-    href: "/project/steadyasset",
-  },
-  {
-    name: "SaveDesk",
-    tag: "Full Redesign · UI/UX",
-    metricVal: "100%",
-    metricLabel: "IA Re-Mapped",
-    img: new URL("../../assets/img/project/c7/project-thum-sd.png", import.meta.url).href,
-    href: "/project/savedesk",
-  },
-];
 
 const faqs = [
   {
@@ -202,16 +179,6 @@ function initFaqTabs() {
 
 onMounted(() => {
   gsapContext = gsap.context(() => {
-    gsap.utils.toArray(".lg-include-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.6,
-        delay: (i % 3) * 0.07,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true },
-      });
-    });
 
     gsap.from(".lg-process-step", {
       y: 50,
@@ -222,16 +189,6 @@ onMounted(() => {
       scrollTrigger: { trigger: ".lg-process-steps", start: "top 80%", once: true },
     });
 
-    gsap.utils.toArray(".lg-work-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.65,
-        delay: i * 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true },
-      });
-    });
 
     gsap.from(".lg-faq-rail, .lg-faq-stage", {
       y: 24,
@@ -290,33 +247,7 @@ onBeforeUnmount(() => {
     </div>
 
   <!-- What's Included -->
-  <section class="lg-include-section">
-    <div class="lg-include-inner">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-        <div>
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-            <span class="text-ly">What's Included</span>
-          </div>
-          <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-            Every Funnel Engagement <span class="text-ly">Covers This</span>
-          </h2>
-        </div>
-        <p class="text-slate-800 max-w-sm mb-0 text-sm">
-          Every lead generation system follows the same proven framework-from funnel strategy and landing pages to CRM automation and conversion tracking-so every lead has a clear path to becoming a customer.
-        </p>
-      </div>
-
-      <div class="lg-include-grid">
-        <div v-for="item in includes" :key="item.title" class="lg-include-card">
-          <div class="lg-include-icon">
-            <span class="material-symbols-outlined">{{ item.icon }}</span>
-          </div>
-          <h3 class="lg-include-title">{{ item.title }}</h3>
-          <p class="lg-include-desc">{{ item.desc }}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <FeatureScroll :items="includes" eyebrow="What&#x27;s Included" title="Every Funnel Engagement" accent="Covers This" />
 
   <!-- Process -->
   <section class="lg-process-section" id="process">
@@ -350,37 +281,9 @@ onBeforeUnmount(() => {
   </section>
 
   <!-- Recent Work -->
-  <section class="lg-work-section">
-    <div class="lg-work-inner">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-        <div>
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-            <span class="text-ly">Recent Work</span>
-          </div>
-          <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-            Funnels That <span class="text-ly">Shipped & Performed</span>
-          </h2>
-        </div>
-        <a href="/projects" class="lg-work-link">View all Projects →</a>
-      </div>
-
-      <div class="lg-work-grid">
-        <a v-for="item in work" :key="item.name" :href="item.href" class="lg-work-card">
-          <div class="lg-work-thumb">
-            <img :src="item.img" :alt="item.name" />
-          </div>
-          <div class="lg-work-body">
-            <div class="lg-work-tag">{{ item.tag }}</div>
-            <div class="lg-work-name">{{ item.name }}</div>
-            <div class="lg-work-metric">
-              <span class="lg-work-metric-val">{{ item.metricVal }}</span>
-              <span class="lg-work-metric-label">{{ item.metricLabel }}</span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <section class="svc-work" aria-label="Recent work">
+      <ProjectsWork :items="caseStudies" />
+    </section>
 
   <!-- FAQ -->
   <section class="lg-faq-section" id="faq">
@@ -452,86 +355,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* ─── What's Included ───────────────────────────────────────────────── */
-.lg-include-section {
-  padding: 6rem 4rem;
-  background: #fff;
-}
-
-@media (max-width: 1100px) {
-  .lg-include-section { padding: 4rem 2rem; }
-}
-
-@media (max-width: 768px) {
-  .lg-include-section { padding: 3rem 1.25rem; }
-}
-
-.lg-include-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.lg-include-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .lg-include-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .lg-include-grid { grid-template-columns: 1fr; }
-}
-
-.lg-include-card {
-  background: #f8fafc;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  border-radius: 16px;
-  padding: 2rem;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-
-  &:hover {
-    transform: translateY(-6px) !important;
-    box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-
-    .lg-include-icon {
-      background: rgba(250, 204, 21, 0.55);
-    }
-  }
-}
-
-.lg-include-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: rgba(250, 204, 21, 0.1);
-  border: 1px solid rgba(250, 204, 21, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #0f172a;
-  margin-bottom: 1.25rem;
-}
-
-.lg-include-icon .material-symbols-outlined {
-  font-size: 1.35rem;
-}
-
-.lg-include-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.6rem;
-}
-
-.lg-include-desc {
-  font-size: 0.86rem;
-  color: #64748b;
-  line-height: 1.7;
-  margin-bottom: 0;
-}
 
 /* ─── Process ────────────────────────────────────────────────────────── */
 .lg-process-section {
@@ -635,120 +458,6 @@ onBeforeUnmount(() => {
   font-weight: 600;
   position: relative;
   z-index: 1;
-}
-
-/* ─── Recent Work ────────────────────────────────────────────────────── */
-.lg-work-section {
-  padding: 6rem 4rem;
-  background: #fff;
-}
-
-@media (max-width: 1100px) {
-  .lg-work-section { padding: 4rem 2rem; }
-}
-
-@media (max-width: 768px) {
-  .lg-work-section { padding: 3rem 1.25rem; }
-}
-
-.lg-work-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.lg-work-link {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0f172a;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-
-.lg-work-link:hover { color: #b45309; }
-
-.lg-work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .lg-work-grid { grid-template-columns: 1fr; }
-}
-
-.lg-work-card {
-  display: block;
-  text-decoration: none;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.lg-work-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-}
-
-.lg-work-thumb {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #f1f5f9;
-}
-
-.lg-work-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.lg-work-card:hover .lg-work-thumb img {
-  transform: scale(1.05);
-}
-
-.lg-work-body {
-  padding: 1.5rem;
-  background: #fff;
-}
-
-.lg-work-tag {
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.lg-work-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.75rem;
-}
-
-.lg-work-metric {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.lg-work-metric-val {
-  font-size: 1.1rem;
-  font-weight: 900;
-  color: #facc15;
-  font-variant-numeric: tabular-nums;
-}
-
-.lg-work-metric-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
 }
 
 /* ─── FAQ ────────────────────────────────────────────────────────────── */
@@ -920,4 +629,6 @@ onBeforeUnmount(() => {
   color: #64748b;
   line-height: 1.75;
 }
+
+.svc-work { background: #11161c; overflow: hidden; }
 </style>

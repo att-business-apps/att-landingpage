@@ -1,4 +1,5 @@
 <script setup>
+import { useImmersive } from "@/composables/useImmersive";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import * as THREE from "three";
@@ -8,6 +9,7 @@ const emit = defineEmits(["fail"]);
 const router = useRouter();
 
 const root = ref(null);
+useImmersive(root);
 const canvas = ref(null);
 const tip = ref({ show: false, x: 0, y: 0, name: "" });
 const dragged = ref(false); // hides the hint once the visitor has explored

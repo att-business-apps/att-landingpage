@@ -1,4 +1,5 @@
 <script setup>
+import { useImmersive } from "@/composables/useImmersive";
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const props = defineProps({ services: { type: Array, required: true } });
 
 const root = ref(null);
+useImmersive(root);
 const canvas = ref(null);
 const overlay = ref(null);
 const closer = ref(null);
@@ -272,7 +274,7 @@ $gold: #eaa805;
 @media (max-width: 800px) {
   .ss { grid-template: "head" auto "canvas" 1fr "list" auto "rail" auto / minmax(0, 1fr); padding: 5rem 1.25rem 4.5rem;
     &__list { p { font-size: 0.95rem; line-height: 1.55; } ul { display: none; } margin-bottom: 1rem; }
-    &__rail { padding-right: 0; button { min-width: 0; em { display: none; } .material-symbols-outlined { font-size: 1.15rem; } } }
+    &__rail { padding-right: 3.75rem; button { min-width: 0; em { display: none; } .material-symbols-outlined { font-size: 1.15rem; } } }
   }
   .ss-over__grid { grid-template-columns: repeat(2, 1fr); }
   .ss-tile em { display: none; }

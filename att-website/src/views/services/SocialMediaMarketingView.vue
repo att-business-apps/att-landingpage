@@ -1,5 +1,8 @@
 <script setup>
 import DotShape from "@/components/DotShape.vue";
+import FeatureScroll from "@/components/FeatureScroll.vue";
+import ProjectsWork from "@/components/ProjectsWork.vue";
+import { caseStudies } from "@/data/caseStudies";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -80,32 +83,6 @@ const steps = [
   },
 ];
 
-const work = [
-  {
-    name: "UAE Links",
-    tag: "UI/UX Design · Website",
-    metricVal: "10K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c1/project-thum-uaeLinks.png", import.meta.url).href,
-    href: "/project/uae-links",
-  },
-  {
-    name: "SteadyAsset",
-    tag: "Brand Identity · UI/UX · Website",
-    metricVal: "3K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c4/project-thum-sa.png", import.meta.url).href,
-    href: "/project/steadyasset",
-  },
-  {
-    name: "SaveDesk",
-    tag: "Full Redesign · UI/UX",
-    metricVal: "100%",
-    metricLabel: "IA Re-Mapped",
-    img: new URL("../../assets/img/project/c7/project-thum-sd.png", import.meta.url).href,
-    href: "/project/savedesk",
-  },
-];
 
 const faqs = [
   {
@@ -202,27 +179,7 @@ function initFaqTabs() {
 
 onMounted(() => {
   gsapContext = gsap.context(() => {
-    gsap.utils.toArray(".smm-include-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.6,
-        delay: (i % 3) * 0.07,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true },
-      });
-    });
 
-    gsap.utils.toArray(".smm-work-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.65,
-        delay: i * 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true },
-      });
-    });
 
     gsap.from(".smm-process-step", {
       y: 50,
@@ -290,33 +247,7 @@ onBeforeUnmount(() => {
     </div>
 
   <!-- What's Included -->
-  <section class="smm-include-section">
-    <div class="smm-include-inner">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-        <div>
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-            <span class="text-ly">What's Included</span>
-          </div>
-          <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-            Every Social Engagement <span class="text-ly">Covers This</span>
-          </h2>
-        </div>
-        <p class="text-slate-800 max-w-sm mb-0 text-sm">
-          Every social media engagement follows a structured content system-from strategy and creative to community, paid promotion, and reporting-so every post supports measurable business growth.
-        </p>
-      </div>
-
-      <div class="smm-include-grid">
-        <div v-for="item in includes" :key="item.title" class="smm-include-card">
-          <div class="smm-include-icon">
-            <span class="material-symbols-outlined">{{ item.icon }}</span>
-          </div>
-          <h3 class="smm-include-title">{{ item.title }}</h3>
-          <p class="smm-include-desc">{{ item.desc }}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <FeatureScroll :items="includes" eyebrow="What&#x27;s Included" title="Every Social Engagement" accent="Covers This" />
 
   <!-- Process -->
   <section class="smm-process-section" id="process">
@@ -350,37 +281,9 @@ onBeforeUnmount(() => {
   </section>
 
   <!-- Recent Work -->
-  <section class="smm-work-section">
-    <div class="smm-work-inner">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-        <div>
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-            <span class="text-ly">Recent Work</span>
-          </div>
-          <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-            Brands That <span class="text-ly">Shipped & Grew</span>
-          </h2>
-        </div>
-        <a href="/projects" class="smm-work-link">View all Projects →</a>
-      </div>
-
-      <div class="smm-work-grid">
-        <a v-for="item in work" :key="item.name" :href="item.href" class="smm-work-card">
-          <div class="smm-work-thumb">
-            <img :src="item.img" :alt="item.name" />
-          </div>
-          <div class="smm-work-body">
-            <div class="smm-work-tag">{{ item.tag }}</div>
-            <div class="smm-work-name">{{ item.name }}</div>
-            <div class="smm-work-metric">
-              <span class="smm-work-metric-val">{{ item.metricVal }}</span>
-              <span class="smm-work-metric-label">{{ item.metricLabel }}</span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <section class="svc-work" aria-label="Recent work">
+      <ProjectsWork :items="caseStudies" />
+    </section>
 
   <!-- FAQ -->
   <section class="smm-faq-section" id="faq">
@@ -452,200 +355,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* ─── What's Included ───────────────────────────────────────────────── */
-.smm-include-section {
-  padding: 6rem 4rem;
-  background: #fff;
-}
-
-@media (max-width: 1100px) {
-  .smm-include-section { padding: 4rem 2rem; }
-}
-
-@media (max-width: 768px) {
-  .smm-include-section { padding: 3rem 1.25rem; }
-}
-
-.smm-include-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.smm-include-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .smm-include-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .smm-include-grid { grid-template-columns: 1fr; }
-}
-
-.smm-include-card {
-  background: #f8fafc;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  border-radius: 16px;
-  padding: 2rem;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-
-  &:hover {
-    transform: translateY(-6px) !important;
-    box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-
-    .smm-include-icon {
-      background: rgba(250, 204, 21, 0.55);
-    }
-  }
-}
-
-.smm-include-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: rgba(250, 204, 21, 0.1);
-  border: 1px solid rgba(250, 204, 21, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #0f172a;
-  margin-bottom: 1.25rem;
-}
-
-.smm-include-icon .material-symbols-outlined {
-  font-size: 1.35rem;
-}
-
-.smm-include-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.6rem;
-}
-
-.smm-include-desc {
-  font-size: 0.86rem;
-  color: #64748b;
-  line-height: 1.7;
-  margin-bottom: 0;
-}
-
-/* ─── Recent Work ────────────────────────────────────────────────────── */
-.smm-work-section {
-  padding: 6rem 4rem;
-  background: #fff;
-}
-
-@media (max-width: 1100px) {
-  .smm-work-section { padding: 4rem 2rem; }
-}
-
-@media (max-width: 768px) {
-  .smm-work-section { padding: 3rem 1.25rem; }
-}
-
-.smm-work-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.smm-work-link {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0f172a;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-
-.smm-work-link:hover { color: #b45309; }
-
-.smm-work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .smm-work-grid { grid-template-columns: 1fr; }
-}
-
-.smm-work-card {
-  display: block;
-  text-decoration: none;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.smm-work-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-}
-
-.smm-work-thumb {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #f1f5f9;
-}
-
-.smm-work-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.smm-work-card:hover .smm-work-thumb img {
-  transform: scale(1.05);
-}
-
-.smm-work-body {
-  padding: 1.5rem;
-  background: #fff;
-}
-
-.smm-work-tag {
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.smm-work-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.75rem;
-}
-
-.smm-work-metric {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.smm-work-metric-val {
-  font-size: 1.1rem;
-  font-weight: 900;
-  color: #facc15;
-  font-variant-numeric: tabular-nums;
-}
-
-.smm-work-metric-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-}
 
 /* ─── Process ────────────────────────────────────────────────────────── */
 .smm-process-section {
@@ -920,4 +629,6 @@ onBeforeUnmount(() => {
   color: #64748b;
   line-height: 1.75;
 }
+
+.svc-work { background: #11161c; overflow: hidden; }
 </style>

@@ -189,7 +189,7 @@ const serviceLinks = [
 
 const companyLinks = [
   { label: "About", href: "/about" },
-  // { label: "Careers", href: "/careers" },
+  { label: "Careers", href: "/careers" },
   { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -201,7 +201,7 @@ const tabs = [
   { label: "Home", path: "/", icon: "home" },
   { label: "Services", path: "/services", icon: "apps" },
   { label: "Projects", path: "/projects", icon: "work" },
-  { label: "About", path: "/about", icon: "verified_user" },
+  { label: "Book", path: "https://calendar.app.google/oxixnGZCQPPcqaWd6", icon: "calendar_today" },
   { label: "Contact", path: "/contact", icon: "call" },
 ];
 
@@ -832,6 +832,8 @@ function scrollTop() {
     0 -8px 40px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.3s ease;
+
   @media (max-width: 991px) {
     display: block;
   }
@@ -923,5 +925,14 @@ function scrollTop() {
   .amor-tabbar a {
     transition: none;
   }
+}
+</style>
+
+<style lang="scss">
+/* Full-screen sections hide the mobile tab bar (see composables/useImmersive.js) */
+html.is-immersive .amor-tabbar {
+  transform: translate(-50%, calc(100% + 1.5rem));
+  opacity: 0;
+  pointer-events: none;
 }
 </style>

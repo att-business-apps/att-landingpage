@@ -1,5 +1,8 @@
 <script setup>
 import DotShape from "@/components/DotShape.vue";
+import FeatureScroll from "@/components/FeatureScroll.vue";
+import ProjectsWork from "@/components/ProjectsWork.vue";
+import { caseStudies } from "@/data/caseStudies";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -70,32 +73,6 @@ const steps = [
     },
 ];
 
-const work = [
-    {
-    name: "UAE Links",
-    tag: "UI/UX Design · Website",
-    metricVal: "10K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c1/project-thum-uaeLinks.png", import.meta.url).href,
-    href: "/project/uae-links",
-  },
-  {
-    name: "SteadyAsset",
-    tag: "Brand Identity · UI/UX · Website",
-    metricVal: "3K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c4/project-thum-sa.png", import.meta.url).href,
-    href: "/project/steadyasset",
-  },
-  {
-    name: "SaveDesk",
-    tag: "Full Redesign · UI/UX",
-    metricVal: "100%",
-    metricLabel: "IA Re-Mapped",
-    img: new URL("../../assets/img/project/c7/project-thum-sd.png", import.meta.url).href,
-    href: "/project/savedesk",
-  },
-];
 
 const faqs = [
     {
@@ -179,20 +156,6 @@ function initFaqTabs() {
 
 onMounted(() => {
     gsapContext = gsap.context(() => {
-        gsap.utils.toArray(".sh-include-card").forEach((card, i) => {
-            gsap.from(card, {
-                y: 40, autoAlpha: 0, duration: 0.6, delay: (i % 3) * 0.07,
-                ease: "power3.out",
-                scrollTrigger: { trigger: card, start: "top 88%", once: true },
-            });
-        });
-        gsap.utils.toArray(".sh-work-card").forEach((card, i) => {
-            gsap.from(card, {
-                y: 40, autoAlpha: 0, duration: 0.65, delay: i * 0.08,
-                ease: "power3.out",
-                scrollTrigger: { trigger: card, start: "top 88%", once: true },
-            });
-        });
         gsap.from(".sh-process-step", {
             y: 50, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: "power3.out",
             scrollTrigger: { trigger: ".sh-process-steps", start: "top 80%", once: true },
@@ -243,66 +206,11 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- What's Included -->
-    <section class="sh-include-section">
-        <div class="sh-include-inner">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-                <div>
-                    <div
-                        class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-                        <span class="text-ly">What's Included</span>
-                    </div>
-                    <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-                        Every Shopify Build <span class="text-ly">Covers This</span>
-                    </h2>
-                </div>
-                <p class="text-slate-800 max-w-sm mb-0 text-sm">
-                    Every store is built with the same focus on conversion, performance, and usability - nothing
-                    important is treated as an add-on.
-                </p>
-            </div>
-            <div class="sh-include-grid">
-                <div v-for="item in includes" :key="item.title" class="sh-include-card">
-                    <div class="sh-include-icon">
-                        <span class="material-symbols-outlined">{{ item.icon }}</span>
-                    </div>
-                    <h3 class="sh-include-title">{{ item.title }}</h3>
-                    <p class="sh-include-desc">{{ item.desc }}</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <FeatureScroll :items="includes" eyebrow="What&#x27;s Included" title="Every Shopify Build" accent="Covers This" />
 
     <!-- Recent Work -->
-    <section class="sh-work-section">
-        <div class="sh-work-inner">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-                <div>
-                    <div
-                        class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-                        <span class="text-ly">Recent Work</span>
-                    </div>
-                    <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-                        Stores That <span class="text-ly">Shipped & Sold</span>
-                    </h2>
-                </div>
-                <a href="/projects" class="sh-work-link">View all Projects →</a>
-            </div>
-            <div class="sh-work-grid">
-                <a v-for="item in work" :key="item.name" :href="item.href" class="sh-work-card">
-                    <div class="sh-work-thumb">
-                        <img :src="item.img" :alt="item.name" />
-                    </div>
-                    <div class="sh-work-body">
-                        <div class="sh-work-tag">{{ item.tag }}</div>
-                        <div class="sh-work-name">{{ item.name }}</div>
-                        <div class="sh-work-metric">
-                            <span class="sh-work-metric-val">{{ item.metricVal }}</span>
-                            <span class="sh-work-metric-label">{{ item.metricLabel }}</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
+    <section class="svc-work" aria-label="Recent work">
+      <ProjectsWork :items="caseStudies" />
     </section>
 
     <!-- Process -->
@@ -391,215 +299,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.sh-include-section {
-    padding: 6rem 4rem;
-    background: #fff;
-}
-
-@media (max-width: 1100px) {
-    .sh-include-section {
-        padding: 4rem 2rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .sh-include-section {
-        padding: 3rem 1.25rem;
-    }
-}
-
-.sh-include-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-}
-
-.sh-include-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-    .sh-include-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 640px) {
-    .sh-include-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.sh-include-card {
-    background: #f8fafc;
-    border: 1px solid rgba(15, 23, 42, 0.06);
-    border-radius: 16px;
-    padding: 2rem;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-
-    &:hover {
-        transform: translateY(-6px) !important;
-        box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-
-        .sh-include-icon {
-            background: rgba(250, 204, 21, 0.55);
-        }
-    }
-}
-
-.sh-include-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(250, 204, 21, 0.1);
-    border: 1px solid rgba(250, 204, 21, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #0f172a;
-    margin-bottom: 1.25rem;
-}
-
-.sh-include-icon .material-symbols-outlined {
-    font-size: 1.35rem;
-}
-
-.sh-include-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 0.6rem;
-}
-
-.sh-include-desc {
-    font-size: 0.86rem;
-    color: #64748b;
-    line-height: 1.7;
-    margin-bottom: 0;
-}
-
-.sh-work-section {
-    padding: 6rem 4rem;
-    background: #f8fafc;
-    border-top: 1px solid rgba(15, 23, 42, 0.05);
-}
-
-@media (max-width: 1100px) {
-    .sh-work-section {
-        padding: 4rem 2rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .sh-work-section {
-        padding: 3rem 1.25rem;
-    }
-}
-
-.sh-work-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-}
-
-.sh-work-link {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #0f172a;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color 0.25s ease;
-}
-
-.sh-work-link:hover {
-    color: #b45309;
-}
-
-.sh-work-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-    .sh-work-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.sh-work-card {
-    display: block;
-    text-decoration: none;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid rgba(15, 23, 42, 0.07);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.sh-work-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-}
-
-.sh-work-thumb {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: #f1f5f9;
-}
-
-.sh-work-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.sh-work-card:hover .sh-work-thumb img {
-    transform: scale(1.05);
-}
-
-.sh-work-body {
-    padding: 1.5rem;
-    background: #fff;
-}
-
-.sh-work-tag {
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #94a3b8;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.sh-work-name {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 0.75rem;
-}
-
-.sh-work-metric {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-}
-
-.sh-work-metric-val {
-    font-size: 1.1rem;
-    font-weight: 900;
-    color: #facc15;
-    font-variant-numeric: tabular-nums;
-}
-
-.sh-work-metric-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #94a3b8;
-    font-weight: 600;
-}
 
 .sh-process-section {
     padding: 6rem 4rem;
@@ -899,4 +598,6 @@ onBeforeUnmount(() => {
     color: #64748b;
     line-height: 1.75;
 }
+
+.svc-work { background: #11161c; overflow: hidden; }
 </style>

@@ -1,5 +1,8 @@
 <script setup>
 import DotShape from "@/components/DotShape.vue";
+import FeatureScroll from "@/components/FeatureScroll.vue";
+import ProjectsWork from "@/components/ProjectsWork.vue";
+import { caseStudies } from "@/data/caseStudies";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -75,32 +78,6 @@ const steps = [
   },
 ];
 
-const work = [
-  {
-    name: "UAE Links",
-    tag: "UI/UX Design · Website",
-    metricVal: "10K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c1/project-thum-uaeLinks.png", import.meta.url).href,
-    href: "/project/uae-links",
-  },
-  {
-    name: "SteadyAsset",
-    tag: "Brand Identity · UI/UX · Website",
-    metricVal: "3K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c4/project-thum-sa.png", import.meta.url).href,
-    href: "/project/steadyasset",
-  },
-  {
-    name: "SaveDesk",
-    tag: "Full Redesign · UI/UX",
-    metricVal: "100%",
-    metricLabel: "IA Re-Mapped",
-    img: new URL("../../assets/img/project/c7/project-thum-sd.png", import.meta.url).href,
-    href: "/project/savedesk",
-  },
-];
 
 const faqs = [
   {
@@ -197,27 +174,7 @@ function initFaqTabs() {
 
 onMounted(() => {
   gsapContext = gsap.context(() => {
-    gsap.utils.toArray(".wm-include-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.6,
-        delay: (i % 3) * 0.07,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true },
-      });
-    });
 
-    gsap.utils.toArray(".wm-work-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.65,
-        delay: i * 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true },
-      });
-    });
 
     gsap.from(".wm-process-step", {
       y: 50,
@@ -285,33 +242,7 @@ onBeforeUnmount(() => {
     </div>
 
   <!-- What's Included -->
-  <section class="wm-include-section">
-    <div class="wm-include-inner">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-        <div>
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-            <span class="text-ly">What's Included</span>
-          </div>
-          <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-            Every Maintenance Plan <span class="text-ly">Covers This</span>
-          </h2> 
-        </div>
-        <p class="text-slate-800 max-w-sm mb-0 text-sm">
-          Every maintenance plan includes proactive security, performance monitoring, GitHub version control, and automated DigitalOcean deployments-keeping your website secure, stable, and always ready for growth.
-        </p>
-      </div>
-
-      <div class="wm-include-grid">
-        <div v-for="item in includes" :key="item.title" class="wm-include-card">
-          <div class="wm-include-icon">
-            <span class="material-symbols-outlined">{{ item.icon }}</span>
-          </div>
-          <h3 class="wm-include-title">{{ item.title }}</h3>
-          <p class="wm-include-desc">{{ item.desc }}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <FeatureScroll :items="includes" eyebrow="What&#x27;s Included" title="Every Maintenance Plan" accent="Covers This" />
 
   <!-- Process -->
   <section class="wm-process-section" id="process">
@@ -345,37 +276,9 @@ onBeforeUnmount(() => {
   </section>
 
   <!-- Recent Work -->
-  <section class="wm-work-section">
-    <div class="wm-work-inner">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-        <div>
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-            <span class="text-ly">Recent Work</span>
-          </div>
-          <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-            Sites We <span class="text-ly">Built & Keep Running</span>
-          </h2>
-        </div>
-        <a href="/projects" class="wm-work-link">View all Projects →</a>
-      </div>
-
-      <div class="wm-work-grid">
-        <a v-for="item in work" :key="item.name" :href="item.href" class="wm-work-card">
-          <div class="wm-work-thumb">
-            <img :src="item.img" :alt="item.name" />
-          </div>
-          <div class="wm-work-body">
-            <div class="wm-work-tag">{{ item.tag }}</div>
-            <div class="wm-work-name">{{ item.name }}</div>
-            <div class="wm-work-metric">
-              <span class="wm-work-metric-val">{{ item.metricVal }}</span>
-              <span class="wm-work-metric-label">{{ item.metricLabel }}</span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <section class="svc-work" aria-label="Recent work">
+      <ProjectsWork :items="caseStudies" />
+    </section>
 
   <!-- FAQ -->
   <section class="wm-faq-section" id="faq">
@@ -447,200 +350,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* ─── What's Included ───────────────────────────────────────────────── */
-.wm-include-section {
-  padding: 6rem 4rem;
-  background: #fff;
-}
-
-@media (max-width: 1100px) {
-  .wm-include-section { padding: 4rem 2rem; }
-}
-
-@media (max-width: 768px) {
-  .wm-include-section { padding: 3rem 1.25rem; }
-}
-
-.wm-include-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.wm-include-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .wm-include-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .wm-include-grid { grid-template-columns: 1fr; }
-}
-
-.wm-include-card {
-  background: #f8fafc;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  border-radius: 16px;
-  padding: 2rem;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-
-  &:hover {
-    transform: translateY(-6px) !important;
-    box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-
-    .wm-include-icon {
-      background: rgba(250, 204, 21, 0.55);
-    }
-  }
-}
-
-.wm-include-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: rgba(250, 204, 21, 0.1);
-  border: 1px solid rgba(250, 204, 21, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #0f172a;
-  margin-bottom: 1.25rem;
-}
-
-.wm-include-icon .material-symbols-outlined {
-  font-size: 1.35rem;
-}
-
-.wm-include-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.6rem;
-}
-
-.wm-include-desc {
-  font-size: 0.86rem;
-  color: #64748b;
-  line-height: 1.7;
-  margin-bottom: 0;
-}
-
-/* ─── Recent Work ────────────────────────────────────────────────────── */
-.wm-work-section {
-  padding: 6rem 4rem;
-  background: #fff;
-}
-
-@media (max-width: 1100px) {
-  .wm-work-section { padding: 4rem 2rem; }
-}
-
-@media (max-width: 768px) {
-  .wm-work-section { padding: 3rem 1.25rem; }
-}
-
-.wm-work-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.wm-work-link {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0f172a;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-
-.wm-work-link:hover { color: #b45309; }
-
-.wm-work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .wm-work-grid { grid-template-columns: 1fr; }
-}
-
-.wm-work-card {
-  display: block;
-  text-decoration: none;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.wm-work-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-}
-
-.wm-work-thumb {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #f1f5f9;
-}
-
-.wm-work-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.wm-work-card:hover .wm-work-thumb img {
-  transform: scale(1.05);
-}
-
-.wm-work-body {
-  padding: 1.5rem;
-  background: #fff;
-}
-
-.wm-work-tag {
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.wm-work-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.75rem;
-}
-
-.wm-work-metric {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.wm-work-metric-val {
-  font-size: 1.1rem;
-  font-weight: 900;
-  color: #facc15;
-  font-variant-numeric: tabular-nums;
-}
-
-.wm-work-metric-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-}
 
 /* ─── Process ────────────────────────────────────────────────────────── */
 .wm-process-section {
@@ -915,4 +624,6 @@ onBeforeUnmount(() => {
   color: #64748b;
   line-height: 1.75;
 }
+
+.svc-work { background: #11161c; overflow: hidden; }
 </style>

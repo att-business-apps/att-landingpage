@@ -1,5 +1,8 @@
 <script setup>
 import DotShape from "@/components/DotShape.vue";
+import FeatureScroll from "@/components/FeatureScroll.vue";
+import ProjectsWork from "@/components/ProjectsWork.vue";
+import { caseStudies } from "@/data/caseStudies";
 import { onBeforeUnmount, onMounted } from "vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -75,32 +78,6 @@ const steps = [
   },
 ];
 
-const work = [
-  {
-    name: "UAE Links",
-    tag: "UI/UX Design · Website",
-    metricVal: "10K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c1/project-thum-uaeLinks.png", import.meta.url).href,
-    href: "/project/uae-links",
-  },
-  {
-    name: "SteadyAsset",
-    tag: "Brand Identity · UI/UX · Website",
-    metricVal: "3K+",
-    metricLabel: "Organic Traffic",
-    img: new URL("../../assets/img/project/c4/project-thum-sa.png", import.meta.url).href,
-    href: "/project/steadyasset",
-  },
-  {
-    name: "SaveDesk",
-    tag: "Full Redesign · UI/UX",
-    metricVal: "100%",
-    metricLabel: "IA Re-Mapped",
-    img: new URL("../../assets/img/project/c7/project-thum-sd.png", import.meta.url).href,
-    href: "/project/savedesk",
-  },
-];
 
 const faqs = [
   {
@@ -197,27 +174,7 @@ function initFaqTabs() {
 
 onMounted(() => {
   gsapContext = gsap.context(() => {
-    gsap.utils.toArray(".br-include-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.6,
-        delay: (i % 3) * 0.07,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true },
-      });
-    });
 
-    gsap.utils.toArray(".br-work-card").forEach((card, i) => {
-      gsap.from(card, {
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.65,
-        delay: i * 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true },
-      });
-    });
 
     gsap.from(".br-process-step", {
       y: 50,
@@ -285,33 +242,7 @@ onBeforeUnmount(() => {
     </div>
 
   <!-- What's Included -->
-  <section class="br-include-section">
-    <div class="br-include-inner">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-        <div>
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-            <span class="text-ly">What's Included</span>
-          </div>
-          <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-            Every Branding Engagement <span class="text-ly">Covers This</span>
-          </h2>
-        </div>
-        <p class="text-slate-800 max-w-sm mb-0 text-sm">
-          Define your positioning, messaging, audience, and competitive advantage before visual design begins-so every creative decision has purpose.
-        </p>
-      </div>
-
-      <div class="br-include-grid">
-        <div v-for="item in includes" :key="item.title" class="br-include-card">
-          <div class="br-include-icon">
-            <span class="material-symbols-outlined">{{ item.icon }}</span>
-          </div>
-          <h3 class="br-include-title">{{ item.title }}</h3>
-          <p class="br-include-desc">{{ item.desc }}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <FeatureScroll :items="includes" eyebrow="What&#x27;s Included" title="Every Branding Engagement" accent="Covers This" />
 
   <!-- Process -->
   <section class="br-process-section" id="process">
@@ -345,37 +276,9 @@ onBeforeUnmount(() => {
   </section>
 
   <!-- Recent Work -->
-  <section class="br-work-section">
-    <div class="br-work-inner">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-2">
-        <div>
-          <div class="inline-block py-2 px-4 rounded bg-dark text-[10px] font-black uppercase tracking-[0.3em] mb-2">
-            <span class="text-ly">Recent Work</span>
-          </div>
-          <h2 class="font-bold text-dark mb-0" style="font-weight: 600">
-            Brands That <span class="text-ly">Shipped & Stuck</span>
-          </h2>
-        </div>
-        <a href="/projects" class="br-work-link">View all Projects →</a>
-      </div>
-
-      <div class="br-work-grid">
-        <a v-for="item in work" :key="item.name" :href="item.href" class="br-work-card">
-          <div class="br-work-thumb">
-            <img :src="item.img" :alt="item.name" />
-          </div>
-          <div class="br-work-body">
-            <div class="br-work-tag">{{ item.tag }}</div>
-            <div class="br-work-name">{{ item.name }}</div>
-            <div class="br-work-metric">
-              <span class="br-work-metric-val">{{ item.metricVal }}</span>
-              <span class="br-work-metric-label">{{ item.metricLabel }}</span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <section class="svc-work" aria-label="Recent work">
+      <ProjectsWork :items="caseStudies" />
+    </section>
 
   <!-- FAQ -->
   <section class="br-faq-section" id="faq">
@@ -447,200 +350,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* ─── What's Included ───────────────────────────────────────────────── */
-.br-include-section {
-  padding: 6rem 4rem;
-  background: #fff;
-}
-
-@media (max-width: 1100px) {
-  .br-include-section { padding: 4rem 2rem; }
-}
-
-@media (max-width: 768px) {
-  .br-include-section { padding: 3rem 1.25rem; }
-}
-
-.br-include-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.br-include-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .br-include-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .br-include-grid { grid-template-columns: 1fr; }
-}
-
-.br-include-card {
-  background: #f8fafc;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  border-radius: 16px;
-  padding: 2rem;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-
-  &:hover {
-    transform: translateY(-6px) !important;
-    box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-
-    .br-include-icon {
-      background: rgba(250, 204, 21, 0.55);
-    }
-  }
-}
-
-.br-include-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: rgba(250, 204, 21, 0.1);
-  border: 1px solid rgba(250, 204, 21, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #0f172a;
-  margin-bottom: 1.25rem;
-}
-
-.br-include-icon .material-symbols-outlined {
-  font-size: 1.35rem;
-}
-
-.br-include-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.6rem;
-}
-
-.br-include-desc {
-  font-size: 0.86rem;
-  color: #64748b;
-  line-height: 1.7;
-  margin-bottom: 0;
-}
-
-/* ─── Recent Work ────────────────────────────────────────────────────── */
-.br-work-section {
-  padding: 6rem 4rem;
-  background: #fff;
-}
-
-@media (max-width: 1100px) {
-  .br-work-section { padding: 4rem 2rem; }
-}
-
-@media (max-width: 768px) {
-  .br-work-section { padding: 3rem 1.25rem; }
-}
-
-.br-work-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.br-work-link {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0f172a;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-
-.br-work-link:hover { color: #b45309; }
-
-.br-work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 1024px) {
-  .br-work-grid { grid-template-columns: 1fr; }
-}
-
-.br-work-card {
-  display: block;
-  text-decoration: none;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.br-work-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
-}
-
-.br-work-thumb {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #f1f5f9;
-}
-
-.br-work-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.br-work-card:hover .br-work-thumb img {
-  transform: scale(1.05);
-}
-
-.br-work-body {
-  padding: 1.5rem;
-  background: #fff;
-}
-
-.br-work-tag {
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.br-work-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.75rem;
-}
-
-.br-work-metric {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.br-work-metric-val {
-  font-size: 1.1rem;
-  font-weight: 900;
-  color: #facc15;
-  font-variant-numeric: tabular-nums;
-}
-
-.br-work-metric-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-}
 
 /* ─── Process ────────────────────────────────────────────────────────── */
 .br-process-section {
@@ -915,4 +624,6 @@ onBeforeUnmount(() => {
   color: #64748b;
   line-height: 1.75;
 }
+
+.svc-work { background: #11161c; overflow: hidden; }
 </style>
